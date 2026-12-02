@@ -1,0 +1,10 @@
+# 系統與環境變數
+.DS_Store
+.env
+.env.*
+*.local
+
+# 相依套件與快取
+node_modules/
+.venv/
+__pycache__/

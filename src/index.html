@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冒險者公會手冊｜Agent Guild Handbook</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">AG</span>
+        <div>
+          <strong>Agent Guild Handbook</strong>
+          <span class="brand-sub">冒險者公會手冊</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#architecture">6 大架構</a>
+        <a href="#workflow">3A 接單流</a>
+        <a href="#templates">抄作業範本</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">個人作品集 × 可複製 AI 工作流藍圖</p>
+      <h1>把 AI 從「健忘的實習生」<br />訓練成「照規矩辦事的冒險者公會」</h1>
+      <p class="hero-desc">
+        這是一套給非技術創作者、PM 與獨立開發者的實戰流程：用單一總部統一規則、用雙軌分流保護檔案、用 3A 接單防呆，讓 Antigravity 與 Claude Code 越用越順手。
+      </p>
+      <div class="mode-bar" role="group" aria-label="閱讀模式切換">
+        <span class="mode-label">閱讀視角：</span>
+        <button class="mode-btn is-active" data-mode="dual">雙軌並陳（白話＋技術）</button>
+        <button class="mode-btn" data-mode="plain">只看白話故事</button>
+        <button class="mode-btn" data-mode="tech">只看技術實作</button>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="section-head">
+        <h2>一、公會的 6 根支柱（點選任一張卡片看細節）</h2>
+        <p>點擊左側模組，右側會顯示它解決了什麼痛點、白話比喻與對應實作。</p>
+      </div>
+
+      <div class="pillar-layout">
+        <div class="pillar-list" id="pillar-list"></div>
+        <article class="pillar-detail" id="pillar-detail"></article>
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <div class="section-head">
+        <h2>二、3A 微型開發流：先畫靶再射箭，最後換人驗收</h2>
+        <p>每次只接「1～3 個檔案」的小任務，搭配程式自動檢查（Hook），避免 AI 一次改太多又亂報完工。</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-tag">Step 1 · Plan</span>
+          <h3>鎖定微範圍與驗收條件</h3>
+          <p class="plain-text">先講清楚「只改哪幾個檔案」、「做完要看到什麼結果」，雙方對齊才准動手。</p>
+          <p class="tech-text">產出 Given / When / Then 驗收案例與驗證指令，禁止直接進入無邊界修改。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tag">Step 2 · Exec</span>
+          <h3>隔離實作與三振停損</h3>
+          <p class="plain-text">專心寫程式與測試；同一個錯連修 3 次還沒過就立刻停手回報，不硬猜亂改。</p>
+          <p class="tech-text">單一上下文執行 TDD（Red → Green），超範圍或達 3-strike 即觸發停損。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tag">Step 3 · Verify</span>
+          <h3>獨立檢查員驗收</h3>
+          <p class="plain-text">換一位沒寫過這段程式的檢查員跑測試，確保沒有作弊或漏測，再交給你拍板。</p>
+          <p class="tech-text">乾淨 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates" class="section">
+      <div class="section-head">
+        <h2>三、直接抄作業：4 份開箱即用範本</h2>
+        <p>挑選下方分頁，按「複製範本」即可貼到你自己的 AI 工具或專案裡使用。</p>
+      </div>
+
+      <div class="template-box">
+        <div class="template-tabs" id="template-tabs"></div>
+        <div class="template-toolbar">
+          <span id="template-desc" class="template-desc"></span>
+          <button id="copy-btn" class="copy-btn" type="button">複製範本內容</button>
+        </div>
+        <pre class="template-code"><code id="template-code"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Agent Guild Handbook · 冒險者公會手冊</span>
+      <span>以純靜態 HTML/CSS/JS 建置，可直接於本機或 GitHub Pages 運行</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

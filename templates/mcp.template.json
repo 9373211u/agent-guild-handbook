@@ -1,0 +1,16 @@
+{
+  "_comment": "乾淨的 MCP 設定範本：敏感金鑰一律使用 ${ENV_VAR} 佔位符，嚴禁寫入真實密碼或 Token。",
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PAT}"
+      }
+    },
+    "memory-os": {
+      "command": "python3",
+      "args": ["$HOME/AgentProjects/Admin/scripts/memory_engine/server.py"]
+    }
+  }
+}
