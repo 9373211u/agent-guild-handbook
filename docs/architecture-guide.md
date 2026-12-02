@@ -50,13 +50,20 @@ flowchart LR
 
 ---
 
-## 4. 雙庫記憶分流：短期工程筆記 vs 長期知識圖譜
+## 4. 雙庫記憶分流（Memory OS × BrainOS）：短期工程筆記 vs 長期知識圖譜
 
-- **白話解釋**：人的大腦不會把「昨天修好某個 Bug 的指令」和「這輩子的核心人生觀」混在同一本筆記本裡。AI 也一樣：
-  - **動態工程記憶（`memory-os`）**：記「專案怎麼建置、踩過什麼雷、架構怎麼選」，每次遇到新問題就查一下，解完 Bug 寫回精簡結論。
-  - **長期知識圖譜（`k-graph-os` / `BrainOS`）**：存在 Obsidian 裡的個人研究、學習心得與跨領域洞察，作為背景脈絡參考。
-  - **跨裝置待辦層（Notion）**：只負責手機與電腦同步看任務進度，不把整座知識庫搬去 Notion。
-- **技術實作**：透過 MCP 串接 `memory-os`（混合搜尋 + 本機 Ollama 嵌入）與 `k-graph-os`，並於全域規範定義查詢與寫回時機。
+- **白話解釋**：人的大腦不會把「昨天修好某個 Bug 的指令」和「這輩子的核心知識脈絡」混在同一本筆記本裡。AI 也一樣，我們用**同一套搜尋引擎**掛出兩本完全分開的筆記本：
+  - **Memory OS（工程執行筆記本）**：專門記「專案怎麼建置、踩過什麼雷、架構怎麼選」，分成 `global/`（跨專案通用）與 `projects/<專案名稱>/`。遇到新問題或除錯前先查一下，解完 Bug 再把精簡結論存回去。
+  - **BrainOS（個人知識圖譜 `k-graph-os`）**：存在 Obsidian 裡的個人研究、學習心得與跨領域洞察，讓 AI 在需要背景脈絡時參考，產出長期洞察也能寫回。
+  - **資料與索引分離（不打架的關鍵）**：兩本筆記本的「純文字 `.md` 檔」放 iCloud 同步，讓你隨時用 Obsidian 看；但「SQLite／向量索引檔」與 Python 虛擬環境只留在本機電腦，避免兩台電腦同時寫入把資料庫鎖死。
+  - **記憶升格與防膨脹**：如果 `Memory OS` 裡某條經驗已經變成固定慣例，就提醒升格寫回 `AGENTS.md` 或 `GEMINI.md`；同時用容量檢查腳本盯緊規則檔上限（24 KB），防止規則越寫越肥。
+  - **Notion 分工**：Notion 只作為跨裝置儀表板與任務追蹤層，不搬運整座知識庫。
+- **技術實作**：
+  - 共用引擎：`~/AgentProjects/Admin/scripts/memory_engine/mcp_server.py`（搭配 `brain_core.py`、`hybrid_search.py` 與本機 Ollama 嵌入）。
+  - 雙 MCP 實例掛載：
+    - `memory-os`（`--mode memory --vault ".../Memory OS" --index-dir "$HOME/.local/share/memory-os/index"`）→ 提供 `query_memory` / `read_memory` / `save_memory`。
+    - `k-graph-os`（`--mode brain --vault ".../BrainOS" --index-dir "$HOME}/.local/share/brain-os/index"`）→ 提供 `query_brain` / `read_node` / `save_insight`。
+  - 容量防線：`scripts/check_rule_budget.py` 於 `pre-commit` 檢查 `GEMINI.md`、`CLAUDE.md` 與 `AGENTS.md`（75% 黃燈、90% 紅燈阻擋）。
 
 ---
 

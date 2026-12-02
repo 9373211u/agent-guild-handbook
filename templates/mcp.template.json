@@ -1,16 +1,37 @@
 {
-  "_comment": "乾淨的 MCP 設定範本：敏感金鑰一律使用 ${ENV_VAR} 佔位符，嚴禁寫入真實密碼或 Token。",
+  "_comment": "乾淨的 MCP 設定範本：敏感金鑰一律使用 ${ENV_VAR} 佔位符；Memory OS 與 BrainOS 共用同一套引擎，透過參數隔離。",
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PAT}"
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}"
       }
     },
+    "k-graph-os": {
+      "command": "${HOME}/.local/share/memory-engine/.venv/bin/python",
+      "args": [
+        "${HOME}/AgentProjects/Admin/scripts/memory_engine/mcp_server.py",
+        "--mode",
+        "brain",
+        "--vault",
+        "${HOME}/Library/Mobile Documents/iCloud~md~obsidian/Documents/BrainOS",
+        "--index-dir",
+        "${HOME}/.local/share/brain-os/index"
+      ],
+      "cwd": "${HOME}/AgentProjects/Admin"
+    },
     "memory-os": {
-      "command": "python3",
-      "args": ["$HOME/AgentProjects/Admin/scripts/memory_engine/server.py"]
+      "command": "${HOME}/.local/share/memory-engine/.venv/bin/python",
+      "args": [
+        "${HOME}/AgentProjects/Admin/scripts/memory_engine/mcp_server.py",
+        "--mode",
+        "memory",
+        "--vault",
+        "${HOME}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Memory OS",
+        "--index-dir",
+        "${HOME}/.local/share/memory-os/index"
+      ],
+      "cwd": "${HOME}/AgentProjects/Admin"
     }
   }
 }

@@ -31,13 +31,13 @@ const PILLARS = [
   },
   {
     id: "memory",
-    title: "4. 雙庫記憶分流",
-    subtitle: "短期除錯筆記 vs 長期知識圖譜",
+    title: "4. 雙庫記憶分流（Memory OS × BrainOS）",
+    subtitle: "短期工程筆記 vs 長期知識圖譜",
     pain: "解決痛點：每次開新對話都要重新解釋背景與踩過的坑",
     plain:
-      "把記憶拆成兩本筆記本：遇到程式 Bug 或架構決定時查「動態工程記憶庫（memory-os）」；需要個人研究脈絡或跨領域心得時查「知識圖譜（BrainOS / Obsidian）」。Notion 只用來手機電腦同步看任務進度，不搬運整座知識庫。",
+      "用同一套引擎掛出兩本分開的筆記本：Memory OS 專記程式除錯與架構決定（global/ 與 projects/）；BrainOS 接上 Obsidian 管個人研究與跨領域洞察。純文字 .md 放 iCloud 同步，SQLite 索引留在本機避免多機鎖死；Notion 只負責跨裝置看任務進度。",
     tech:
-      "透過 MCP 串接 memory-os（混合搜尋 + 本機 Ollama 嵌入）與 k-graph-os；全域規則明確定義查詢與寫回時機，並禁止寫入密碼或個資。"
+      "共用 Admin/scripts/memory_engine/mcp_server.py 掛載雙實例：memory-os（--mode memory，query_memory / save_memory）與 k-graph-os（--mode brain，query_brain / save_insight），索引隔離於 ~/.local/share/{memory-os,brain-os}/index，並以 check_rule_budget.py 守住 24 KB 規則上限。"
   },
   {
     id: "services",
@@ -92,20 +92,33 @@ const TEMPLATES = [
   {
     id: "mcp",
     label: "MCP 安全範本",
-    desc: "只存設定結構與 ${ENV_VAR} 佔位符，安心放進 Git",
+    desc: "含 k-graph-os（BrainOS）與 memory-os（Memory OS）雙實例設定，金鑰用 ${ENV_VAR}",
     code: `{
-  "_comment": "敏感金鑰一律使用 \${ENV_VAR} 佔位符，嚴禁寫入真實密碼或 Token。",
+  "_comment": "敏感金鑰一律使用 \${ENV_VAR} 佔位符；Memory OS 與 BrainOS 共用同一套引擎，透過參數隔離。",
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "\${GITHUB_PAT}"
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer \${GITHUB_PAT}"
       }
     },
+    "k-graph-os": {
+      "command": "\${HOME}/.local/share/memory-engine/.venv/bin/python",
+      "args": [
+        "\${HOME}/AgentProjects/Admin/scripts/memory_engine/mcp_server.py",
+        "--mode", "brain",
+        "--vault", "\${HOME}/Library/Mobile Documents/iCloud~md~obsidian/Documents/BrainOS",
+        "--index-dir", "\${HOME}/.local/share/brain-os/index"
+      ]
+    },
     "memory-os": {
-      "command": "python3",
-      "args": ["$HOME/AgentProjects/Admin/scripts/memory_engine/server.py"]
+      "command": "\${HOME}/.local/share/memory-engine/.venv/bin/python",
+      "args": [
+        "\${HOME}/AgentProjects/Admin/scripts/memory_engine/mcp_server.py",
+        "--mode", "memory",
+        "--vault", "\${HOME}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Memory OS",
+        "--index-dir", "\${HOME}/.local/share/memory-os/index"
+      ]
     }
   }
 }`
