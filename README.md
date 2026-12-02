@@ -1,6 +1,6 @@
 # AI 工作流架構手冊（AI Workflow Handbook）
 
-> **Language**: 繁體中文 | [English](./README.en.md) · **Interactive Site**: [繁中版](./src/index.html) | [English](./src/en.html)
+> **Language**: 繁體中文 | [English](./README.en.md) · **Live Site**: [繁中版](https://agent-guild-handbook.vercel.app/) | [English](https://agent-guild-handbook.vercel.app/en)
 
 > **把零散的 AI 對話，整理成「有規範、有記憶、可複製」的個人作業系統。**
 

@@ -1,6 +1,6 @@
 # AI Workflow Handbook
 
-> **Language**: [繁體中文](./README.md) | English · **Interactive Site**: [English](./src/en.html) | [繁體中文](./src/index.html)
+> **Language**: [繁體中文](./README.md) | English · **Live Site**: [English](https://agent-guild-handbook.vercel.app/en) | [繁體中文](https://agent-guild-handbook.vercel.app/)
 
 > **Turn scattered AI chats into a disciplined, memory-backed, portable personal operating system.**
 

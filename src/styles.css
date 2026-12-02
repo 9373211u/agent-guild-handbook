@@ -153,11 +153,11 @@ body {
 }
 
 .hud-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 176px 1fr 110px;
   align-items: center;
-  justify-content: space-between;
   height: 58px;
-  gap: 14px;
+  gap: 12px;
 }
 
 .hud-left {
@@ -209,21 +209,25 @@ body {
 }
 
 .hud-nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   align-items: center;
-  gap: 6px;
-  flex-wrap: nowrap;
+  gap: 4px;
+  width: 100%;
 }
 
 .hud-nav a {
+  display: block;
+  text-align: center;
   color: #e2e8f0;
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 4px 6px;
+  padding: 5px 4px;
   border: 2px solid transparent;
   white-space: nowrap;
-  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hud-nav a:hover {
@@ -235,7 +239,8 @@ body {
 .hud-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 10px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1783,6 +1788,10 @@ a:focus-visible {
 }
 
 @media (max-width: 1120px) {
+  .hud-inner {
+    grid-template-columns: 160px 1fr 56px;
+  }
+
   .hud-hearts {
     display: none;
   }
@@ -1805,6 +1814,7 @@ a:focus-visible {
   }
 
   .hud-inner {
+    display: flex;
     height: auto;
     flex-wrap: wrap;
     padding: 10px 0;
@@ -1812,10 +1822,16 @@ a:focus-visible {
   }
 
   .hud-nav {
+    display: flex;
     width: 100%;
     overflow-x: auto;
     white-space: nowrap;
     padding-bottom: 4px;
+  }
+
+  .hud-nav a {
+    flex-shrink: 0;
+    padding: 4px 8px;
   }
 
   .stage-viewport {
