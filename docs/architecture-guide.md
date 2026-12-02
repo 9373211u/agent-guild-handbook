@@ -63,6 +63,10 @@ flowchart LR
 - **技術實作**：
   - 對應 Skills：`skill-plan`、`skill-exec`、`skill-verify`。
   - 對應 Hooks：`guard_3a.py`、`check_trad_chinese.py`。
+  - **大型專案 3 步節奏（Scale Gate：跨 ≥ 2 模組或 > 3 票）**：
+    1. **總藍圖**：建立輕量 `docs/blueprint.md`（或複合產品 `docs/blueprints/<sub-project>.md`），切出模組與里程碑。
+    2. **先鎖溝通合約**：第一張 3A 票先定義並實作模組間介面（API / 型別 / Schema + 合約檢查），確保各模組接得起來。
+    3. **拆 Milestone + `git worktree` 並行**：將各模組拆成 1–3 檔的 3A 小票並行開發；`skill-verify` 驗收時同步檢查實作與介面是否偏離藍圖。
 
 ```mermaid
 flowchart LR

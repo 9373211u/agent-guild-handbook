@@ -642,21 +642,21 @@
 
       <div class="tactile-card large-project-box">
         <div class="card-top-row">
-          <span class="mono-tag tag-blue">大型專案擴展模式</span>
-          <span class="anim-badge anim-sync" aria-hidden="true">[WORKTREE] 並行隔離</span>
+          <span class="mono-tag tag-blue">大型產品開發節奏 · 大藍圖 ＋ 溝通合約 ＋ 小施工單</span>
+          <span class="anim-badge anim-sync" aria-hidden="true">[BLUEPRINT] 合約先行</span>
         </div>
-        <h3>遇到大型專案或複雜功能怎麼辦：先問清楚、拆成小塊、多工隔離跑</h3>
-        <div class="subflow" aria-label="大型專案處理流程">
-          <span class="sf-node">grilling 逐題收斂</span>
+        <h3>遇到大型專案怎麼做：先畫總藍圖、鎖定溝通合約，再拆 3A 小施工單</h3>
+        <div class="subflow" aria-label="大型專案 3 步流程">
+          <span class="sf-node">1. 輕量總藍圖 (blueprint.md)</span>
           <span class="sf-arrow">→</span>
-          <span class="sf-node">拆成多個 1–3 檔小任務</span>
+          <span class="sf-node">2. 首票鎖溝通合約 (API/型別)</span>
           <span class="sf-arrow">→</span>
-          <span class="sf-node">git worktree 隔離並行</span>
+          <span class="sf-node">3. Milestone 拆 3A + worktree</span>
           <span class="sf-arrow">→</span>
-          <span class="sf-node sf-ok">逐一 Verify 合併</span>
+          <span class="sf-node sf-ok">Verify 查藍圖無漂移</span>
         </div>
-        <p class="plain-text">大專案不能一次叫 AI 全部改完。先讓 AI 一題題跟你確認邊界，再把大目標拆成數個 3A 小任務；需要多個 AI 同時動工時，各自開獨立工作區互不覆蓋，驗收通過才合併。</p>
-        <p class="tech-text">以 <code>grilling</code> 收斂設計樹 → 拆分為多張 3A 任務卡 → 多 Agent 並行寫入強制透過 <code>git worktree</code>（<code>Workspace: "share"</code>）隔離分支與指定獨立測試 Port，合併後立即清理暫時分支。</p>
+        <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖。</p>
+        <p class="tech-text"><code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）：產出 <code>docs/blueprint.md</code>（複合產品拆 <code>docs/blueprints/*.md</code>）→ 第一張 3A 票先鎖定模組間 API/Schema 合約 → 各模組拆微票並以 <code>git worktree</code> 並行 → <code>skill-verify</code> 驗收時同步比對有無偏離藍圖。</p>
       </div>
       </div>
     </section>
