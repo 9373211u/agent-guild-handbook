@@ -694,85 +694,95 @@ function getStarterKitFiles() {
   return [
     {
       path: "ai-workflow-starter-kit/README.md",
-      content: `# AI Workflow Starter Kit（全套可執行入門包）
+      content: `# AI Workflow Starter Kit — 給 AI Agent 的完整安裝指南
 
-## 最快上手方式：直接交給你的 AI Agent
-
-解壓縮後，打開 Antigravity 或 Claude Code，對它說：
-> 「請讀取這包裡的 \`INSTALL_FOR_AGENT.md\`，幫我把這套系統安裝到我的電腦。」
-
-## 包含內容
-- \`Admin/\`：完整設定總部（含 \`AGENTS.md\`、\`global/GEMINI.md\`、\`global/CLAUDE.md\`、6 個自訂 Skills、Hooks、Memory OS / BrainOS 引擎與驗證腳本）
-- \`INSTALL_FOR_AGENT.md\`：給 AI Agent 執行的自動化安裝與外部套件連結指南
-- \`install.sh\`：一鍵執行腳本（安裝 Ollama 嵌入模型、建立 Python 虛擬環境、接上 Symlink 與跑檢查）
-- \`templates/project-agents.md\`：新專案用的 \`AGENTS.md\` 範本
-`
-    },
-    {
-      path: "ai-workflow-starter-kit/INSTALL_FOR_AGENT.md",
-      content: `# AI Agent 自動化安裝指南（INSTALL_FOR_AGENT.md）
-
-> 你正在協助使用者將解壓後的 **AI Workflow Starter Kit** 部署到他的電腦上。請依序完成以下 5 個步驟，並嚴格遵守「安全紅線：絕不讀取、索取或記錄真實 API Key / Token」。
+> **使用者操作方式**：解壓縮後，直接對你的 AI 工具（Antigravity 或 Claude Code）說：
+> **「請讀取這個資料夾的 \`README.md\`，幫我把這套系統安裝到我的電腦。」**
 
 ---
 
-## 步驟 1：移動設定總部（SSOT）至 \`~/AgentProjects/Admin\`
+## 給 AI Agent 的執行指令（請嚴格遵守）
 
-1. 確認本壓縮包內的 \`Admin/\` 資料夾。
-2. 若 \`~/AgentProjects/Admin\` 尚未存在，將本目錄的 \`Admin/\` 完整移動或複製到 \`~/AgentProjects/Admin/\`。
-3. 若已存在，請先比對差異再合併，勿直接覆蓋使用者現有客製化內容。
+你正在協助使用者部署 **Admin（設定總部）+ Memory OS（工程記憶）+ BrainOS（個人知識圖譜）** 完整系統。
+**原則：能自己偵測的環境資訊（作業系統、資料夾是否存在、brew/ollama/npm 是否已安裝）絕不發問；嚴禁讀取、索取或寫入任何真實 API Key / Token。**
 
-## 步驟 2：建立全域規則、自訂 Skills 與 Hooks 的 Symlink
+### 第 0 步：先靜默偵測環境（不要問使用者）
+請先用唯讀指令檢查：
+1. 作業系統（macOS / Linux / Windows）。
+2. \`~/AgentProjects/Admin\` 是否已存在。
+3. 雲端硬碟路徑是否存在：
+   - iCloud Obsidian：\`$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents\`
+   - Google Drive：\`$HOME/Library/CloudStorage/GoogleDrive-*\`
+4. 本機是否已安裝 \`ollama\`、\`brew\`、\`npm\`、\`python3\`（3.9～3.13）。
 
-請依使用者使用的 AI 工具建立符號連結（macOS / Linux）：
+### 第 1 步：只問使用者這一個問題（選擇安裝模式）
+向使用者簡報你偵測到的環境，並請他二選一：
+- **A. 推薦模式（全自動，選這個後不再發問，直接裝到好）**
+- **B. 手動模式（先回答以下 3 個客製化問題再開始安裝）**
+  1. \`Admin\` 總部要放在哪個路徑？（預設 \`~/AgentProjects/Admin\`）
+  2. \`Memory OS\` 與 \`BrainOS\` 純 \`.md\` 筆記要放哪裡？（iCloud Obsidian / Google Drive / 本機 \`~/AgentProjects/\`）
+  3. 需要順便安裝哪些外部工具？（\`agent-browser\`、\`systematic-debugging\`、\`unslop\`、\`GitHub MCP\`、\`Notion\`）
 
+---
+
+### 第 2 步：決定路徑（推薦模式自動決策規則）
+- **Admin 總部路徑**：\`~/AgentProjects/Admin\`（若已存在則先比對差異，不盲目覆蓋使用者既有設定）。
+- **Memory OS & BrainOS 筆記路徑（Vault）**：
+  1. 若偵測到 iCloud Obsidian 目錄 → 預設放 \`$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Memory OS\` 與 \`.../BrainOS\`。
+  2. 否則若偵測到 Google Drive → 放進 \`GoogleDrive-.../My Drive/AI-Memory/{Memory OS,BrainOS}\`。
+  3. 若兩者皆無 → 放進 \`~/AgentProjects/Memory OS\` 與 \`~/AgentProjects/BrainOS\`。
+- **本機索引與虛擬環境（絕不放進雲端同步，防止 SQLite 鎖死）**：固定放 \`~/.local/share/{memory-engine,memory-os,brain-os}\`。
+
+---
+
+### 第 3 步：搬移總部並建立全部 Symlink
+1. 將本壓縮包的 \`Admin/\` 移至或複製至目標 \`~/AgentProjects/Admin/\`。
+2. 建立全域規則、全部 6 個自訂 Skills 與 Hooks 的 Symlink：
 \`\`\`bash
-# 1. 全域規則
-mkdir -p "$HOME/.gemini" "$HOME/.claude"
+mkdir -p "$HOME/.gemini/config/skills" "$HOME/.claude"
 ln -sfn "$HOME/AgentProjects/Admin/global/GEMINI.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$HOME/AgentProjects/Admin/global/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+ln -sfn "$HOME/AgentProjects/Admin/hooks" "$HOME/.gemini/hooks"
 
-# 2. 自訂 Skills（Antigravity 全域位置：~/.gemini/config/skills/）
-mkdir -p "$HOME/.gemini/config/skills"
 for s in skill-plan skill-exec skill-verify skill-handover folder-tidy github-board; do
   ln -sfn "$HOME/AgentProjects/Admin/custom/$s" "$HOME/.gemini/config/skills/$s"
 done
-
-# 3. Hooks 自動檢查程式（複製或連結至工具設定目錄）
-ln -sfn "$HOME/AgentProjects/Admin/hooks" "$HOME/.gemini/hooks"
 \`\`\`
 
-## 步驟 3：安裝 Ollama、Memory OS 與 BrainOS 雙庫記憶引擎
+---
 
-1. 確認本機已安裝 **Ollama**（若無可透過 \`brew install ollama\` 或 https://ollama.com/download 安裝），啟動後拉取向量嵌入模型：
+### 第 4 步：安裝 Ollama、Memory OS 與 BrainOS 雙庫引擎
+1. 若本機無 \`ollama\` 且有 \`brew\`，執行 \`brew install ollama\`；若無 \`brew\`，提示使用者至 https://ollama.com/download 安裝。
+2. 確認 Ollama 服務啟動後拉取向量嵌入模型：
    \`\`\`bash
    ollama pull nomic-embed-text
    \`\`\`
-2. 執行總部內附的初始化腳本，自動建立共用 \`.venv\`、\`Memory OS\` 與 \`BrainOS\` 資料夾，並寫入 \`~/.gemini/config/mcp_config.json\`：
+3. 帶入第 2 步決定的 Vault 路徑，執行引擎初始化腳本（會自動建立 \`.venv\`、\`Memory OS/global\`、\`Memory OS/projects\`、\`BrainOS\` 與寫入 \`~/.gemini/config/mcp_config.json\`）：
    \`\`\`bash
-   bash "$HOME/AgentProjects/Admin/scripts/setup-memory-engine.sh"
+   BRAIN_VAULT_DIR="<BrainOS路徑>" MEMORY_VAULT_DIR="<Memory OS路徑>" \\
+     bash "$HOME/AgentProjects/Admin/scripts/setup-memory-engine.sh"
    \`\`\`
 
-## 步驟 4：安裝外部 Skills、MCP 與 Plugins（附官方來源與指令）
+---
 
-以下為搭配使用的外部工具與社群技能，請依使用者需求協助安裝或引導登入：
-
+### 第 5 步：安裝外部 Skills、MCP 與 Plugins（推薦模式預設全裝或引導）
 | 類型 | 名稱 | 安裝指令／方式 | 官方來源連結 |
 | :--- | :--- | :--- | :--- |
 | **Skill** | \`agent-browser\` | \`npm install -g agent-browser && agent-browser install\`<br>\`npx vskill@latest install vercel-labs/agent-browser/agent-browser\` | https://github.com/vercel-labs/agent-browser |
 | **Skill** | \`systematic-debugging\` | \`npx skills add obra/superpowers --skill systematic-debugging\` | https://github.com/obra/superpowers |
-| **Skill** | \`unslop\` | 從 GitHub 下載 \`SKILL.md\` 與 \`references/\` 放入 \`Admin/external/unslop\` 並建 Symlink | https://github.com/heydamir/unslop |
-| **MCP** | \`github\` | 依 \`Admin/mcp/mcp.template.json\` 設定，由使用者於終端機用 Python \`getpass\` 輸入 \`GITHUB_PAT\` | https://github.com/github/github-mcp-server |
-| **Plugin** | \`Notion\` | 於 Antigravity Plugins Manager 搜尋並登入授權 Notion 帳號 | Antigravity Marketplace |
+| **Skill** | \`unslop\` | 下載放入 \`Admin/external/unslop\` 並建 Symlink 至 \`~/.gemini/config/skills/unslop\` | https://github.com/heydamir/unslop |
+| **MCP** | \`github\` | 依 \`Admin/mcp/mcp.template.json\` 設定，**提供 \`getpass\` 終端機指令由使用者自行輸入 \`GITHUB_PAT\`** | https://github.com/github/github-mcp-server |
+| **Plugin** | \`Notion\` | 引導使用者於 Antigravity Plugins Manager 登入授權 | Antigravity Marketplace |
 
-## 步驟 5：執行確定性驗證
+---
 
-安裝完成後，請執行以下兩個腳本確認一切正常：
+### 第 6 步：驗證與交付回報
+執行以下兩個確定性檢查腳本確認全部正常：
 \`\`\`bash
 python3 "$HOME/AgentProjects/Admin/scripts/check_rule_budget.py"
 python3 "$HOME/AgentProjects/Admin/scripts/check_hygiene.py"
 \`\`\`
-回報使用者已完成安裝的項目、已建立的 Symlink，以及還需要使用者手動登入（如 Notion / GitHub PAT）的清單。
+最後用白話條列回報使用者：已安裝的路徑、已接好的 Symlink、Memory OS / BrainOS 位置，以及需要使用者手動輸入金鑰或登入的項目（如 \`ollama serve\`、GitHub PAT、Notion 登入）。
 `
     },
     {
@@ -816,6 +826,7 @@ bash "$TARGET_ADMIN/scripts/setup-memory-engine.sh"
 mkdir -p "$HOME/.gemini/config/skills" "$HOME/.claude"
 ln -sfn "$TARGET_ADMIN/global/GEMINI.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$TARGET_ADMIN/global/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+ln -sfn "$TARGET_ADMIN/hooks" "$HOME/.gemini/hooks"
 for s in skill-plan skill-exec skill-verify skill-handover folder-tidy github-board; do
   if [ -d "$TARGET_ADMIN/custom/$s" ]; then
     ln -sfn "$TARGET_ADMIN/custom/$s" "$HOME/.gemini/config/skills/$s"
@@ -825,14 +836,14 @@ done
 python3 "$TARGET_ADMIN/scripts/check_rule_budget.py" || true
 python3 "$TARGET_ADMIN/scripts/check_hygiene.py" || true
 
-echo "[install] 全部設定完成！若要安裝外部 Skills 與 MCP，請讓 AI 讀取 INSTALL_FOR_AGENT.md。"
+echo "[install] 全部設定完成！詳細說明請參閱 README.md。"
 `
     },
     {
       path: "ai-workflow-starter-kit/Admin/RESTORE.md",
       content: `# 新電腦／同事環境還原指南
 
-請直接參閱並執行根目錄的 \`INSTALL_FOR_AGENT.md\`，或執行 \`bash install.sh\`。
+請直接參閱並執行根目錄的 \`README.md\`，或執行 \`bash install.sh\`。
 `
     },
     {
