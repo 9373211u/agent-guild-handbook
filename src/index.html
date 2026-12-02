@@ -122,11 +122,12 @@
         <a href="#top" data-goto="0">總覽</a>
         <a href="#philosophy" data-goto="1">巧思</a>
         <a href="#admin" data-goto="2">Admin</a>
-        <a href="#memory" data-goto="3">雙庫記憶</a>
-        <a href="#workflow" data-goto="4">3A流程</a>
-        <a href="#architecture" data-goto="5">6大支柱</a>
-        <a href="#backup" data-goto="6">雙軌備份</a>
-        <a href="#templates" data-goto="7">打包下載</a>
+        <a href="#memory" data-goto="3">記憶</a>
+        <a href="#workflow" data-goto="4">3A</a>
+        <a href="#blueprint" data-goto="5">全圖解</a>
+        <a href="#architecture" data-goto="6">支柱</a>
+        <a href="#backup" data-goto="7">備份</a>
+        <a href="#templates" data-goto="8">下載</a>
       </nav>
 
       <div class="hud-stats" aria-hidden="true">
@@ -573,10 +574,26 @@
       </div>
     </section>
 
-    <section id="architecture" class="scene" data-scene="5">
+    <section id="blueprint" class="scene" data-scene="5">
       <div class="container">
       <div class="section-head">
-        <h2>05 / 系統 6 大支柱百科（點選看細部流程）</h2>
+        <h2>05 / 系統全圖解：端到端細部系統流程圖</h2>
+        <p>切換下方三個視角，並可點擊圖中任一個像素節點或判斷菱形查看細部說明。</p>
+      </div>
+
+      <div class="blueprint-tabs" id="blueprint-tabs"></div>
+      <div class="blueprint-stage" id="blueprint-stage"></div>
+      <div class="bp-dialog" id="bp-dialog">
+        <span class="bp-dialog-tag">INFO</span>
+        <p>點擊上方流程圖中的任一節點，這裡會顯示該步驟的白話與技術細節。</p>
+      </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="scene" data-scene="6">
+      <div class="container">
+      <div class="section-head">
+        <h2>06 / 系統 6 大支柱百科（點選或左右滑看細部）</h2>
         <p>點選左側任一張像素卡，右側就會彈出對應解法與細部流程圖。</p>
       </div>
 
@@ -587,10 +604,10 @@
       </div>
     </section>
 
-    <section id="backup" class="scene" data-scene="6">
+    <section id="backup" class="scene" data-scene="7">
       <div class="container">
       <div class="section-head">
-        <h2>06 / GitHub + Google Drive 雙軌完整備份：檔案分流傳送帶</h2>
+        <h2>07 / GitHub + Google Drive 雙軌完整備份：檔案分流傳送帶</h2>
         <p>程式碼與大檔案各自走對的車道，換新電腦時 5 分鐘完整還原，不卡頓也不鎖死。</p>
       </div>
 
@@ -635,10 +652,10 @@
       </div>
     </section>
 
-    <section id="templates" class="scene" data-scene="7">
+    <section id="templates" class="scene" data-scene="8">
       <div class="container">
       <div class="section-head">
-        <h2>07 / 打包下載 Starter Kit 與範本庫</h2>
+        <h2>08 / 打包下載 Starter Kit 與範本庫</h2>
         <p>同事可以直接點「打包下載 Starter Kit (.zip)」整包帶走，或切換分頁複製單一設定檔。</p>
       </div>
 
@@ -682,7 +699,7 @@
 
   <div class="scene-pager" id="scene-pager" aria-label="章節切換控制">
     <button id="prev-scene-btn" class="pager-btn" type="button" title="上一幕 (↑)">▲</button>
-    <span id="scene-counter" class="pager-counter">01 / 08</span>
+    <span id="scene-counter" class="pager-counter">01 / 09</span>
     <button id="next-scene-btn" class="pager-btn" type="button" title="下一幕 (↓)">▼</button>
     <span class="pager-hint">滾輪切換</span>
   </div>

@@ -310,12 +310,216 @@ function setupCopyButton() {
 document.body.dataset.mode = "dual";
 renderPillars();
 setupPillarSwipe();
+renderBlueprint();
 renderTemplates();
 setupModeButtons();
 setupCopyButton();
 setupDownloadButtons();
 startLiveTicker();
 setupParallaxAndScroll();
+
+function renderBlueprint() {
+  const tabsEl = document.getElementById("blueprint-tabs");
+  const stageEl = document.getElementById("blueprint-stage");
+  const dialogEl = document.getElementById("bp-dialog");
+  if (!tabsEl || !stageEl || !dialogEl) return;
+
+  const BLUEPRINTS = [
+    {
+      id: "lifecycle",
+      label: "1. 完整任務生命週期",
+      defaultInfo: "從你下達指令開始：載入 Admin 規範 → 3A 規劃鎖定範圍 → 實作與三振停損 → Hook 自動把關 → 寫回 Memory OS。",
+      nodes: {
+        user: "你下達任務指令（Prompt）：系統自動注入 Admin/global 全域規範與當前專案 AGENTS.md。",
+        plan: "Plan 階段：先寫出 Given/When/Then 驗收條件與驗證指令，禁止直接改碼。",
+        scope: "判斷菱形（範圍 ≤ 3 檔？）：若超過 3 個檔案或跨多個行為，必須先拆分任務才准進入 Exec。",
+        exec: "Exec 階段：在隔離視角執行 TDD（Red → Green），嚴禁超出 Plan 鎖定範圍。",
+        strike: "判斷菱形（連錯 3 次？）：若同一錯誤連修 3 次仍未通過，觸發三振停損，回報假設請人類拍板。",
+        verify: "Verify 階段：由乾淨檢查員跑測試，並經 guard_3a.py 與 check_trad_chinese.py 把關。",
+        mem: "完成後將踩坑根因與決策寫回 Memory OS，並用「結論＋唯一明確下一步」回報給你。"
+      },
+      svg: `
+        <svg class="blueprint-svg" viewBox="0 0 880 280" fill="none" shape-rendering="crispEdges">
+          <rect width="880" height="280" fill="#0c1020"/>
+          <path d="M 110 70 L 180 70 M 300 70 L 365 70 M 455 70 L 520 70 M 640 70 L 690 70 M 780 70 L 820 70 L 820 185 L 680 185" stroke="#2d3c5c" stroke-width="3"/>
+          <path class="flow-line" d="M 110 70 L 180 70 M 300 70 L 365 70 M 455 70 L 520 70 M 640 70 L 690 70" stroke="#38d868" stroke-width="2.5"/>
+          <path d="M 410 106 L 410 160 L 240 160 L 240 100" stroke="#f2b632" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M 735 106 L 735 160 L 580 160" stroke="#d82820" stroke-width="2" stroke-dasharray="6 6"/>
+          <rect x="-4" y="-4" width="8" height="8" fill="#4ade80"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 70 70 L 735 70 L 820 70 L 820 185 L 620 185"/></rect>
+
+          <g class="bp-node" data-key="user" transform="translate(18, 44)">
+            <rect width="102" height="52" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">1. 下達指令</text>
+            <text x="12" y="40" fill="#88f8a8" font-size="10" font-family="monospace">Admin SSOT</text>
+          </g>
+          <g class="bp-node" data-key="plan" transform="translate(175, 44)">
+            <rect width="125" height="52" fill="#1e2436" stroke="#e64833" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">2. Plan 規劃</text>
+            <text x="12" y="40" fill="#fca5a5" font-size="10" font-family="monospace">Given/When/Then</text>
+          </g>
+          <g class="bp-node" data-key="scope" transform="translate(360, 34)">
+            <polygon points="50,0 100,36 50,72 0,36" fill="#23293d" stroke="#f2b632" stroke-width="2.5"/>
+            <text x="20" y="34" fill="#fce4a0" font-size="11" font-weight="700">≤ 3 檔?</text>
+            <text x="24" y="48" fill="#cbd5e1" font-size="9.5">否→重拆</text>
+          </g>
+          <g class="bp-node" data-key="exec" transform="translate(515, 44)">
+            <rect width="125" height="52" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">3. Exec 實作</text>
+            <text x="12" y="40" fill="#fde68a" font-size="10" font-family="monospace">Red → Green</text>
+          </g>
+          <g class="bp-node" data-key="strike" transform="translate(685, 34)">
+            <polygon points="50,0 100,36 50,72 0,36" fill="#23293d" stroke="#d82820" stroke-width="2.5"/>
+            <text x="17" y="34" fill="#fca5a5" font-size="11" font-weight="700">錯 3 次?</text>
+            <text x="22" y="48" fill="#cbd5e1" font-size="9.5">是→停損</text>
+          </g>
+          <g class="bp-node" data-key="verify" transform="translate(460, 158)">
+            <rect width="215" height="56" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">4. Verify + Hooks 把關</text>
+            <text x="12" y="42" fill="#88f8a8" font-size="10" font-family="monospace">guard_3a · check_trad_chinese</text>
+          </g>
+          <g class="bp-node" data-key="mem" transform="translate(175, 158)">
+            <rect width="220" height="56" fill="#1e2436" stroke="#2888e8" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">5. 寫回 Memory OS &amp; 回報</text>
+            <text x="12" y="42" fill="#88c8ff" font-size="10" font-family="monospace">save_memory · 唯一明確下一步</text>
+          </g>
+          <path d="M 460 185 L 395 185" stroke="#2888e8" stroke-width="3"/>
+          <text x="260" y="148" fill="#f2b632" font-size="10">否：退回拆分</text>
+          <text x="588" y="148" fill="#fca5a5" font-size="10">是：立即停損回報人類</text>
+        </svg>
+      `
+    },
+    {
+      id: "memoryflow",
+      label: "2. 雙庫記憶讀寫與同步流",
+      defaultInfo: "Memory OS 與 BrainOS 共用引擎但徹底隔離：純 .md 放 iCloud 同步，SQLite 索引留本機，穩定慣例再升格回規範檔。",
+      nodes: {
+        trigger: "遇到新問題、除錯、技術選型或研究查詢時，主動觸發記憶檢索。",
+        m_mcp: "Memory OS（--mode memory）：透過 query_memory 檢索 global/ 與 projects/ 歷史踩坑紀錄。",
+        b_mcp: "BrainOS（--mode brain）：透過 query_brain 與 read_node 讀取 Obsidian 長期知識圖譜（僅作脈絡參考）。",
+        ollama: "共用混合搜尋引擎：結合 BM25 關鍵字與 Ollama（nomic-embed-text）本機向量語意搜尋。",
+        split: "資料與索引分離：純文字 .md 放 iCloud 跨機同步；SQLite 索引留在本機 ~/.local/share/ 避免鎖死。",
+        promote: "記憶升格閘門：若某條動態記憶成為固定慣例，升格寫回 AGENTS.md 或 GEMINI.md，並由 check_rule_budget.py 守住 24 KB 上限。"
+      },
+      svg: `
+        <svg class="blueprint-svg" viewBox="0 0 880 280" fill="none" shape-rendering="crispEdges">
+          <rect width="880" height="280" fill="#0c1020"/>
+          <path d="M 140 138 L 210 72 M 140 138 L 210 205 M 390 72 L 450 138 M 390 205 L 450 138 M 620 138 L 675 72 M 620 138 L 675 205" stroke="#2d3c5c" stroke-width="3"/>
+          <path class="flow-line" d="M 140 138 L 210 72 M 390 72 L 450 138 M 620 138 L 675 72" stroke="#38d868" stroke-width="2.5"/>
+          <path class="flow-line" d="M 140 138 L 210 205 M 390 205 L 450 138 M 620 138 L 675 205" stroke="#f2b632" stroke-width="2.5"/>
+          <rect x="-4" y="-4" width="8" height="8" fill="#4ade80"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 80 138 L 140 138 L 210 72 L 390 72 L 450 138 L 620 138 L 675 72"/></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#f2b632"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.8s" path="M 80 138 L 140 138 L 210 205 L 390 205 L 450 138 L 620 138 L 675 205"/></rect>
+
+          <g class="bp-node" data-key="trigger" transform="translate(20, 112)">
+            <rect width="120" height="52" fill="#1e2436" stroke="#2888e8" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">1. 觸發查詢</text>
+            <text x="12" y="40" fill="#88c8ff" font-size="10">除錯 / 選型 / 研究</text>
+          </g>
+          <g class="bp-node" data-key="m_mcp" transform="translate(210, 44)">
+            <rect width="180" height="56" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">Memory OS MCP</text>
+            <text x="12" y="42" fill="#88f8a8" font-size="10" font-family="monospace">query_memory / save</text>
+          </g>
+          <g class="bp-node" data-key="b_mcp" transform="translate(210, 177)">
+            <rect width="180" height="56" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">BrainOS MCP</text>
+            <text x="12" y="42" fill="#fce4a0" font-size="10" font-family="monospace">query_brain / read_node</text>
+          </g>
+          <g class="bp-node" data-key="ollama" transform="translate(450, 110)">
+            <rect width="170" height="56" fill="#1e2436" stroke="#e64833" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">共用混合搜尋引擎</text>
+            <text x="12" y="42" fill="#fca5a5" font-size="10" font-family="monospace">BM25 + nomic-embed-text</text>
+          </g>
+          <g class="bp-node" data-key="split" transform="translate(675, 44)">
+            <rect width="185" height="56" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">iCloud .md × 本機索引</text>
+            <text x="12" y="42" fill="#88f8a8" font-size="10" font-family="monospace">防 SQLite 多機鎖死</text>
+          </g>
+          <g class="bp-node" data-key="promote" transform="translate(675, 177)">
+            <rect width="185" height="56" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/>
+            <text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">升格回規範 + 24 KB</text>
+            <text x="12" y="42" fill="#fce4a0" font-size="10" font-family="monospace">check_rule_budget.py</text>
+          </g>
+        </svg>
+      `
+    },
+    {
+      id: "backupflow",
+      label: "3. 跨機備份與還原資料流",
+      defaultInfo: "GitHub 管純文字與 Admin 總部，Google Drive / iCloud 管大檔與純 .md 筆記，真實金鑰與索引永遠留本機，換機靠 RESTORE.md 秒速重建。",
+      nodes: {
+        source: "所有專案產出與設定分為三類：純文字程式碼、大型素材筆記、敏感憑證與本機索引。",
+        git: "軌道 A（GitHub）：存放 Admin 總部、Skills、Hooks、RESTORE.md 與各專案純文字程式碼。",
+        drive: "軌道 B（Google Drive / iCloud）：存放 assets/、raw-data/、deliverables/ 與 Memory/BrainOS 純 .md 筆記。",
+        local: "本機隔離區：真實 API Key、Python .venv 與 SQLite 索引絕不進雲端，防止外洩與鎖死。",
+        restore: "換新電腦還原：拉下 GitHub + 登入雲端硬碟，讓 AI 讀取 RESTORE.md（或 INSTALL_FOR_AGENT.md）自動接回全部 Symlink 與索引。"
+      },
+      svg: `
+        <svg class="blueprint-svg" viewBox="0 0 880 280" fill="none" shape-rendering="crispEdges">
+          <rect width="880" height="280" fill="#0c1020"/>
+          <path d="M 150 140 L 240 52 M 150 140 L 240 140 M 150 140 L 240 228 M 470 52 L 580 140 M 470 140 L 580 140 M 470 228 L 580 140" stroke="#2d3c5c" stroke-width="3"/>
+          <path class="flow-line" d="M 150 140 L 240 52 M 470 52 L 580 140" stroke="#2888e8" stroke-width="2.5"/>
+          <path class="flow-line" d="M 150 140 L 240 140 M 470 140 L 580 140" stroke="#f2b632" stroke-width="2.5"/>
+          <rect x="-4" y="-4" width="8" height="8" fill="#88c8ff"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 80 140 L 150 140 L 240 52 L 470 52 L 580 140 L 720 140"/></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#f2b632"><animateMotion dur="3.1s" repeatCount="indefinite" begin="0.7s" path="M 80 140 L 150 140 L 240 140 L 470 140 L 580 140 L 720 140"/></rect>
+
+          <g class="bp-node" data-key="source" transform="translate(20, 114)">
+            <rect width="130" height="52" fill="#1e2436" stroke="#fffdf7" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">專案資產分類</text>
+            <text x="12" y="40" fill="#cbd5e1" font-size="10">三軌嚴格分流</text>
+          </g>
+          <g class="bp-node" data-key="git" transform="translate(240, 26)">
+            <rect width="230" height="52" fill="#1e2436" stroke="#2888e8" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">軌道 A：GitHub 版控區</text>
+            <text x="12" y="40" fill="#88c8ff" font-size="10" font-family="monospace">Admin · src/ · docs/ · RESTORE.md</text>
+          </g>
+          <g class="bp-node" data-key="drive" transform="translate(240, 114)">
+            <rect width="230" height="52" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">軌道 B：Google Drive / iCloud</text>
+            <text x="12" y="40" fill="#fce4a0" font-size="10" font-family="monospace">assets/ · raw-data/ · 純 .md 筆記</text>
+          </g>
+          <g class="bp-node" data-key="local" transform="translate(240, 202)">
+            <rect width="230" height="52" fill="#1e2436" stroke="#d82820" stroke-width="2.5"/>
+            <text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">本機隔離（絕不上雲端）</text>
+            <text x="12" y="40" fill="#fca5a5" font-size="10" font-family="monospace">.env 金鑰 · .venv · SQLite 索引</text>
+          </g>
+          <g class="bp-node" data-key="restore" transform="translate(580, 108)">
+            <rect width="275" height="64" fill="#1e2436" stroke="#38d868" stroke-width="3"/>
+            <text x="14" y="26" fill="#fffdf7" font-size="12.5" font-weight="700">新電腦 5 分鐘還原</text>
+            <text x="14" y="46" fill="#88f8a8" font-size="10" font-family="monospace">RESTORE.md + getpass + Symlink</text>
+          </g>
+        </svg>
+      `
+    }
+  ];
+
+  let activeBpId = BLUEPRINTS[0].id;
+
+  function draw() {
+    const current = BLUEPRINTS.find((b) => b.id === activeBpId) || BLUEPRINTS[0];
+    tabsEl.innerHTML = BLUEPRINTS.map(
+      (b) => `<button class="bp-tab ${b.id === activeBpId ? "is-active" : ""}" data-bp="${b.id}" type="button">${b.label}</button>`
+    ).join("");
+    stageEl.innerHTML = current.svg;
+    dialogEl.innerHTML = `<span class="bp-dialog-tag">FLOW INFO</span><p>${current.defaultInfo}</p>`;
+
+    tabsEl.querySelectorAll(".bp-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeBpId = btn.dataset.bp;
+        draw();
+      });
+    });
+
+    stageEl.querySelectorAll(".bp-node").forEach((node) => {
+      node.addEventListener("click", () => {
+        const key = node.dataset.key;
+        const msg = current.nodes[key] || current.defaultInfo;
+        dialogEl.innerHTML = `<span class="bp-dialog-tag">${key.toUpperCase()}</span><p>${msg}</p>`;
+      });
+    });
+  }
+
+  draw();
+}
 
 function setupParallaxAndScroll() {
   const scenes = Array.from(document.querySelectorAll(".scene[data-scene]"));
@@ -335,9 +539,10 @@ function setupParallaxAndScroll() {
     "CH.3 Admin 設定總部",
     "CH.4 雙塔記憶引擎",
     "CH.5 闖過 3A 三關",
-    "CH.6 點亮 6 座神殿",
-    "CH.7 雙軌貨車備份",
-    "CH.8 開啟黃金寶箱"
+    "CH.6 系統全圖解",
+    "CH.7 點亮 6 座神殿",
+    "CH.8 雙軌貨車備份",
+    "CH.9 開啟黃金寶箱"
   ];
 
   let current = 0;
