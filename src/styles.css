@@ -232,19 +232,17 @@ body {
   background: #1a2030;
 }
 
-.hud-stats {
+.hud-right {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: #38d868;
+  gap: 12px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.hud-rupee,
 .hud-hearts {
+  display: inline-flex;
+  gap: 3px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1784,9 +1782,8 @@ a:focus-visible {
   color: #e2e8f0;
 }
 
-@media (max-width: 1240px) {
-  .hud-slots,
-  .hud-rupee {
+@media (max-width: 1120px) {
+  .hud-hearts {
     display: none;
   }
 }

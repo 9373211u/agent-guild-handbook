@@ -168,23 +168,17 @@
     </div>
   </div>
 
-  <!-- Classic NES Zelda HUD Topbar -->
+  <!-- Classic NES HUD Topbar -->
   <header class="nes-hud">
     <div class="container hud-inner">
-      <div class="hud-left">
-        <a href="#top" class="hud-brand">
-          <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="7" y="1" width="2" height="14" fill="#fce4a0"/>
-            <rect x="4" y="10" width="8" height="2" fill="#d86820"/>
-            <rect x="7" y="2" width="2" height="8" fill="#ffffff"/>
-          </svg>
-          <span>AI WORKFLOW OS</span>
-        </a>
-        <div class="hud-slots" aria-hidden="true">
-          <span class="hud-slot"><small>B</small>📜</span>
-          <span class="hud-slot"><small>A</small>🛡</span>
-        </div>
-      </div>
+      <a href="#top" class="hud-brand">
+        <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="7" y="1" width="2" height="14" fill="#fce4a0"/>
+          <rect x="4" y="10" width="8" height="2" fill="#d86820"/>
+          <rect x="7" y="2" width="2" height="8" fill="#ffffff"/>
+        </svg>
+        <span>AI WORKFLOW OS</span>
+      </a>
 
       <nav class="hud-nav" aria-label="主導覽">
         <a href="#top" data-goto="0">總覽</a>
@@ -198,16 +192,14 @@
         <a href="#templates" data-goto="8">下載</a>
       </nav>
 
-      <div class="hud-stats" aria-hidden="true">
-        <span class="hud-chapter" id="hud-chapter">CH.1 村莊出發</span>
-        <span class="hud-rupee">◆ 24 FILES</span>
-        <span class="hud-hearts">
+      <div class="hud-right">
+        <span class="hud-hearts" aria-hidden="true">
           <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
           <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
           <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
         </span>
+        <a href="./en.html" class="lang-switch" title="Switch to English">EN</a>
       </div>
-      <a href="./en.html" class="lang-switch" title="Switch to English">EN</a>
     </div>
     <div class="scroll-progress-wrap" aria-hidden="true">
       <div class="scroll-progress-bar" id="scroll-progress"></div>
@@ -786,10 +778,10 @@
   </main>
 
   <div class="scene-pager" id="scene-pager" aria-label="章節切換控制">
+    <span class="hud-chapter" id="hud-chapter">CH.1 村莊出發</span>
     <button id="prev-scene-btn" class="pager-btn" type="button" title="上一幕 (↑)">▲</button>
     <span id="scene-counter" class="pager-counter">01 / 09</span>
     <button id="next-scene-btn" class="pager-btn" type="button" title="下一幕 (↓)">▼</button>
-    <span class="pager-hint">滾輪切換</span>
   </div>
 
   <script src="./starter-bundle.js"></script>
