@@ -3,48 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>冒險者公會手冊｜Agent Guild Handbook</title>
+  <title>AI Workflow Handbook｜個人 AI 作業系統架構</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-mark">AG</span>
-        <div>
-          <strong>Agent Guild Handbook</strong>
-          <span class="brand-sub">冒險者公會手冊</span>
-        </div>
-      </div>
-      <nav class="nav-links">
-        <a href="#architecture">6 大架構</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2" y="9" width="12" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand-name">AI Workflow Handbook</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#architecture">核心架構</a>
         <a href="#admin">Admin 總部</a>
-        <a href="#workflow">3A 接單流</a>
+        <a href="#workflow">3A 開發流</a>
         <a href="#memory">雙庫記憶</a>
-        <a href="#templates">抄作業範本</a>
+        <a href="#templates">可複製範本</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="top" class="container">
     <section class="hero">
-      <p class="eyebrow">個人作品集 × 可複製 AI 工作流藍圖</p>
-      <h1>把 AI 從「健忘的實習生」<br />訓練成「照規矩辦事的冒險者公會」</h1>
-      <p class="hero-desc">
-        這是一套給非技術創作者、PM 與獨立開發者的實戰流程：用單一總部統一規則、用雙軌分流保護檔案、用 3A 接單防呆，讓 Antigravity 與 Claude Code 越用越順手。
-      </p>
-      <div class="mode-bar" role="group" aria-label="閱讀模式切換">
-        <span class="mode-label">閱讀視角：</span>
-        <button class="mode-btn is-active" data-mode="dual">雙軌並陳（白話＋技術）</button>
-        <button class="mode-btn" data-mode="plain">只看白話故事</button>
-        <button class="mode-btn" data-mode="tech">只看技術實作</button>
+      <div class="hero-copy">
+        <div class="status-line">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>系統藍圖 · Admin + Memory OS + BrainOS</span>
+        </div>
+        <h1>把零散的 AI 對話，整理成可複製的個人作業系統</h1>
+        <p class="hero-desc">
+          一套給創作者、PM 與獨立工作者的協作架構。以單一總部統一管理規則與技能，透過雙庫分流保存工程除錯與長期知識，讓不同 AI 工具在同一個標準下穩定運作。
+        </p>
+        <div class="hero-actions">
+          <a href="#templates" class="btn-primary">取用範本</a>
+          <a href="#architecture" class="btn-secondary">查看 6 大支柱</a>
+        </div>
+        <div class="mode-bar" role="group" aria-label="閱讀視角切換">
+          <span class="mode-label">閱讀視角</span>
+          <button class="mode-btn is-active" data-mode="dual" type="button">雙軌並陳</button>
+          <button class="mode-btn" data-mode="plain" type="button">白話說明</button>
+          <button class="mode-btn" data-mode="tech" type="button">技術實作</button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="AI 系統即時訊號流架構圖">
+        <div class="topology-header">
+          <span class="mono-meta">system-topology · live flow</span>
+          <span class="mono-meta">SSOT → Runtime → Dual Memory</span>
+        </div>
+        <svg class="topology-svg" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect class="grid-drift" x="-24" y="-24" width="508" height="388" fill="url(#grid)" />
+
+          <!-- Static base paths -->
+          <path d="M 230 74 L 230 132" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+          <path d="M 230 186 C 230 218, 96 206, 96 244" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+          <path d="M 230 186 L 230 244" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+          <path d="M 230 186 C 230 218, 364 206, 364 244" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+
+          <!-- Continuous animated signal flows -->
+          <path class="flow-line flow-fast" d="M 230 74 L 230 132" stroke="#34d399" stroke-width="1.75" stroke-linecap="round" />
+          <path class="flow-line flow-slow" d="M 230 186 C 230 218, 96 206, 96 244" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round" />
+          <path class="flow-line flow-med" d="M 230 186 L 230 244" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" />
+          <path class="flow-line flow-slow-delay" d="M 230 186 C 230 218, 364 206, 364 244" stroke="#a7f3d0" stroke-width="1.5" stroke-linecap="round" />
+
+          <!-- Node 1: Admin SSOT -->
+          <g transform="translate(120, 20)">
+            <rect width="220" height="54" rx="8" fill="#1e2220" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+            <circle cx="20" cy="27" r="4" fill="#34d399" class="node-pulse" />
+            <text x="34" y="24" fill="#f4f1ea" font-size="13" font-weight="500">Admin 設定總部（SSOT）</text>
+            <text x="34" y="41" fill="#9ca3af" font-size="11" font-family="ui-monospace, monospace">rules · skills · hooks · mcp</text>
+          </g>
+
+          <!-- Node 2: Agent Runtime -->
+          <g transform="translate(130, 132)">
+            <rect width="200" height="54" rx="8" fill="#232825" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1.2" />
+            <circle cx="20" cy="27" r="4" fill="#34d399" class="node-pulse-delay" />
+            <text x="34" y="24" fill="#f4f1ea" font-size="13" font-weight="500">AI 執行層（Runtime）</text>
+            <text x="34" y="41" fill="#a7f3d0" font-size="11" font-family="ui-monospace, monospace">Antigravity · Claude Code</text>
+          </g>
+
+          <!-- Node 3a: Memory OS -->
+          <g transform="translate(20, 244)">
+            <rect width="152" height="64" rx="8" fill="#1e2220" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            <text x="14" y="25" fill="#f4f1ea" font-size="12.5" font-weight="500">Memory OS</text>
+            <text x="14" y="42" fill="#9ca3af" font-size="11">工程除錯與決策</text>
+            <text x="14" y="56" fill="#6ee7b7" font-size="10" font-family="ui-monospace, monospace">query_memory</text>
+          </g>
+
+          <!-- Node 3b: Projects -->
+          <g transform="translate(184, 244)">
+            <rect width="112" height="64" rx="8" fill="#1e2220" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            <text x="14" y="25" fill="#f4f1ea" font-size="12.5" font-weight="500">各專案工作區</text>
+            <text x="14" y="42" fill="#9ca3af" font-size="11">3A 開發流</text>
+            <text x="14" y="56" fill="#6ee7b7" font-size="10" font-family="ui-monospace, monospace">AGENTS.md</text>
+          </g>
+
+          <!-- Node 3c: BrainOS -->
+          <g transform="translate(308, 244)">
+            <rect width="132" height="64" rx="8" fill="#1e2220" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+            <text x="14" y="25" fill="#f4f1ea" font-size="12.5" font-weight="500">BrainOS</text>
+            <text x="14" y="42" fill="#9ca3af" font-size="11">長期知識圖譜</text>
+            <text x="14" y="56" fill="#6ee7b7" font-size="10" font-family="ui-monospace, monospace">query_brain</text>
+          </g>
+        </svg>
       </div>
     </section>
 
     <section id="architecture" class="section">
       <div class="section-head">
-        <h2>一、公會的 6 根支柱（點選任一張卡片看細節）</h2>
-        <p>點擊左側模組，右側會顯示它解決了什麼痛點、白話比喻與對應實作。</p>
+        <h2>一、系統的 6 根支柱</h2>
+        <p>點選左側任一模組，右側同步切換對應的痛點、白話解釋與技術實作。</p>
       </div>
 
       <div class="pillar-layout">
@@ -55,33 +134,33 @@
 
     <section id="admin" class="section">
       <div class="section-head">
-        <h2>二、公會總部全景：Admin（SSOT）怎麼管所有東西</h2>
-        <p>所有規則、技能、檢查程式、記憶引擎與服務清單都集中放在 <code>~/AgentProjects/Admin</code>，再用捷徑（Symlink）分派出去。</p>
+        <h2>二、設定總部全景：Admin 如何統管所有元件</h2>
+        <p>所有規則、技能、把關腳本、記憶引擎與服務清單都集中於 <code>~/AgentProjects/Admin</code>，透過符號連結分派給各工具。</p>
       </div>
 
-      <div class="admin-grid">
-        <div class="step-card">
-          <span class="step-tag">global/ · projects/</span>
+      <div class="two-col-grid">
+        <div class="info-card">
+          <span class="mono-tag">global/ · projects/</span>
           <h3>規則正本中心</h3>
           <p class="plain-text">把 Antigravity（<code>GEMINI.md</code>）、Claude Code（<code>CLAUDE.md</code>）與各專案規範集中在總部，改一次全部工具同步。</p>
-          <p class="tech-text">透過 Symlink 映射至 <code>~/.gemini/GEMINI.md</code> 與 <code>~/.claude/CLAUDE.md</code>，搭配 <code>RESTORE.md</code> 一鍵換機還原。</p>
+          <p class="tech-text">透過 Symlink 映射至 <code>~/.gemini/GEMINI.md</code> 與 <code>~/.claude/CLAUDE.md</code>，搭配 <code>RESTORE.md</code> 完成新機還原。</p>
         </div>
-        <div class="step-card">
-          <span class="step-tag">custom/ · external/</span>
-          <h3>技能卡倉庫（Skills）</h3>
-          <p class="plain-text">自己寫的流程（如 3A、整理資料夾）放 <code>custom/</code>；外面學來的技能放 <code>external/</code>，井水不犯河水。</p>
-          <p class="tech-text">分離客製技能與第三方來源，避免更新衝突；各工具透過 Symlink 讀取同一份技能目錄。</p>
+        <div class="info-card">
+          <span class="mono-tag">custom/ · external/</span>
+          <h3>技能模組倉庫（Skills）</h3>
+          <p class="plain-text">自製工作流程放 <code>custom/</code>，社群引入技能放 <code>external/</code>，兩邊分離避免更新覆蓋。</p>
+          <p class="tech-text">維持單一來源並以 Symlink 連結至各工具讀取路徑，確保所有 Agent 遵循一致的流程定義。</p>
         </div>
-        <div class="step-card">
-          <span class="step-tag">mcp/ · hooks/</span>
-          <h3>安全外掛與自動把關</h3>
-          <p class="plain-text">外掛清單只留「空格子」，不存真實密碼；同時用自動檢查程式盯緊繁體中文與 3A 流程。</p>
-          <p class="tech-text"><code>mcp.template.json</code> 使用 <code>${ENV_VAR}</code> 佔位符；<code>hooks/guard_3a.py</code> 與 <code>check_trad_chinese.py</code> 執行確定性檢查。</p>
+        <div class="info-card">
+          <span class="mono-tag">mcp/ · hooks/</span>
+          <h3>安全範本與自動把關</h3>
+          <p class="plain-text">外掛設定只保留空格子不存真實密碼；同時用自動檢查程式盯緊繁體中文輸出與開發流程。</p>
+          <p class="tech-text"><code>mcp.template.json</code> 僅存 <code>${ENV_VAR}</code> 佔位符；<code>hooks/guard_3a.py</code> 與 <code>check_trad_chinese.py</code> 執行確定性檢查。</p>
         </div>
-        <div class="step-card">
-          <span class="step-tag">scripts/ · services/</span>
+        <div class="info-card">
+          <span class="mono-tag">scripts/ · services/</span>
           <h3>共用引擎與服務總控台</h3>
-          <p class="plain-text">Memory OS / BrainOS 的共用搜尋引擎、規則容量檢查與「按需開關」的本機服務總控台都在這。</p>
+          <p class="plain-text">Memory OS 與 BrainOS 的共用搜尋引擎、規則容量檢查，以及按需開關的本機服務總控台皆集中於此。</p>
           <p class="tech-text">包含 <code>memory_engine/</code>、<code>check_rule_budget.py</code>、<code>check_hygiene.py</code> 與 <code>services/control_server.py</code>。</p>
         </div>
       </div>
@@ -89,28 +168,31 @@
 
     <section id="workflow" class="section">
       <div class="section-head">
-        <h2>三、3A 微型開發流：先畫靶再射箭，最後換人驗收</h2>
-        <p>每次只接「1～3 個檔案」的小任務，搭配程式自動檢查（Hook），避免 AI 一次改太多又亂報完工。</p>
+        <h2>三、3A 微型開發流：先對齊範圍，再隔離實作與獨立驗收</h2>
+        <p>每次修改限定 1 至 3 個檔案，搭配自動檢查程式（Hook），防止一次改動過大或未驗證就回報完成。</p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-tag">Step 1 · Plan</span>
+      <div class="pipeline-grid">
+        <div class="pipeline-track" aria-hidden="true">
+          <div class="pipeline-beam"></div>
+        </div>
+        <div class="info-card">
+          <span class="mono-tag">01 · Plan</span>
           <h3>鎖定微範圍與驗收條件</h3>
-          <p class="plain-text">先講清楚「只改哪幾個檔案」、「做完要看到什麼結果」，雙方對齊才准動手。</p>
+          <p class="plain-text">動手前先講清楚只改哪幾個檔案、完成後要看到什麼結果，雙方對齊才開始。</p>
           <p class="tech-text">產出 Given / When / Then 驗收案例與驗證指令，禁止直接進入無邊界修改。</p>
         </div>
-        <div class="step-card">
-          <span class="step-tag">Step 2 · Exec</span>
+        <div class="info-card">
+          <span class="mono-tag">02 · Exec</span>
           <h3>隔離實作與三振停損</h3>
-          <p class="plain-text">專心寫程式與測試；同一個錯連修 3 次還沒過就立刻停手回報，不硬猜亂改。</p>
-          <p class="tech-text">單一上下文執行 TDD（Red → Green），超範圍或達 3-strike 即觸發停損。</p>
+          <p class="plain-text">專心完成程式與測試；同一個錯誤連修 3 次仍未通過就立刻停手回報，避免越改越亂。</p>
+          <p class="tech-text">單一上下文執行 TDD（Red → Green），超出範圍或達 3-strike 即觸發停損。</p>
         </div>
-        <div class="step-card">
-          <span class="step-tag">Step 3 · Verify</span>
-          <h3>獨立檢查員驗收</h3>
-          <p class="plain-text">換一位沒寫過這段程式的檢查員跑測試，確保沒有作弊或漏測，再交給你拍板。</p>
-          <p class="tech-text">乾淨 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
+        <div class="info-card">
+          <span class="mono-tag">03 · Verify</span>
+          <h3>獨立檢查與結果回報</h3>
+          <p class="plain-text">換由乾淨的檢查視角跑完測試，確認沒有跳過或放寬條件，再交由使用者確認。</p>
+          <p class="tech-text">獨立 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
         </div>
       </div>
     </section>
@@ -118,41 +200,41 @@
     <section id="memory" class="section">
       <div class="section-head">
         <h2>四、雙庫記憶引擎：Memory OS × BrainOS</h2>
-        <p>用同一套共用搜尋引擎掛出兩本筆記本；純 Markdown 放 iCloud 同步，SQLite 索引留在本機不鎖死。</p>
+        <p>用同一套搜尋引擎掛載兩本分開的筆記本；純 Markdown 放 iCloud 同步，SQLite 索引留在本機避免鎖死。</p>
       </div>
 
-      <div class="memory-grid">
-        <div class="step-card">
-          <span class="step-tag">Memory OS · 工程動態記憶</span>
-          <h3>記「怎麼修、怎麼做、踩過什麼雷」</h3>
-          <p class="plain-text">分 <code>global/</code> 與 <code>projects/&lt;專案&gt;/</code> 兩層目錄，除錯或做架構決定時自動查詢與寫回；變成固定慣例就升格回規範檔。</p>
+      <div class="two-col-grid">
+        <div class="info-card">
+          <span class="mono-tag">Memory OS · 工程動態記憶</span>
+          <h3>記錄專案除錯、環境踩坑與架構決策</h3>
+          <p class="plain-text">分為 <code>global/</code> 與 <code>projects/&lt;專案&gt;/</code> 兩層目錄，除錯前先查詢、解完問題後寫回精簡結論；若成為固定慣例則升格回規範檔。</p>
           <p class="tech-text">MCP 實例 <code>memory-os</code>（<code>--mode memory</code>），提供 <code>query_memory</code> / <code>read_memory</code> / <code>save_memory</code>，索引存於 <code>~/.local/share/memory-os/index</code>。</p>
         </div>
-        <div class="step-card">
-          <span class="step-tag">BrainOS · 個人知識圖譜（k-graph-os）</span>
-          <h3>記「長期研究、方法論、跨領域洞察」</h3>
-          <p class="plain-text">直接接上 Obsidian Vault，讓 AI 在需要背景脈絡時查閱你的長期知識庫，並把值得沉澱的洞察寫回圖譜。</p>
+        <div class="info-card">
+          <span class="mono-tag">BrainOS · 個人知識圖譜（k-graph-os）</span>
+          <h3>記錄長期研究、方法論與跨領域洞察</h3>
+          <p class="plain-text">直接串接 Obsidian Vault，讓 AI 在需要背景脈絡時查閱長期知識庫，並可將值得沉澱的洞察寫回圖譜。</p>
           <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
         </div>
       </div>
 
-      <div class="memory-note">
-        <p class="plain-text"><strong>為什麼要「筆記放 iCloud、索引留本機」？</strong> 因為兩台電腦同時同步 SQLite 資料庫會鎖死壞掉；只同步純文字 <code>.md</code> 筆記，換電腦時本機自動重建索引，安全又可以用 Obsidian 直接看。</p>
-        <p class="tech-text"><strong>共用引擎與容量防線：</strong>兩者共用 <code>Admin/scripts/memory_engine/mcp_server.py</code> 與 <code>~/.local/share/memory-engine/.venv</code>；搭配 <code>check_rule_budget.py</code> 守住 24 KB 規則上限（75% 黃燈、90% 紅燈攔截）。</p>
+      <div class="note-banner">
+        <p class="plain-text"><strong>為什麼「筆記放 iCloud、索引留本機」：</strong>多台電腦同時同步 SQLite 資料庫容易發生檔案鎖死；只同步純文字 <code>.md</code> 筆記，本機各自維護索引，既安全也能直接用 Obsidian 瀏覽編輯。</p>
+        <p class="tech-text"><strong>共用引擎與容量防線：</strong>兩庫共用 <code>Admin/scripts/memory_engine/mcp_server.py</code> 與 <code>~/.local/share/memory-engine/.venv</code>；搭配 <code>check_rule_budget.py</code> 守住 24 KB 規則上限（75% 警告、90% 阻擋）。</p>
       </div>
     </section>
 
     <section id="templates" class="section">
       <div class="section-head">
-        <h2>五、直接抄作業：5 份開箱即用範本</h2>
-        <p>挑選下方分頁，按「複製範本」即可貼到你自己的 AI 工具或專案裡使用。</p>
+        <h2>五、可複製範本庫</h2>
+        <p>切換下方分頁檢視內容，按「複製範本」即可套用到自己的環境或新專案。</p>
       </div>
 
       <div class="template-box">
         <div class="template-tabs" id="template-tabs"></div>
         <div class="template-toolbar">
           <span id="template-desc" class="template-desc"></span>
-          <button id="copy-btn" class="copy-btn" type="button">複製範本內容</button>
+          <button id="copy-btn" class="copy-btn" type="button">複製範本</button>
         </div>
         <pre class="template-code"><code id="template-code"></code></pre>
       </div>
@@ -161,8 +243,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Agent Guild Handbook · 冒險者公會手冊</span>
-      <span>以純靜態 HTML/CSS/JS 建置，可直接於本機或 GitHub Pages 運行</span>
+      <span>AI Workflow Handbook · Admin + Memory OS + BrainOS</span>
+      <span>純靜態前端建置，無外部相依</span>
     </div>
   </footer>
 

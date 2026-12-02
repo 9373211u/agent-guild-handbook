@@ -1,29 +1,29 @@
-# 冒險者公會手冊（Agent Guild Handbook）
+# AI 工作流架構手冊（AI Workflow Handbook）
 
-> **把 AI 從「只會聊天的實習生」，訓練成「有規矩、有記憶、會自檢的冒險者團隊」。**
+> **把零散的 AI 對話，整理成「有規範、有記憶、可複製」的個人作業系統。**
 
-這是一套給個人創作者、PM 與非技術背景工作者使用的 **AI 流程架構藍圖**。無論你是用 Antigravity、Claude Code 還是其他 AI 開發工具，都能直接參考這套設計，或複製 `templates/` 裡的範本套用到自己的電腦。
+這是一套給非技術創作者、PM 與獨立工作者使用的 **AI 協作架構藍圖**。核心由 **`Admin`（設定總部）＋ `Memory OS`（工程記憶）＋ `BrainOS`（知識圖譜）** 組成，讓 Antigravity、Claude Code 等工具在同一個標準下協作，並可將 `templates/` 內的範本直接複製到自己的電腦使用。
 
 ---
 
-## 快速瀏覽（你想做什麼？）
+## 快速瀏覽
 
-| 目的 | 直接點這裡 | 說明 |
+| 目的 | 入口 | 說明 |
 | :--- | :--- | :--- |
-| **逛互動圖解網站** | [src/index.html](./src/index.html) | 本機雙擊或在瀏覽器開啟，用視覺化卡片逛完整套流程 |
-| **看白話架構指南** | [docs/architecture-guide.md](./docs/architecture-guide.md) | 用「公會總部＋任務看板＋雙層筆記本」比喻講透 6 大核心設計 |
-| **直接抄作業（範本）** | [templates/](./templates/) | 包含全域規則、專案規範、安全 MCP 範本與 3A 任務流程範本 |
+| **互動架構展示頁** | [src/index.html](./src/index.html) | 本機開啟即可瀏覽系統全貌、雙軌說明與動態架構圖 |
+| **完整架構指南** | [docs/architecture-guide.md](./docs/architecture-guide.md) | 用白話與技術雙軌講解 6 大核心設計 |
+| **可複製範本庫** | [templates/](./templates/) | 包含總部結構、全域規則、專案規範、MCP 安全範本與 3A 流程 |
 
 ---
 
-## 這套流程解決了什麼痛點？
+## 這套架構解決了什麼問題
 
-1. **換個工具規則就散掉？** → **單一真實來源（SSOT + Symlink）**：所有規則集中放在一個總部資料夾，用捷徑同步給所有 AI 工具。
-2. **大檔案塞爆 Git、AI 亂開資料夾？** → **雙軌備份 + 三層目錄上限**：純文字進 GitHub、大檔進 Google Drive，目錄最多 3 層。
-3. **AI 一次改太多壞掉又愛亂報完工？** → **3A 微型開發流 + Hook 防呆**：先鎖定 1～3 個檔案寫驗收條件（Plan），再隔離實作（Exec），最後獨立驗收（Verify），加上程式自動檢查。
-4. **每次開新對話都要重新解釋背景？** → **雙庫記憶分流（Memory OS × BrainOS）**：同一套共用引擎分掛雙實例，工程除錯記在 `Memory OS`、個人研究脈絡記在 `BrainOS`（Obsidian），純 `.md` 走 iCloud、索引留本機避免鎖死。
-5. **本機開一堆背景服務吃資源？** → **按需服務總控台**：不設開機自啟，需要時再一鍵開關。
-6. **AI 回覆落落長、充滿看不懂的術語？** → **ADHD 友善與白話雙軌**：第一行直給重點與動作，技術名詞旁必附白話解釋。
+1. **換個 AI 工具規則就散掉** → **設定總部 `Admin`（SSOT + Symlink）**：規則、Skills、Hooks 與共用腳本集中放在總部，用符號連結同步給所有工具。
+2. **大檔案塞爆 Git、資料夾越開越亂** → **雙軌備份 + 三層目錄上限**：純文字進 GitHub、大檔進 Google Drive，目錄最多 3 層。
+3. **AI 一次改太多壞掉又亂報完工** → **3A 微型開發流 + Hook 防呆**：先鎖定 1～3 個檔案寫驗收條件（Plan），再隔離實作（Exec），最後獨立驗收（Verify）。
+4. **每次開新對話都要重新解釋背景** → **雙庫記憶分流（`Memory OS` × `BrainOS`）**：同一套搜尋引擎分掛雙實例，工程除錯記在 `Memory OS`、個人研究脈絡記在 `BrainOS`，純 `.md` 走 iCloud、索引留本機避免鎖死。
+5. **本機開一堆背景服務吃資源** → **按需服務總控台**：禁止開機自啟，需要時再透過總控台一鍵開關。
+6. **AI 回覆落落長、充滿看不懂的術語** → **白話雙軌與低認知負荷輸出**：第一行直給重點與動作，技術名詞旁必附白話解釋。
 
 ---
 
@@ -38,24 +38,12 @@ agent-guild-handbook/
 │   └── architecture-guide.md    # 6 大核心架構白話＋技術雙軌指南
 ├── templates/
 │   ├── admin-structure.md       # Admin 設定總部（SSOT）目錄與 Symlink 範本
-│   ├── global-rules.md          # 全域工作規範範本（可複製給你的 AI）
+│   ├── global-rules.md          # 全域工作規範範本
 │   ├── project-agents.md        # 單一專案 AGENTS.md 範本
 │   ├── mcp.template.json        # 零金鑰洩漏的 MCP 設定範本
 │   └── 3a-workflow.md           # 3A 開發流（Plan / Exec / Verify）速查範本
 └── src/
     ├── index.html               # 互動式流程架構展示網頁
-    ├── styles.css               # 網頁樣式（深色酒館／手冊風格）
-    └── app.js                   # 互動切換、雙軌視角與範本一鍵複製
+    ├── styles.css               # 網頁樣式（低干擾、建築藍圖風格）
+    └── app.js                   # 互動切換、雙軌視角與範本複製
 ```
-
----
-
-## 如何在本機預覽互動網頁？
-
-直接在終端機執行任一指令即可在瀏覽器預覽：
-
-```bash
-python3 -m http.server 8080 --directory src
-```
-
-接著打開瀏覽器前往 `http://localhost:8080`。
