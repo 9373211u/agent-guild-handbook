@@ -385,7 +385,11 @@ body {
 #memory.is-leaving .tactile-card:nth-child(2) { animation: fly-out-right 0.34s ease-in both; }
 
 /* Scene 4: 3A Workflow (Hero runner enters first, then 3 stages march in from right -> exit left) */
-#workflow.is-active .pipeline-runner { animation: fly-in-left 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both; }
+#workflow.is-active .large-project-box {
+  margin-top: 18px;
+}
+
+.pipeline-runner { animation: fly-in-left 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both; }
 #workflow.is-active .step-card:nth-child(2) { animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
 #workflow.is-active .step-card:nth-child(3) { animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
 #workflow.is-active .step-card:nth-child(4) { animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
@@ -774,6 +778,10 @@ body {
   background: #fb923c;
   border: 2px solid #f2b632;
   animation: fireball-block 1.8s steps(6) infinite;
+}
+
+.large-project-box {
+  margin-top: 18px;
 }
 
 .pipeline-runner {

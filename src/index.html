@@ -236,7 +236,7 @@
         </div>
         <h1>把零散的 AI 對話，變成會自己記筆記、照規矩走的個人作業系統</h1>
         <p class="hero-desc">
-          這是一套可以整包帶走的實戰工作系統。用 <strong>Admin</strong> 當總部、<strong>Memory OS</strong> 記工程踩坑、<strong>BrainOS</strong> 存長期知識，再用 <strong>GitHub + Google Drive</strong> 雙軌備份，同事解壓就能直接開工。
+          這是一套可以整包帶走的實戰工作系統。用 <strong>Admin</strong> 當總部、<strong>Memory OS</strong> 記工程踩坑、<strong>BrainOS</strong> 存長期知識，再用 <strong>GitHub + Google Drive</strong> 雙軌備份，解壓就能直接開工。
         </p>
         <div class="hero-actions">
           <button id="hero-download-btn" class="btn-primary" type="button">
@@ -638,6 +638,25 @@
           <p class="plain-text">換由乾淨的檢查視角跑完測試，確認沒有跳過或放寬條件，再交由使用者確認。</p>
           <p class="tech-text">獨立 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
         </div>
+      </div>
+
+      <div class="tactile-card large-project-box">
+        <div class="card-top-row">
+          <span class="mono-tag tag-blue">大型專案擴展模式</span>
+          <span class="anim-badge anim-sync" aria-hidden="true">[WORKTREE] 並行隔離</span>
+        </div>
+        <h3>遇到大型專案或複雜功能怎麼辦：先問清楚、拆成小塊、多工隔離跑</h3>
+        <div class="subflow" aria-label="大型專案處理流程">
+          <span class="sf-node">grilling 逐題收斂</span>
+          <span class="sf-arrow">→</span>
+          <span class="sf-node">拆成多個 1–3 檔小任務</span>
+          <span class="sf-arrow">→</span>
+          <span class="sf-node">git worktree 隔離並行</span>
+          <span class="sf-arrow">→</span>
+          <span class="sf-node sf-ok">逐一 Verify 合併</span>
+        </div>
+        <p class="plain-text">大專案不能一次叫 AI 全部改完。先讓 AI 一題題跟你確認邊界，再把大目標拆成數個 3A 小任務；需要多個 AI 同時動工時，各自開獨立工作區互不覆蓋，驗收通過才合併。</p>
+        <p class="tech-text">以 <code>grilling</code> 收斂設計樹 → 拆分為多張 3A 任務卡 → 多 Agent 並行寫入強制透過 <code>git worktree</code>（<code>Workspace: "share"</code>）隔離分支與指定獨立測試 Port，合併後立即清理暫時分支。</p>
       </div>
       </div>
     </section>
