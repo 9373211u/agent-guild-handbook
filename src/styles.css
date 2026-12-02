@@ -1563,14 +1563,63 @@ a:focus-visible {
 }
 
 @media (max-width: 900px) {
+  html,
+  body {
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .parallax-bg,
+  .scene-pager,
+  .scroll-progress-wrap,
   .hud-slots,
   .hud-stats {
-    display: none;
+    display: none !important;
+  }
+
+  .hud-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .hud-nav {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .stage-viewport {
+    height: auto;
+    overflow: visible;
+  }
+
+  .scene,
+  .scene.is-leaving,
+  .scene.is-active {
+    position: static;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    overflow: visible;
+    padding: 28px 0;
+    transform: none !important;
+    transition: none !important;
+    border-bottom: 2px solid var(--border-soft);
+  }
+
+  .scene *,
+  .scene.is-active *,
+  .scene.is-leaving * {
+    animation: none !important;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    padding: 16px 0;
+    min-height: auto;
+    padding: 12px 0;
   }
 
   .pillar-layout,

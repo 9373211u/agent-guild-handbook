@@ -302,8 +302,16 @@ function setupParallaxAndScroll() {
   let current = 0;
   let lastSwitchAt = 0;
   const total = Math.max(1, scenes.length);
+  const isMobile = () => (window.innerWidth || 1200) <= 900;
 
   function goToScene(nextIdx) {
+    if (isMobile()) {
+      const target = scenes[Math.max(0, Math.min(total - 1, nextIdx))];
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
     const clamped = Math.max(0, Math.min(total - 1, nextIdx));
     const prevIdx = current;
     current = clamped;
@@ -364,6 +372,7 @@ function setupParallaxAndScroll() {
   window.addEventListener(
     "wheel",
     (e) => {
+      if (isMobile()) return;
       if (Math.abs(e.deltaY) < 12) return;
       const activeScene = scenes[current];
       const codeBox = e.target && e.target.closest ? e.target.closest(".template-code") : null;
@@ -382,6 +391,7 @@ function setupParallaxAndScroll() {
   );
 
   window.addEventListener("keydown", (e) => {
+    if (isMobile()) return;
     if (e.key === "ArrowDown" || e.key === "PageDown") {
       e.preventDefault();
       tryStep(1);
