@@ -1,5 +1,7 @@
 # AI 工作流架構手冊（AI Workflow Handbook）
 
+> **Language**: 繁體中文 | [English](./README.en.md) · **Interactive Site**: [繁中版](./src/index.html) | [English](./src/en.html)
+
 > **把零散的 AI 對話，整理成「有規範、有記憶、可複製」的個人作業系統。**
 
 這是一套給非技術創作者、PM 與獨立工作者使用的 **AI 協作架構藍圖**。核心由 **`Admin`（設定總部）＋ `Memory OS`（工程記憶）＋ `BrainOS`（知識圖譜）** 組成，讓 Antigravity、Claude Code 等工具在同一個標準下協作，並可將 `templates/` 內的範本直接複製到自己的電腦使用。

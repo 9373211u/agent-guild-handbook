@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workflow Handbook｜8-Bit Personal AI Operating System</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Hyrule Overworld Multi-Layer Tilemap Parallax + Animated Sprites -->
+  <div class="parallax-bg" aria-hidden="true">
+    <div class="sky-tint" id="sky-tint"></div>
+    <div class="px-layer px-far" data-speed="0.16" data-xspeed="-0.04">
+      <svg class="px-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+        <defs>
+          <pattern id="sand-tile" width="32" height="32" patternUnits="userSpaceOnUse">
+            <rect width="32" height="32" fill="#f3dfa8"/>
+            <rect x="4" y="6" width="2" height="2" fill="#e0c67c"/>
+            <rect x="20" y="18" width="2" height="2" fill="#e0c67c"/>
+            <rect x="12" y="26" width="2" height="2" fill="#d4b464"/>
+            <rect x="26" y="8" width="2" height="2" fill="#fff2c8"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="720" fill="url(#sand-tile)" />
+        <g fill="#fffdf7" opacity="0.75">
+          <rect x="110" y="70" width="64" height="16"/><rect x="126" y="54" width="32" height="16"/>
+          <rect x="520" y="110" width="80" height="16"/><rect x="540" y="94" width="40" height="16"/>
+          <rect x="920" y="60" width="64" height="16"/><rect x="936" y="44" width="32" height="16"/>
+        </g>
+        <g fill="#d8be7c" opacity="0.65">
+          <rect x="0" y="520" width="1200" height="200"/>
+          <rect x="60" y="470" width="96" height="50"/>
+          <rect x="320" y="490" width="128" height="30"/>
+          <rect x="760" y="460" width="112" height="60"/>
+          <rect x="1020" y="485" width="96" height="35"/>
+        </g>
+      </svg>
+      <svg class="bg-dragon" width="96" height="72" viewBox="0 0 24 18" shape-rendering="crispEdges">
+        <g class="bg-dragon-wing">
+          <rect x="5" y="1" width="6" height="2" fill="#f2b632"/>
+          <rect x="4" y="3" width="8" height="3" fill="#e64833"/>
+          <rect x="6" y="4" width="4" height="2" fill="#fca5a5"/>
+        </g>
+        <rect x="1" y="9" width="4" height="2" fill="#b91c1c"/>
+        <rect x="4" y="7" width="10" height="5" fill="#d82820"/>
+        <rect x="6" y="10" width="7" height="2" fill="#fce4a0"/>
+        <rect x="13" y="4" width="2" height="2" fill="#fce4a0"/>
+        <rect x="14" y="6" width="6" height="4" fill="#e64833"/>
+        <rect x="17" y="7" width="1" height="1" fill="#fffdf7"/>
+        <rect x="20" y="8" width="3" height="2" fill="#fb923c" class="bg-dragon-fire"/>
+      </svg>
+    </div>
+
+    <div class="px-layer px-mid" data-speed="0.38" data-xspeed="0.06">
+      <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+        <g transform="translate(56, 140) scale(3)">
+          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/><rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
+          <rect x="3" y="2" width="10" height="11" fill="#188838"/><rect x="2" y="4" width="12" height="7" fill="#188838"/>
+          <rect x="4" y="3" width="4" height="3" fill="#58d854"/><rect x="9" y="5" width="3" height="2" fill="#58d854"/>
+        </g>
+        <g transform="translate(1060, 220) scale(3)">
+          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/><rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
+          <rect x="3" y="2" width="10" height="11" fill="#188838"/><rect x="2" y="4" width="12" height="7" fill="#188838"/>
+          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
+        </g>
+        <g transform="translate(80, 560) scale(3)">
+          <rect x="2" y="2" width="12" height="12" fill="#683818"/><rect x="3" y="3" width="10" height="10" fill="#985828"/>
+          <rect x="4" y="4" width="4" height="3" fill="#c87838"/><rect x="9" y="8" width="3" height="3" fill="#c87838"/>
+        </g>
+        <g transform="translate(96, 515) scale(3)" class="bg-torch">
+          <rect x="3" y="6" width="2" height="6" fill="#683818"/><rect x="2" y="2" width="4" height="4" fill="#e64833"/>
+          <rect x="3" y="1" width="2" height="3" fill="#f2b632"/><rect x="3" y="3" width="2" height="2" fill="#fffdf7"/>
+        </g>
+      </svg>
+      <svg class="bg-slime-king" width="84" height="84" viewBox="0 0 18 18" shape-rendering="crispEdges">
+        <rect x="5" y="1" width="2" height="2" fill="#f2b632"/><rect x="8" y="0" width="2" height="3" fill="#f2b632"/><rect x="11" y="1" width="2" height="2" fill="#f2b632"/>
+        <rect x="5" y="3" width="8" height="2" fill="#d86820"/><rect x="6" y="3" width="2" height="1" fill="#d82820"/><rect x="10" y="3" width="2" height="1" fill="#38d868"/>
+        <rect x="4" y="5" width="10" height="2" fill="#1d4ed8"/><rect x="2" y="7" width="14" height="7" fill="#2563eb"/>
+        <rect x="1" y="9" width="16" height="5" fill="#2563eb"/><rect x="2" y="14" width="14" height="2" fill="#1e3a8a"/>
+        <rect x="4" y="7" width="3" height="2" fill="#93c5fd"/>
+        <rect x="5" y="9" width="2" height="3" fill="#fffdf7"/><rect x="11" y="9" width="2" height="3" fill="#fffdf7"/>
+        <rect x="6" y="10" width="1" height="2" fill="#181818"/><rect x="11" y="10" width="1" height="2" fill="#181818"/>
+        <rect x="7" y="13" width="4" height="1" fill="#181818"/>
+      </svg>
+      <svg class="bg-bat" width="54" height="36" viewBox="0 0 18 12" shape-rendering="crispEdges">
+        <rect x="1" y="2" width="4" height="3" fill="#6b21a8"/><rect x="13" y="2" width="4" height="3" fill="#6b21a8"/>
+        <rect x="4" y="4" width="10" height="4" fill="#9333ea"/><rect x="7" y="3" width="4" height="5" fill="#581c87"/>
+        <rect x="7" y="5" width="1" height="1" fill="#f2b632"/><rect x="10" y="5" width="1" height="1" fill="#f2b632"/>
+      </svg>
+    </div>
+
+    <div class="px-layer px-near" data-speed="0.72" data-xspeed="-0.08">
+      <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+        <g transform="translate(160, 260) scale(3)" class="bg-rupee">
+          <rect x="2" y="0" width="4" height="12" fill="#181818"/><rect x="1" y="2" width="6" height="8" fill="#181818"/>
+          <rect x="2" y="2" width="4" height="8" fill="#38d868"/><rect x="3" y="3" width="1" height="5" fill="#b8f8c8"/>
+        </g>
+        <g transform="translate(990, 380) scale(3)" class="bg-rupee-delay">
+          <rect x="2" y="0" width="4" height="12" fill="#181818"/><rect x="1" y="2" width="6" height="8" fill="#181818"/>
+          <rect x="2" y="2" width="4" height="8" fill="#2888e8"/><rect x="3" y="3" width="1" height="5" fill="#a8d8ff"/>
+        </g>
+        <g transform="translate(260, 120) scale(3)" class="bg-coin">
+          <rect x="2" y="0" width="4" height="10" fill="#181818"/><rect x="1" y="2" width="6" height="6" fill="#181818"/>
+          <rect x="2" y="1" width="4" height="8" fill="#f2b632"/><rect x="3" y="3" width="2" height="4" fill="#fffdf7"/>
+        </g>
+        <g transform="translate(940, 180) scale(3)" class="bg-coin-delay">
+          <rect x="2" y="0" width="4" height="10" fill="#181818"/><rect x="1" y="2" width="6" height="6" fill="#181818"/>
+          <rect x="2" y="1" width="4" height="8" fill="#f2b632"/><rect x="3" y="3" width="2" height="4" fill="#fffdf7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Classic NES HUD Topbar -->
+  <header class="nes-hud">
+    <div class="container hud-inner">
+      <div class="hud-left">
+        <a href="#top" class="hud-brand">
+          <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="7" y="1" width="2" height="14" fill="#fce4a0"/><rect x="4" y="10" width="8" height="2" fill="#d86820"/><rect x="7" y="2" width="2" height="8" fill="#ffffff"/>
+          </svg>
+          <span>AI WORKFLOW OS</span>
+        </a>
+        <div class="hud-slots" aria-hidden="true">
+          <span class="hud-slot"><small>B</small>📜</span>
+          <span class="hud-slot"><small>A</small>🛡</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="Main navigation">
+        <a href="#top" data-goto="0">Overview</a>
+        <a href="#philosophy" data-goto="1">Principles</a>
+        <a href="#admin" data-goto="2">Admin</a>
+        <a href="#memory" data-goto="3">Memory</a>
+        <a href="#workflow" data-goto="4">3A Flow</a>
+        <a href="#blueprint" data-goto="5">Blueprints</a>
+        <a href="#architecture" data-goto="6">6 Pillars</a>
+        <a href="#backup" data-goto="7">Backup</a>
+        <a href="#templates" data-goto="8">Download</a>
+      </nav>
+
+      <div class="hud-stats" aria-hidden="true">
+        <span class="hud-chapter" id="hud-chapter">CH.1 Start</span>
+        <span class="hud-rupee">◆ 24 FILES</span>
+      </div>
+      <a href="./index.html" class="lang-switch" title="切換至繁體中文">中文</a>
+    </div>
+    <div class="scroll-progress-wrap" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress"></div>
+      <div class="hud-walker" id="hud-walker">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="5" y="0" width="6" height="2" fill="#38b838"/><rect x="3" y="2" width="10" height="2" fill="#188838"/>
+          <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/><rect x="5" y="5" width="2" height="2" fill="#181818"/><rect x="9" y="5" width="2" height="2" fill="#181818"/>
+          <rect x="4" y="8" width="8" height="5" fill="#38b838"/><rect x="4" y="13" width="3" height="3" fill="#985828"/><rect x="9" y="13" width="3" height="3" fill="#985828"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="stage-viewport">
+    <section class="scene hero is-active" data-scene="0">
+      <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="nes-dialog-pill">
+          <span class="px-led" aria-hidden="true"></span>
+          <span id="live-ticker">SYS.READY :: Admin syncing rules &amp; memory</span>
+          <span class="px-cursor" aria-hidden="true">▌</span>
+        </div>
+        <h1>Turn scattered AI chats into a portable personal operating system</h1>
+        <p class="hero-desc">
+          A practical workflow system you can pack and run anywhere. Use <strong>Admin</strong> as your rule headquarters, <strong>Memory OS</strong> for engineering pitfalls, <strong>BrainOS</strong> for long-term knowledge, and <strong>GitHub + Google Drive</strong> for dual-track backup—unzip and start right away.
+        </p>
+        <div class="hero-actions">
+          <button id="hero-download-btn" class="btn-primary" type="button">
+            <span class="dl-arrow" aria-hidden="true">▼</span>
+            <span>Download Starter Kit (.zip)</span>
+          </button>
+          <a href="#philosophy" class="btn-secondary">Explore System</a>
+        </div>
+        <div class="mode-bar" role="group" aria-label="Reading view mode">
+          <span class="mode-label">VIEW MODE:</span>
+          <button class="mode-btn is-active" data-mode="dual" type="button">Dual-Track</button>
+          <button class="mode-btn" data-mode="plain" type="button">Plain English</button>
+          <button class="mode-btn" data-mode="tech" type="button">Technical</button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="8-Bit Live System Topology">
+        <div class="topology-header">
+          <span class="mono-meta">SYSTEM TOPOLOGY :: LIVE</span>
+          <span class="mono-meta live-badge">■ 4 CHANNELS ACTIVE</span>
+        </div>
+        <svg class="topology-svg" viewBox="0 0 460 352" fill="none" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="dungeon-floor" width="32" height="32" patternUnits="userSpaceOnUse">
+              <rect width="32" height="32" fill="#101828"/><rect x="1" y="1" width="14" height="14" fill="#162238"/><rect x="17" y="1" width="14" height="14" fill="#141e32"/>
+              <rect x="1" y="17" width="14" height="14" fill="#141e32"/><rect x="17" y="17" width="14" height="14" fill="#162238"/>
+            </pattern>
+          </defs>
+          <rect width="460" height="352" fill="url(#dungeon-floor)" />
+          <path d="M 230 78 L 230 134 M 230 190 L 230 218 L 92 218 L 92 250 M 230 190 L 230 250 M 230 190 L 230 218 L 368 218 L 368 250" stroke="#2d3c5c" stroke-width="4" />
+          <path class="flow-line" d="M 230 78 L 230 134" stroke="#d82820" stroke-width="3" />
+          <path class="flow-line" d="M 230 190 L 230 218 L 92 218 L 92 250" stroke="#38d868" stroke-width="3" />
+          <path class="flow-line" d="M 230 190 L 230 250" stroke="#2888e8" stroke-width="3" />
+          <path class="flow-line" d="M 230 190 L 230 218 L 368 218 L 368 250" stroke="#f2b632" stroke-width="3" />
+          <rect x="-4" y="-4" width="8" height="8" fill="#ff9890"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 230 78 L 230 134" /></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#88f8a8"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 230 190 L 230 218 L 92 218 L 92 250" /></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#88c8ff"><animateMotion dur="1.9s" repeatCount="indefinite" begin="0.5s" path="M 230 190 L 230 250" /></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#fce4a0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 230 190 L 230 218 L 368 218 L 368 250" /></rect>
+
+          <g transform="translate(105, 18)" class="svg-node-bob">
+            <rect width="250" height="60" fill="#0c1020" stroke="#fce4a0" stroke-width="3" />
+            <rect x="4" y="4" width="242" height="52" fill="none" stroke="#d86820" stroke-width="1" />
+            <text x="16" y="27" fill="#fffdf7" font-size="13" font-weight="700">Admin HQ (SSOT)</text>
+            <text x="16" y="45" fill="#fce4a0" font-size="11" font-family="ui-monospace, monospace">rules · skills · hooks · mcp</text>
+          </g>
+          <g transform="translate(120, 134)">
+            <rect width="220" height="56" fill="#0c1020" stroke="#38d868" stroke-width="3" />
+            <rect x="14" y="22" width="10" height="10" fill="#38d868" class="node-pulse" />
+            <text x="34" y="25" fill="#fffdf7" font-size="13" font-weight="700">AI Runtime</text>
+            <text x="34" y="43" fill="#88f8a8" font-size="11" font-family="ui-monospace, monospace">Antigravity · Claude Code</text>
+          </g>
+          <g transform="translate(16, 250)">
+            <rect width="152" height="72" fill="#0c1020" stroke="#38d868" stroke-width="3" />
+            <text x="14" y="26" fill="#fffdf7" font-size="13" font-weight="700">Memory OS</text>
+            <text x="14" y="44" fill="#cbd5e1" font-size="11">Engineering Fixes</text>
+            <text x="14" y="61" fill="#38d868" font-size="10.5" font-family="ui-monospace, monospace">query_memory</text>
+          </g>
+          <g transform="translate(178, 250)">
+            <rect width="104" height="72" fill="#0c1020" stroke="#2888e8" stroke-width="3" />
+            <text x="12" y="26" fill="#fffdf7" font-size="13" font-weight="700">Projects</text>
+            <text x="12" y="44" fill="#cbd5e1" font-size="11">3A Workflow</text>
+            <text x="12" y="61" fill="#88c8ff" font-size="10.5" font-family="ui-monospace, monospace">AGENTS.md</text>
+          </g>
+          <g transform="translate(292, 250)">
+            <rect width="152" height="72" fill="#0c1020" stroke="#f2b632" stroke-width="3" />
+            <text x="14" y="26" fill="#fffdf7" font-size="13" font-weight="700">BrainOS</text>
+            <text x="14" y="44" fill="#cbd5e1" font-size="11">Knowledge Graph</text>
+            <text x="14" y="61" fill="#fce4a0" font-size="10.5" font-family="ui-monospace, monospace">query_brain</text>
+          </g>
+        </svg>
+      </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="scene" data-scene="1">
+      <div class="container">
+      <div class="section-head">
+        <h2>01 / Three Core Principles: Why AI Stays Reliable</h2>
+        <p>Each pixel stage illustrates how structural constraints keep AI fast, aligned, and safe.</p>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="tactile-card">
+          <div class="mini-stage dungeon-stage" aria-hidden="true">
+            <div class="pixel-scene">
+              <svg class="px-sprite hero-sprint" width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="6" height="2" fill="#38b838"/><rect x="3" y="2" width="10" height="2" fill="#188838"/>
+                <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/><rect x="5" y="5" width="2" height="2" fill="#181818"/><rect x="9" y="5" width="2" height="2" fill="#181818"/>
+                <rect x="4" y="8" width="8" height="4" fill="#38b838"/><rect x="4" y="12" width="3" height="3" fill="#985828"/><rect x="9" y="12" width="3" height="3" fill="#985828"/>
+              </svg>
+              <div class="diet-bar"><div class="diet-fill"></div></div>
+            </div>
+            <span class="stage-caption">LIGHTWEIGHT :: TRIM BLOATED RULES (24 KB)</span>
+          </div>
+          <span class="mono-tag tag-coral">Principle 01 · Portable Skills</span>
+          <h3>Invest in Skills, Keep Rules Lean</h3>
+          <p class="plain-text">Treat models as chips, AI apps as the OS, and Skills as the portable software you keep. Bloated rules slow AI down—trim excess text regularly.</p>
+          <p class="tech-text">One general agent harness + standardized <code>SKILL.md</code> modules, capped at 24 KB by <code>check_rule_budget.py</code> to prevent hobbling.</p>
+        </div>
+
+        <div class="tactile-card">
+          <div class="mini-stage dungeon-stage" aria-hidden="true">
+            <div class="pixel-scene">
+              <svg class="px-sprite hero-step" width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="6" height="2" fill="#f2b632"/><rect x="3" y="2" width="10" height="2" fill="#d86820"/>
+                <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/><rect x="5" y="5" width="2" height="2" fill="#181818"/><rect x="9" y="5" width="2" height="2" fill="#181818"/>
+                <rect x="4" y="8" width="8" height="4" fill="#188838"/><rect x="11" y="6" width="4" height="5" fill="#fffdf7"/>
+                <rect x="4" y="12" width="3" height="3" fill="#683818"/><rect x="9" y="12" width="3" height="3" fill="#683818"/>
+              </svg>
+              <div class="blocks-align"><span class="blk b1">WHAT</span><span class="blk b2">WHY</span><span class="blk b3">HOW</span></div>
+            </div>
+            <span class="stage-caption">MAP FIRST :: ALIGN SPEC BEFORE CODING</span>
+          </div>
+          <span class="mono-tag tag-amber">Principle 02 · Spec-Driven</span>
+          <h3>Define What &amp; Why Before How</h3>
+          <p class="plain-text">No more aimless prompting. Set hard boundaries first, agree on the goal and acceptance checks, and only then write code.</p>
+          <p class="tech-text">Decouple What/Why from How: <code>GEMINI.md</code> holds guardrails, <code>skill-plan</code> locks 1–3 files, then <code>skill-exec</code> implements.</p>
+        </div>
+
+        <div class="tactile-card">
+          <div class="mini-stage dungeon-stage" aria-hidden="true">
+            <div class="shield-lane">
+              <svg class="px-sprite" width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="4" y="0" width="6" height="2" fill="#38b838"/><rect x="2" y="2" width="9" height="2" fill="#188838"/>
+                <rect x="3" y="4" width="7" height="4" fill="#fce4a0"/><rect x="5" y="5" width="1" height="2" fill="#181818"/><rect x="8" y="5" width="1" height="2" fill="#181818"/>
+                <rect x="3" y="8" width="7" height="4" fill="#38b838"/><rect x="10" y="5" width="5" height="8" fill="#2888e8"/>
+                <rect x="11" y="6" width="3" height="6" fill="#fce4a0"/><rect x="12" y="7" width="1" height="4" fill="#d82820"/>
+                <rect x="3" y="12" width="3" height="3" fill="#985828"/><rect x="7" y="12" width="3" height="3" fill="#985828"/>
+              </svg>
+              <span class="hook-gate">[HOOK]</span>
+              <span class="fireball"></span>
+              <svg class="px-sprite dragon-bob" width="38" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="2" height="2" fill="#fce4a0"/><rect x="3" y="2" width="7" height="4" fill="#188838"/>
+                <rect x="4" y="3" width="2" height="2" fill="#fffdf7"/><rect x="0" y="4" width="3" height="2" fill="#d82820"/>
+                <rect x="9" y="2" width="6" height="4" fill="#38d868"/><rect x="4" y="6" width="9" height="6" fill="#0c5020"/>
+                <rect x="4" y="12" width="3" height="3" fill="#0c5020"/><rect x="10" y="12" width="3" height="3" fill="#0c5020"/>
+              </svg>
+            </div>
+            <span class="stage-caption">SHIELD UP :: HOOKS BLOCK BAD EDITS</span>
+          </div>
+          <span class="mono-tag tag-mint">Principle 03 · Trust Pyramid</span>
+          <h3>Enforce Rules With Scripts, Not Prose</h3>
+          <p class="plain-text">Writing "please don't break things" ten times fails. Clean folders and automated check scripts catch mistakes before they land.</p>
+          <p class="tech-text">Deterministic checks first: folder isolation + <code>hooks/guard_3a.py</code>, <code>check_trad_chinese.py</code>, and independent <code>skill-verify</code>.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="admin" class="scene" data-scene="2">
+      <div class="container">
+      <div class="section-head">
+        <h2>02 / Pillar 1: Admin Headquarters (SSOT)</h2>
+        <p>All rules, skills, hooks, memory engine scripts, and service registries live in <code>~/AgentProjects/Admin</code> and sync out via symlinks.</p>
+      </div>
+
+      <div class="subflow" aria-label="Admin sub-flow">
+        <span class="sf-node">Edit Admin Source</span>
+        <span class="sf-arrow">→</span>
+        <span class="sf-node">Symlink Syncs All Tools</span>
+        <span class="sf-arrow">→</span>
+        <span class="sf-node">Hooks Enforce Rules</span>
+        <span class="sf-arrow">→</span>
+        <span class="sf-node sf-ok">24 KB Budget Guard</span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="tactile-card">
+          <div class="card-top-row"><span class="mono-tag tag-coral">global/ · projects/</span><span class="anim-badge anim-sync">[&lt;-&gt;] SYMLINK</span></div>
+          <h3>Single Source for Rules</h3>
+          <p class="plain-text">Keep Antigravity (<code>GEMINI.md</code>), Claude Code (<code>CLAUDE.md</code>), and project rules in one place—edit once, sync everywhere.</p>
+          <p class="tech-text">Symlinked to <code>~/.gemini/GEMINI.md</code> and <code>~/.claude/CLAUDE.md</code>, paired with <code>RESTORE.md</code> for instant machine setup.</p>
+        </div>
+        <div class="tactile-card">
+          <div class="card-top-row"><span class="mono-tag tag-amber">custom/ · external/</span><span class="anim-badge anim-flip">[###] SKILLS</span></div>
+          <h3>Separated Skill Library</h3>
+          <p class="plain-text">Custom workflows live in <code>custom/</code>; community skills stay untouched in <code>external/</code> so updates never collide.</p>
+          <p class="tech-text">Symlinked into each agent's global skills directory so every tool follows identical workflow definitions.</p>
+        </div>
+        <div class="tactile-card">
+          <div class="card-top-row"><span class="mono-tag tag-mint">mcp/ · hooks/</span><span class="anim-badge anim-scan">[|&gt;] HOOK SCAN</span></div>
+          <h3>Secret-Free Templates &amp; Guards</h3>
+          <p class="plain-text">Config templates hold placeholders instead of real passwords, while automated hooks enforce process gates.</p>
+          <p class="tech-text"><code>mcp.template.json</code> uses <code>${ENV_VAR}</code>; <code>hooks/guard_3a.py</code> and <code>check_trad_chinese.py</code> run deterministic checks.</p>
+        </div>
+        <div class="tactile-card">
+          <div class="card-top-row"><span class="mono-tag tag-blue">scripts/ · services/</span><span class="anim-badge anim-toggle">[ON/OFF] CONSOLE</span></div>
+          <h3>Shared Engine &amp; Service Console</h3>
+          <p class="plain-text">Houses the shared Memory OS / BrainOS search engine, rule budget checker, and on-demand local service console.</p>
+          <p class="tech-text">Includes <code>memory_engine/</code>, <code>check_rule_budget.py</code>, <code>check_hygiene.py</code>, and <code>services/control_server.py</code>.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="memory" class="scene" data-scene="3">
+      <div class="container">
+      <div class="section-head">
+        <h2>03 / Pillars 2 &amp; 3: Memory OS × BrainOS</h2>
+        <p>One shared hybrid search engine powering two separate vaults: pure <code>.md</code> notes sync via cloud while SQLite indexes stay local.</p>
+      </div>
+
+      <div class="memory-bridge" aria-hidden="true">
+        <span class="bridge-label">.md NOTES -&gt; CLOUD</span>
+        <div class="bridge-track"><span class="bridge-packet pkt-1">note.md</span><span class="bridge-packet pkt-2">insight.md</span></div>
+        <span class="bridge-label lock-badge">[LOCK] SQLite INDEX LOCAL</span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="tactile-card">
+          <span class="mono-tag tag-mint">Memory OS · Engineering Memory</span>
+          <h3>Debugging Root Causes, Pitfalls &amp; ADRs</h3>
+          <div class="subflow">
+            <span class="sf-node">query_memory</span><span class="sf-arrow">→</span>
+            <span class="sf-node">BM25 + Ollama</span><span class="sf-arrow">→</span>
+            <span class="sf-node">save_memory (.md)</span><span class="sf-arrow">→</span>
+            <span class="sf-node sf-ok">Promote to Rules</span>
+          </div>
+          <p class="plain-text">Split into <code>global/</code> and <code>projects/&lt;name&gt;/</code>. Query before debugging, save concise conclusions after fixing, and promote stable habits to rules.</p>
+          <p class="tech-text">MCP instance <code>memory-os</code> (<code>--mode memory</code>), tools <code>query_memory</code> / <code>read_memory</code> / <code>save_memory</code>, local index in <code>~/.local/share/memory-os/index</code>.</p>
+        </div>
+        <div class="tactile-card">
+          <span class="mono-tag tag-amber">BrainOS · Personal Knowledge Graph</span>
+          <h3>Long-Term Research, Methods &amp; Insights</h3>
+          <div class="subflow">
+            <span class="sf-node">query_brain</span><span class="sf-arrow">→</span>
+            <span class="sf-node">read_node</span><span class="sf-arrow">→</span>
+            <span class="sf-node">Context Only</span><span class="sf-arrow">→</span>
+            <span class="sf-node sf-ok">save_insight</span>
+          </div>
+          <p class="plain-text">Connects directly to your Obsidian vault so AI can pull background research without mixing personal notes into engineering logs.</p>
+          <p class="tech-text">MCP instance <code>k-graph-os</code> (<code>--mode brain</code>), tools <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>, local index in <code>~/.local/share/brain-os/index</code>.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="scene" data-scene="4">
+      <div class="container">
+      <div class="section-head">
+        <h2>04 / Execution: 3A Micro-Workflow &amp; Large-Project Scaling</h2>
+        <p>Lock 1–3 files per ticket with independent verification, or scale up with Blueprint + Contract First + <code>git worktree</code>.</p>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="pipeline-track" aria-hidden="true"><div class="pipeline-train"></div></div>
+        <div class="tactile-card step-card">
+          <span class="mono-tag tag-coral">01 · Plan</span>
+          <h3>Lock Scope &amp; Acceptance Criteria</h3>
+          <div class="subflow"><span class="sf-node">1–3 Files</span><span class="sf-arrow">→</span><span class="sf-node">Given/When/Then</span><span class="sf-arrow">→</span><span class="sf-node">Verify Cmds</span></div>
+          <p class="plain-text">Agree on which 1–3 files can change and what "done" looks like before writing a single line of code.</p>
+          <p class="tech-text">Produces micro-spec with Given/When/Then ACs and deterministic test commands.</p>
+        </div>
+        <div class="tactile-card step-card">
+          <span class="mono-tag tag-amber">02 · Exec</span>
+          <h3>Isolated TDD &amp; 3-Strike Stop-Loss</h3>
+          <div class="subflow"><span class="sf-node">Test Red</span><span class="sf-arrow">→</span><span class="sf-node">Code Green</span><span class="sf-arrow">→</span><span class="sf-node sf-warn">3-Strike Stop</span></div>
+          <p class="plain-text">Write tests and implementation inside the locked scope; stop and report if the same error fails 3 times.</p>
+          <p class="tech-text">Single-context TDD within locked bounds; triggers stop-loss on 3 consecutive failures.</p>
+        </div>
+        <div class="tactile-card step-card">
+          <span class="mono-tag tag-mint">03 · Verify</span>
+          <h3>Clean Subagent Verification</h3>
+          <div class="subflow"><span class="sf-node">Clean Agent</span><span class="sf-arrow">→</span><span class="sf-node">Tests + Hooks</span><span class="sf-arrow">→</span><span class="sf-node sf-ok">Pass &amp; Report</span></div>
+          <p class="plain-text">A fresh reviewer runs all checks from scratch so the author never grades their own homework.</p>
+          <p class="tech-text">Clean subagent runs tests, checks <code>git diff</code> against scope &amp; blueprint, and records evidence.</p>
+        </div>
+      </div>
+
+      <div class="tactile-card large-project-box">
+        <div class="card-top-row">
+          <span class="mono-tag tag-blue">Large Product Rhythm · Blueprint + Contract + 3A Tickets</span>
+          <span class="anim-badge anim-sync">[BLUEPRINT] CONTRACT FIRST</span>
+        </div>
+        <h3>Scaling to Large Products: Blueprint, Lock Contracts, Split into 3A</h3>
+        <div class="subflow">
+          <span class="sf-node">1. Light Blueprint</span><span class="sf-arrow">→</span>
+          <span class="sf-node">2. Lock Inter-Module Contract</span><span class="sf-arrow">→</span>
+          <span class="sf-node">3. Split 3A + worktree</span><span class="sf-arrow">→</span>
+          <span class="sf-node sf-ok">Verify No Drift</span>
+        </div>
+        <p class="plain-text">Like standardizing pipe and wire connectors on every floor before electricians and plumbers start working in parallel—once module contracts are locked, each team runs small 3A tickets safely.</p>
+        <p class="tech-text"><code>skill-plan</code> Scale Gate (≥ 2 modules or &gt; 3 tickets): draft <code>docs/blueprint.md</code> → lock API/schema contracts in ticket #1 → split milestones into 3A tickets with <code>git worktree</code> → <code>skill-verify</code> checks against blueprint drift.</p>
+      </div>
+      </div>
+    </section>
+
+    <section id="blueprint" class="scene" data-scene="5">
+      <div class="container">
+      <div class="section-head">
+        <h2>05 / Interactive System Blueprints</h2>
+        <p>Switch between the three detailed system diagrams below and click any node for details.</p>
+      </div>
+      <div class="blueprint-tabs" id="blueprint-tabs"></div>
+      <div class="blueprint-stage" id="blueprint-stage"></div>
+      <div class="bp-dialog" id="bp-dialog">
+        <span class="bp-dialog-tag">INFO</span>
+        <p>Click any node in the diagram above to inspect its plain-English and technical details.</p>
+      </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="scene" data-scene="6">
+      <div class="container">
+      <div class="section-head">
+        <h2>06 / 6-Pillar Encyclopedia</h2>
+        <p>Select a pillar (or swipe left/right on mobile) to inspect its workflow and implementation.</p>
+      </div>
+      <div class="pillar-layout">
+        <div class="pillar-list" id="pillar-list"></div>
+        <article class="pillar-detail" id="pillar-detail"></article>
+      </div>
+      </div>
+    </section>
+
+    <section id="backup" class="scene" data-scene="7">
+      <div class="container">
+      <div class="section-head">
+        <h2>07 / Dual-Track Backup: GitHub + Google Drive</h2>
+        <p>Code and rules go to GitHub, large media and notes go to Drive/iCloud, and secrets stay strictly local.</p>
+      </div>
+
+      <div class="conveyor-box" aria-hidden="true">
+        <div class="conveyor-lane"><span class="lane-tag tag-blue">Code / .md</span><div class="conveyor-belt"><span class="belt-item bi-1">AGENTS.md</span><span class="belt-item bi-2">hooks.py</span></div><span class="lane-dest">-&gt; GitHub</span></div>
+        <div class="conveyor-lane"><span class="lane-tag tag-amber">Media / Assets</span><div class="conveyor-belt"><span class="belt-item bi-3">demo.mp4</span><span class="belt-item bi-4">report.pdf</span></div><span class="lane-dest">-&gt; Google Drive</span></div>
+        <div class="conveyor-lane"><span class="lane-tag tag-coral">Secrets / Index</span><div class="conveyor-static">[KEY] .env · SQLite Index (Never Uploaded)</div><span class="lane-dest">-&gt; Local Only</span></div>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="tactile-card">
+          <span class="mono-tag tag-blue">Track A · GitHub</span>
+          <h3>Text, Rules &amp; Automation Core</h3>
+          <p class="plain-text">Stores <code>Admin</code>, skills, hooks, <code>RESTORE.md</code>, and project source code with full version history.</p>
+          <p class="tech-text">Lives in <code>~/AgentProjects/</code>, max 3 folder levels, with <code>.gitignore</code> blocking binaries and secrets.</p>
+        </div>
+        <div class="tactile-card">
+          <span class="mono-tag tag-amber">Track B · Google Drive / iCloud</span>
+          <h3>Large Assets, Deliverables &amp; Notes</h3>
+          <p class="plain-text">Holds videos, audio, slides, and raw datasets via <code>./assets</code> symlinks, plus <code>Memory OS</code> / <code>BrainOS</code> pure <code>.md</code> notes.</p>
+          <p class="tech-text">Google Drive uses 3 drawers (<code>assets/</code>, <code>raw-data/</code>, <code>deliverables/</code>); never put <code>.git</code> inside Drive.</p>
+        </div>
+        <div class="tactile-card">
+          <span class="mono-tag tag-coral">Local-Only Zone</span>
+          <h3>Real Keys &amp; Local Vector Indexes</h3>
+          <p class="plain-text">API keys, Python virtualenvs, and search indexes stay on your machine and rebuild in minutes on a new laptop.</p>
+          <p class="tech-text">Eliminates secret leaks and SQLite <code>database is locked</code> sync conflicts.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="templates" class="scene" data-scene="8">
+      <div class="container">
+      <div class="section-head">
+        <h2>08 / Starter Kit Download &amp; Templates</h2>
+        <p>Download the complete 24-file Starter Kit `.zip` or copy individual templates below.</p>
+      </div>
+
+      <div class="starter-banner">
+        <div class="starter-left">
+          <svg class="px-chest" width="52" height="48" viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="1" width="14" height="13" fill="#181818"/><rect x="2" y="2" width="12" height="4" fill="#c87838"/><rect x="2" y="3" width="12" height="1" fill="#fce4a0"/>
+            <rect x="2" y="6" width="12" height="1" fill="#181818"/><rect x="2" y="7" width="12" height="6" fill="#985828"/><rect x="3" y="8" width="10" height="4" fill="#b86828"/>
+            <rect x="6" y="4" width="4" height="5" fill="#f2b632"/><rect x="7" y="5" width="2" height="3" fill="#181818"/>
+          </svg>
+          <div>
+            <strong>AI Workflow Starter Kit (Full 24-File Package · Agent-Ready README.md)</strong>
+            <p>Includes <code>Admin/</code> (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, 6 custom skills, hooks, Memory OS / BrainOS engine), <code>install.sh</code>, and an agent-executable <code>README.md</code> supporting Auto &amp; Manual modes.</p>
+          </div>
+        </div>
+        <button id="pack-download-btn" class="btn-primary" type="button">
+          <span class="dl-arrow" aria-hidden="true">▼</span>
+          <span>Download Starter Kit (.zip)</span>
+        </button>
+      </div>
+
+      <div class="template-box">
+        <div class="template-tabs" id="template-tabs"></div>
+        <div class="template-toolbar">
+          <span id="template-desc" class="template-desc"></span>
+          <button id="copy-btn" class="copy-btn" type="button">Copy Template</button>
+        </div>
+        <pre class="template-code"><code id="template-code"></code></pre>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="scene-pager" id="scene-pager" aria-label="Scene switcher">
+    <button id="prev-scene-btn" class="pager-btn" type="button" title="Previous (↑)">▲</button>
+    <span id="scene-counter" class="pager-counter">01 / 09</span>
+    <button id="next-scene-btn" class="pager-btn" type="button" title="Next (↓)">▼</button>
+    <span class="pager-hint">Scroll</span>
+  </div>
+
+  <script src="./starter-bundle.js"></script>
+  <script src="./en.js"></script>
+</body>
+</html>
