@@ -240,33 +240,12 @@ body {
   border: 2px solid #2888e8;
 }
 
-/* Full-Viewport Scene Deck (High-Impact 8-Bit Transitions) */
+/* Full-Viewport Scene Deck (Story-Driven Per-Card Fly-In & Fly-Out) */
 .stage-viewport {
   position: relative;
   height: calc(100vh - 68px);
   width: 100%;
   overflow: hidden;
-}
-
-.stage-viewport.is-shaking {
-  animation: nes-kick 0.24s steps(4);
-}
-
-.scene-flash {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(252, 228, 160, 0.38) 0 4px,
-    rgba(12, 16, 32, 0.45) 4px 8px
-  );
-}
-
-.scene-flash.is-firing {
-  animation: nes-flash 0.3s steps(4);
 }
 
 .scene {
@@ -276,81 +255,92 @@ body {
   padding: 28px 0 80px;
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.92);
-  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.2, 0.9, 0.25, 1);
+  transition: opacity 0.42s ease;
 }
 
 .scene.is-active {
   opacity: 1;
   pointer-events: auto;
-  transform: scale(1);
+  z-index: 2;
 }
 
-/* Outgoing Scene: Explosive Fly-Out + Fade-Out */
-.scene.is-leaving-up {
+.scene.is-leaving {
   opacity: 0;
-  transform: translate3d(0, -90px, 0) scale(1.06);
-  transition: opacity 0.26s ease-in, transform 0.28s cubic-bezier(0.5, 0, 0.8, 0.6);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.36s ease 0.06s;
 }
 
-.scene.is-leaving-down {
-  opacity: 0;
-  transform: translate3d(0, 90px, 0) scale(0.88);
-  transition: opacity 0.26s ease-in, transform 0.28s cubic-bezier(0.5, 0, 0.8, 0.6);
-}
-
-.scene.is-leaving-up .tactile-card:nth-child(odd),
-.scene.is-leaving-down .tactile-card:nth-child(odd) {
-  transform: translate3d(-180px, -20px, 0) rotate(-4deg);
-  transition: transform 0.26s ease-in;
-}
-
-.scene.is-leaving-up .tactile-card:nth-child(even),
-.scene.is-leaving-down .tactile-card:nth-child(even) {
-  transform: translate3d(180px, 20px, 0) rotate(4deg);
-  transition: transform 0.26s ease-in;
-}
-
-/* Incoming Scene: High-Impact Multi-Directional Fly-In + Fade-In */
+/* Shared Section Head */
 .scene.is-active .section-head {
-  animation: fly-in-top 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fly-in-top 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.scene.is-leaving .section-head {
+  animation: fly-out-top 0.32s ease-in both;
 }
 
-.scene.is-active .hero-copy {
-  animation: fly-in-left 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+/* Scene 0: Hero (Scroll opens from left, Dungeon topology warps in from right) */
+.hero.is-active .hero-copy { animation: fly-in-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero.is-active .hero-visual { animation: fly-in-portal 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.hero.is-leaving .hero-copy { animation: fly-out-left 0.34s ease-in both; }
+.hero.is-leaving .hero-visual { animation: fly-out-portal 0.34s ease-in both; }
 
-.scene.is-active .hero-visual {
-  animation: fly-in-right 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
-}
+/* Scene 1: Philosophy (1: Sprint left->right, 2: Map drop->fold up, 3: Shield brace->recoil right) */
+#philosophy.is-active .tactile-card:nth-child(1) { animation: fly-in-left 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+#philosophy.is-active .tactile-card:nth-child(2) { animation: fly-in-top 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+#philosophy.is-active .tactile-card:nth-child(3) { animation: fly-in-right 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+#philosophy.is-leaving .tactile-card:nth-child(1) { animation: fly-out-right 0.34s ease-in both; }
+#philosophy.is-leaving .tactile-card:nth-child(2) { animation: fly-out-top 0.34s ease-in both; }
+#philosophy.is-leaving .tactile-card:nth-child(3) { animation: fly-out-right 0.34s ease-in both; }
 
-.scene.is-active .tactile-card:nth-child(1) {
-  animation: fly-in-left 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
-}
+/* Scene 2: Admin SSOT (4 rooms converge from 4 corners -> scatter out to 4 corners via Symlink) */
+#admin.is-active .subflow { animation: fly-in-top 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+#admin.is-active .tactile-card:nth-child(1) { animation: fly-in-tl 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both; }
+#admin.is-active .tactile-card:nth-child(2) { animation: fly-in-tr 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+#admin.is-active .tactile-card:nth-child(3) { animation: fly-in-bl 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+#admin.is-active .tactile-card:nth-child(4) { animation: fly-in-br 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+#admin.is-leaving .tactile-card:nth-child(1) { animation: fly-out-tl 0.34s ease-in both; }
+#admin.is-leaving .tactile-card:nth-child(2) { animation: fly-out-tr 0.34s ease-in both; }
+#admin.is-leaving .tactile-card:nth-child(3) { animation: fly-out-bl 0.34s ease-in both; }
+#admin.is-leaving .tactile-card:nth-child(4) { animation: fly-out-br 0.34s ease-in both; }
 
-.scene.is-active .tactile-card:nth-child(2) {
-  animation: fly-in-zoom 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both;
-}
+/* Scene 3: Memory OS x BrainOS (Cloud bridge drops, Left tower & Right tower fly in from wings) */
+#memory.is-active .memory-bridge { animation: fly-in-top 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+#memory.is-active .tactile-card:nth-child(1) { animation: fly-in-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+#memory.is-active .tactile-card:nth-child(2) { animation: fly-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+#memory.is-leaving .memory-bridge { animation: fly-out-top 0.3s ease-in both; }
+#memory.is-leaving .tactile-card:nth-child(1) { animation: fly-out-bottom 0.34s ease-in both; }
+#memory.is-leaving .tactile-card:nth-child(2) { animation: fly-out-right 0.34s ease-in both; }
 
-.scene.is-active .tactile-card:nth-child(3) {
-  animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.17s both;
-}
+/* Scene 4: 3A Workflow (Hero runner enters first, then 3 stages march in from right -> exit left) */
+#workflow.is-active .pipeline-runner { animation: fly-in-left 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both; }
+#workflow.is-active .step-card:nth-child(2) { animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+#workflow.is-active .step-card:nth-child(3) { animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
+#workflow.is-active .step-card:nth-child(4) { animation: fly-in-right 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+#workflow.is-leaving .step-card:nth-child(2) { animation: fly-out-left 0.28s ease-in both; }
+#workflow.is-leaving .step-card:nth-child(3) { animation: fly-out-left 0.32s ease-in 0.04s both; }
+#workflow.is-leaving .step-card:nth-child(4) { animation: fly-out-left 0.36s ease-in 0.08s both; }
 
-.scene.is-active .tactile-card:nth-child(4) {
-  animation: fly-in-right 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
-}
+/* Scene 5: 6 Pillars Encyclopedia (Left stone tablets rise up, Right detail flips open from right) */
+#architecture.is-active .pillar-list { animation: fly-in-bottom 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+#architecture.is-active .pillar-detail { animation: fly-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+#architecture.is-leaving .pillar-list { animation: fly-out-bottom 0.32s ease-in both; }
+#architecture.is-leaving .pillar-detail { animation: fly-out-right 0.32s ease-in both; }
 
-.scene.is-active .conveyor-box,
-.scene.is-active .memory-bridge,
-.scene.is-active .pipeline-runner,
-.scene.is-active .starter-banner {
-  animation: fly-in-zoom 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
-}
+/* Scene 6: Dual-Track Backup (Conveyor zooms in; GitHub flies left, Drive flies right, Local locks down) */
+#backup.is-active .conveyor-box { animation: fly-in-zoom 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
+#backup.is-active .tactile-card:nth-child(1) { animation: fly-in-left 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+#backup.is-active .tactile-card:nth-child(2) { animation: fly-in-right 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+#backup.is-active .tactile-card:nth-child(3) { animation: fly-in-bottom 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+#backup.is-leaving .tactile-card:nth-child(1) { animation: fly-out-left 0.34s ease-in both; }
+#backup.is-leaving .tactile-card:nth-child(2) { animation: fly-out-right 0.34s ease-in both; }
+#backup.is-leaving .tactile-card:nth-child(3) { animation: fly-out-bottom 0.34s ease-in both; }
 
-.scene.is-active .template-box,
-.scene.is-active .pillar-layout {
-  animation: fly-in-bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-}
+/* Scene 7: Starter Kit Chest (Chest bounces down from above, Template box rises up) */
+#templates.is-active .starter-banner { animation: fly-in-drop-bounce 0.54s cubic-bezier(0.2, 1.2, 0.3, 1) 0.04s both; }
+#templates.is-active .template-box { animation: fly-in-bottom 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+#templates.is-leaving .starter-banner { animation: fly-out-top 0.32s ease-in both; }
+#templates.is-leaving .template-box { animation: fly-out-bottom 0.32s ease-in both; }
 
 /* Hero */
 .hero-grid {
@@ -1494,6 +1484,71 @@ a:focus-visible {
   0% { opacity: 0; transform: translate3d(0, 80px, 0) scale(0.72); }
   70% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.03); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes fly-in-portal {
+  0% { opacity: 0; transform: perspective(900px) translate3d(140px, 0, 0) rotateY(-18deg) scale(0.78); }
+  100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) scale(1); }
+}
+
+@keyframes fly-in-tl {
+  0% { opacity: 0; transform: translate3d(-160px, -90px, 0) rotate(-4deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes fly-in-tr {
+  0% { opacity: 0; transform: translate3d(160px, -90px, 0) rotate(4deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes fly-in-bl {
+  0% { opacity: 0; transform: translate3d(-160px, 90px, 0) rotate(4deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes fly-in-br {
+  0% { opacity: 0; transform: translate3d(160px, 90px, 0) rotate(-4deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes fly-in-drop-bounce {
+  0% { opacity: 0; transform: translate3d(0, -110px, 0) scale(0.92); }
+  70% { opacity: 1; transform: translate3d(0, 8px, 0) scale(1.02); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Fly-Out Keyframes */
+@keyframes fly-out-left {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(-220px, -12px, 0) rotate(-3deg); }
+}
+@keyframes fly-out-right {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(220px, -12px, 0) rotate(3deg); }
+}
+@keyframes fly-out-top {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(0, -90px, 0) scale(0.94); }
+}
+@keyframes fly-out-bottom {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(0, 110px, 0) scale(0.92); }
+}
+@keyframes fly-out-portal {
+  0% { opacity: 1; transform: perspective(900px) scale(1); }
+  100% { opacity: 0; transform: perspective(900px) translate3d(120px, 0, 0) rotateY(16deg) scale(0.75); }
+}
+@keyframes fly-out-tl {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(-150px, -80px, 0) rotate(-4deg); }
+}
+@keyframes fly-out-tr {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(150px, -80px, 0) rotate(4deg); }
+}
+@keyframes fly-out-bl {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(-150px, 80px, 0) rotate(4deg); }
+}
+@keyframes fly-out-br {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(150px, 80px, 0) rotate(-4deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
