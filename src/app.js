@@ -277,101 +277,139 @@ startLiveTicker();
 setupParallaxAndScroll();
 
 function setupParallaxAndScroll() {
+  const scenes = Array.from(document.querySelectorAll(".scene[data-scene]"));
   const bgLayers = Array.from(document.querySelectorAll(".px-layer[data-speed]"));
   const progressBar = document.getElementById("scroll-progress");
   const hudWalker = document.getElementById("hud-walker");
   const hudChapter = document.getElementById("hud-chapter");
   const skyTint = document.getElementById("sky-tint");
-  const heroCopy = document.querySelector(".hero-copy");
-  const heroVisual = document.querySelector(".hero-visual");
-  const flyCards = Array.from(
-    document.querySelectorAll(".tactile-card, .conveyor-box, .starter-banner, .template-box")
-  );
+  const counterEl = document.getElementById("scene-counter");
+  const prevBtn = document.getElementById("prev-scene-btn");
+  const nextBtn = document.getElementById("next-scene-btn");
+  const navLinks = Array.from(document.querySelectorAll(".hud-nav a[data-goto]"));
 
   const CHAPTERS = [
-    [0.14, "CH.1 村莊出發"],
-    [0.32, "CH.2 舉盾擋噴火龍"],
-    [0.50, "CH.3 點亮 6 座神殿"],
-    [0.68, "CH.4 闖過 3A 三關"],
-    [0.84, "CH.5 雙塔飛鴿存檔"],
-    [1.01, "CH.6 開啟黃金寶箱"]
+    "CH.1 村莊出發：領取藍圖",
+    "CH.2 舉盾擋噴火龍",
+    "CH.3 點亮 6 座神殿",
+    "CH.4 Admin 指揮中心",
+    "CH.5 闖過 3A 三關",
+    "CH.6 雙塔飛鴿存檔",
+    "CH.7 雙軌貨車備份",
+    "CH.8 開啟黃金寶箱"
   ];
 
-  let ticking = false;
-  function updateOnScroll() {
-    const y = window.scrollY || 0;
-    const vh = window.innerHeight || 800;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    const ratio = Math.min(1, Math.max(0, y / maxScroll));
-    const pct = (ratio * 100).toFixed(1);
+  let current = 0;
+  let lastSwitchAt = 0;
+  const total = Math.max(1, scenes.length);
 
-    if (progressBar) {
-      progressBar.style.width = `${pct}%`;
-    }
-    if (hudWalker) {
-      const bob = Math.sin(y * 0.08) * 2.5;
-      hudWalker.style.left = `${Math.min(98, Math.max(2, ratio * 100)).toFixed(1)}%`;
-      hudWalker.style.transform = `translate(-50%, ${bob.toFixed(1)}px)`;
-    }
-    if (hudChapter) {
-      const hit = CHAPTERS.find(([limit]) => ratio <= limit) || CHAPTERS[CHAPTERS.length - 1];
-      hudChapter.textContent = hit[1];
-    }
-    if (skyTint) {
-      const tint = Math.sin(ratio * Math.PI) * 0.68;
-      skyTint.style.opacity = tint.toFixed(2);
-    }
+  function goToScene(nextIdx) {
+    const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+    current = clamped;
+    const ratio = total > 1 ? current / (total - 1) : 0;
 
-    for (const layer of bgLayers) {
-      const speedY = parseFloat(layer.dataset.speed || "0");
-      const speedX = parseFloat(layer.dataset.xspeed || "0");
-      layer.style.transform = `translate3d(${(y * speedX).toFixed(1)}px, ${(-y * speedY).toFixed(1)}px, 0)`;
-    }
-
-    if (heroCopy && heroVisual) {
-      const heroFactor = Math.min(1, y / 520);
-      heroCopy.style.transform = `translate3d(${(-heroFactor * 24).toFixed(1)}px, ${(-heroFactor * 36).toFixed(1)}px, 0)`;
-      heroCopy.style.opacity = (1 - heroFactor * 0.4).toFixed(2);
-      heroVisual.style.transform = `perspective(900px) translate3d(${(heroFactor * 20).toFixed(1)}px, ${(heroFactor * 22).toFixed(1)}px, 0) rotateY(${(-heroFactor * 5).toFixed(2)}deg) scale(${(1 - heroFactor * 0.05).toFixed(3)})`;
-    }
-
-    // Bottom 20% Dramatic Fly-In -> Top 80% Locked Stable Reading Zone
-    const stableLine = vh * 0.80;
-    const entrySpan = vh * 0.24;
-    flyCards.forEach((card, idx) => {
-      const rect = card.getBoundingClientRect();
-      if (rect.top <= stableLine) {
-        // Inside top 80% stable reading zone: completely steady!
-        card.style.transform = "none";
-        card.style.opacity = "1";
-      } else {
-        // Inside bottom 20% (or below): fly in dramatically from outside!
-        const progress = Math.max(0, Math.min(1, (vh * 1.04 - rect.top) / entrySpan));
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const dir = idx % 3 === 0 ? -1 : idx % 3 === 2 ? 1 : 0;
-        const fromX = dir * 130 * (1 - ease);
-        const fromY = 72 * (1 - ease);
-        const rot = dir * 5 * (1 - ease);
-        const scale = 0.84 + 0.16 * ease;
-        card.style.transform = `translate3d(${fromX.toFixed(1)}px, ${fromY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        card.style.opacity = (0.15 + 0.85 * ease).toFixed(2);
+    scenes.forEach((sc, i) => {
+      sc.classList.remove("is-active", "is-above");
+      if (i === current) {
+        sc.classList.add("is-active");
+        sc.scrollTop = 0;
+      } else if (i < current) {
+        sc.classList.add("is-above");
       }
     });
 
-    ticking = false;
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-current", parseInt(a.dataset.goto || "-1", 10) === current);
+    });
+
+    if (progressBar) {
+      progressBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+    }
+    if (hudWalker) {
+      const bob = current % 2 === 0 ? -2 : 2;
+      hudWalker.style.left = `${(3 + ratio * 94).toFixed(1)}%`;
+      hudWalker.style.transform = `translate(-50%, ${bob}px)`;
+    }
+    if (hudChapter) {
+      hudChapter.textContent = CHAPTERS[current] || CHAPTERS[0];
+    }
+    if (counterEl) {
+      counterEl.textContent = `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current === total - 1;
+
+    if (skyTint) {
+      const tint = Math.sin(ratio * Math.PI) * 0.65;
+      skyTint.style.opacity = tint.toFixed(2);
+    }
+
+    // Parallax shift across scenes (X + Y depth)
+    const virtualY = current * 320;
+    for (const layer of bgLayers) {
+      const speedY = parseFloat(layer.dataset.speed || "0");
+      const speedX = parseFloat(layer.dataset.xspeed || "0");
+      layer.style.transform = `translate3d(${(virtualY * speedX).toFixed(1)}px, ${(-virtualY * speedY).toFixed(1)}px, 0)`;
+    }
+  }
+
+  function tryStep(dir) {
+    const now = Date.now();
+    if (now - lastSwitchAt < 520) return;
+    lastSwitchAt = now;
+    goToScene(current + dir);
   }
 
   window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateOnScroll);
-        ticking = true;
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaY) < 12) return;
+      const activeScene = scenes[current];
+      const codeBox = e.target && e.target.closest ? e.target.closest(".template-code") : null;
+      const scrollHost = codeBox || activeScene;
+      if (scrollHost && scrollHost.scrollHeight > scrollHost.clientHeight + 4) {
+        const atTop = scrollHost.scrollTop <= 2;
+        const atBottom = scrollHost.scrollTop + scrollHost.clientHeight >= scrollHost.scrollHeight - 2;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+          return;
+        }
       }
+      e.preventDefault();
+      tryStep(e.deltaY > 0 ? 1 : -1);
     },
-    { passive: true }
+    { passive: false }
   );
-  updateOnScroll();
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "PageDown") {
+      e.preventDefault();
+      tryStep(1);
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      e.preventDefault();
+      tryStep(-1);
+    }
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => goToScene(current - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => goToScene(current + 1));
+
+  navLinks.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const idx = parseInt(a.dataset.goto || "0", 10);
+      goToScene(idx);
+    });
+  });
+
+  const heroMore = document.querySelector('.hero-actions a[href="#philosophy"]');
+  if (heroMore) {
+    heroMore.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToScene(1);
+    });
+  }
+
+  goToScene(0);
 }
 
 function startLiveTicker() {

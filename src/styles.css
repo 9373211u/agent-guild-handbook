@@ -22,8 +22,10 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -32,7 +34,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
-  overflow-x: hidden;
 }
 
 /* Parallax Background Layers */
@@ -55,8 +56,9 @@ body {
 
 .px-layer {
   position: absolute;
-  inset: -14% -4%;
+  inset: -14% -8%;
   will-change: transform;
+  transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1);
 }
 
 .px-svg {
@@ -238,14 +240,113 @@ body {
   border: 2px solid #2888e8;
 }
 
+/* Full-Viewport Scene Deck (No Page Scroll) */
+.stage-viewport {
+  position: relative;
+  height: calc(100vh - 68px);
+  width: 100%;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 28px 0 80px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 68px, 0) scale(0.95);
+  transition: transform 0.48s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.34s ease;
+}
+
+.scene.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scene.is-above {
+  opacity: 0;
+  transform: translate3d(0, -68px, 0) scale(0.95);
+}
+
+.scene.is-active .tactile-card,
+.scene.is-active .conveyor-box,
+.scene.is-active .starter-banner,
+.scene.is-active .template-box {
+  animation: scene-card-in 0.45s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.scene.is-active .tactile-card:nth-child(2) { animation-delay: 0.06s; }
+.scene.is-active .tactile-card:nth-child(3) { animation-delay: 0.12s; }
+.scene.is-active .tactile-card:nth-child(4) { animation-delay: 0.16s; }
+
 /* Hero */
-.hero {
+.hero-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: 36px;
   align-items: center;
-  padding: 48px 0 44px;
-  border-bottom: 3px solid var(--border);
+  min-height: calc(100vh - 140px);
+}
+
+.hud-nav a.is-current {
+  color: #fce4a0;
+  border-color: #fce4a0;
+  background: #1a2030;
+}
+
+/* Bottom-Right 8-Bit Scene Pager */
+.scene-pager {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 3px solid #fce4a0;
+  background: #0c1020;
+  color: #fffdf7;
+  box-shadow: 4px 4px 0 #181818;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.pager-btn {
+  width: 28px;
+  height: 28px;
+  border: 2px solid #2888e8;
+  background: #1a2030;
+  color: #fce4a0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pager-btn:hover {
+  background: #2888e8;
+  color: #ffffff;
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pager-counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: #38d868;
+  min-width: 58px;
+  text-align: center;
+}
+
+.pager-hint {
+  font-size: 11px;
+  color: #cbd5e1;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .tactile-card,
@@ -1268,6 +1369,17 @@ a:focus-visible {
   100% { left: 2%; }
 }
 
+@keyframes scene-card-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1285,9 +1397,9 @@ a:focus-visible {
     display: none;
   }
 
-  .hero {
+  .hero-grid {
     grid-template-columns: 1fr;
-    padding: 36px 0;
+    padding: 16px 0;
   }
 
   .pillar-layout,

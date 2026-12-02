@@ -119,13 +119,14 @@
       </div>
 
       <nav class="hud-nav" aria-label="主導覽">
-        <a href="#philosophy">巧思</a>
-        <a href="#architecture">6大支柱</a>
-        <a href="#admin">Admin</a>
-        <a href="#workflow">3A流程</a>
-        <a href="#memory">雙庫記憶</a>
-        <a href="#backup">雙軌備份</a>
-        <a href="#templates">打包下載</a>
+        <a href="#top" data-goto="0">總覽</a>
+        <a href="#philosophy" data-goto="1">巧思</a>
+        <a href="#architecture" data-goto="2">6大支柱</a>
+        <a href="#admin" data-goto="3">Admin</a>
+        <a href="#workflow" data-goto="4">3A流程</a>
+        <a href="#memory" data-goto="5">雙庫記憶</a>
+        <a href="#backup" data-goto="6">雙軌備份</a>
+        <a href="#templates" data-goto="7">打包下載</a>
       </nav>
 
       <div class="hud-stats" aria-hidden="true">
@@ -155,9 +156,10 @@
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="hero-copy" data-parallax="0.04">
+  <main id="top" class="stage-viewport">
+    <section class="scene hero is-active" data-scene="0">
+      <div class="container hero-grid">
+      <div class="hero-copy">
         <div class="nes-dialog-pill">
           <span class="px-led" aria-hidden="true"></span>
           <span id="live-ticker">SYS.READY :: Admin 正在同步規則與記憶</span>
@@ -182,7 +184,7 @@
         </div>
       </div>
 
-      <div class="hero-visual" data-parallax="-0.06" aria-label="8-Bit AI 系統即時訊號流架構圖">
+      <div class="hero-visual" aria-label="8-Bit AI 系統即時訊號流架構圖">
         <div class="topology-header">
           <span class="mono-meta">HYRULE-SYS :: LIVE TOPOLOGY</span>
           <span class="mono-meta live-badge">■ 4 CHANNELS ACTIVE</span>
@@ -268,9 +270,11 @@
           </g>
         </svg>
       </div>
+      </div>
     </section>
 
-    <section id="philosophy" class="section reveal-block">
+    <section id="philosophy" class="scene" data-scene="1">
+      <div class="container">
       <div class="section-head">
         <h2>01 / 三個核心設計巧思：為什麼 AI 越用越聽話</h2>
         <p>用紅白機精靈動畫演繹這套系統如何解決 AI 常見的失控毛病。</p>
@@ -385,9 +389,11 @@
           <p class="tech-text">確定性優先：目錄隔離與 <code>hooks/guard_3a.py</code>、<code>check_trad_chinese.py</code>、獨立 <code>skill-verify</code> 把關。</p>
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="architecture" class="section reveal-block">
+    <section id="architecture" class="scene" data-scene="2">
+      <div class="container">
       <div class="section-head">
         <h2>02 / 系統的 6 根支柱（含細部運作流程）</h2>
         <p>點選左側任一張像素卡，右側就會彈出對應解法與細部流程圖。</p>
@@ -397,9 +403,11 @@
         <div class="pillar-list" id="pillar-list"></div>
         <article class="pillar-detail" id="pillar-detail"></article>
       </div>
+      </div>
     </section>
 
-    <section id="admin" class="section reveal-block">
+    <section id="admin" class="scene" data-scene="3">
+      <div class="container">
       <div class="section-head">
         <h2>03 / 設定總部 Admin：會自動同步的指揮中心</h2>
         <p>所有規則、技能、把關腳本、記憶引擎與服務清單都集中於 <code>~/AgentProjects/Admin</code>，透過符號連結同步出去。</p>
@@ -443,9 +451,11 @@
           <p class="tech-text">包含 <code>memory_engine/</code>、<code>check_rule_budget.py</code>、<code>check_hygiene.py</code> 與 <code>services/control_server.py</code>。</p>
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="workflow" class="section reveal-block">
+    <section id="workflow" class="scene" data-scene="4">
+      <div class="container">
       <div class="section-head">
         <h2>04 / 3A 微型開發流：主流線 + 細部流程圖</h2>
         <p>每次修改只鎖定 1 至 3 個檔案，綠衣勇者巡迴檢查「對齊範圍 → 隔離實作 → 獨立驗收」。</p>
@@ -513,9 +523,11 @@
           <p class="tech-text">獨立 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="memory" class="section reveal-block">
+    <section id="memory" class="scene" data-scene="5">
+      <div class="container">
       <div class="section-head">
         <h2>05 / 雙庫記憶引擎：Memory OS × BrainOS</h2>
         <p>共用同一套搜尋引擎，卻分成兩本筆記本：純 <code>.md</code> 筆記飛上雲端同步，SQLite 索引穩穩鎖在本機。</p>
@@ -544,9 +556,11 @@
           <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="backup" class="section reveal-block">
+    <section id="backup" class="scene" data-scene="6">
+      <div class="container">
       <div class="section-head">
         <h2>06 / GitHub + Google Drive 雙軌完整備份：檔案分流傳送帶</h2>
         <p>程式碼與大檔案各自走對的車道，換新電腦時 5 分鐘完整還原，不卡頓也不鎖死。</p>
@@ -590,9 +604,11 @@
           <p class="tech-text">杜絕金鑰外洩與 SQLite <code>database is locked</code> 衝突，達成真正的跨機可重現性。</p>
         </div>
       </div>
+      </div>
     </section>
 
-    <section id="templates" class="section reveal-block">
+    <section id="templates" class="scene" data-scene="7">
+      <div class="container">
       <div class="section-head">
         <h2>07 / 打包下載 Starter Kit 與範本庫</h2>
         <p>同事可以直接點「打包下載 Starter Kit (.zip)」整包帶走，或切換分頁複製單一設定檔。</p>
@@ -632,15 +648,16 @@
         </div>
         <pre class="template-code"><code id="template-code"></code></pre>
       </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>AI Workflow Handbook · NES Overworld Edition</span>
-      <span>純靜態前端建置 · 離線也能直接打包下載 Starter Kit</span>
-    </div>
-  </footer>
+  <div class="scene-pager" id="scene-pager" aria-label="章節切換控制">
+    <button id="prev-scene-btn" class="pager-btn" type="button" title="上一幕 (↑)">▲</button>
+    <span id="scene-counter" class="pager-counter">01 / 08</span>
+    <button id="next-scene-btn" class="pager-btn" type="button" title="下一幕 (↓)">▼</button>
+    <span class="pager-hint">滾輪切換</span>
+  </div>
 
   <script src="./starter-bundle.js"></script>
   <script src="./app.js"></script>
