@@ -274,6 +274,65 @@ setupModeButtons();
 setupCopyButton();
 setupDownloadButtons();
 startLiveTicker();
+setupParallaxAndScroll();
+
+function setupParallaxAndScroll() {
+  const bgLayers = Array.from(document.querySelectorAll(".px-layer[data-speed]"));
+  const fgNodes = Array.from(document.querySelectorAll("[data-parallax]"));
+  const progressBar = document.getElementById("scroll-progress");
+  const revealEls = Array.from(document.querySelectorAll(".reveal-block"));
+
+  if (typeof IntersectionObserver !== "undefined") {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        }
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  let ticking = false;
+  function updateOnScroll() {
+    const y = window.scrollY || 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progressBar) {
+      const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    for (const layer of bgLayers) {
+      const speed = parseFloat(layer.dataset.speed || "0");
+      layer.style.transform = `translate3d(0, ${(-y * speed).toFixed(1)}px, 0)`;
+    }
+
+    for (const node of fgNodes) {
+      const factor = parseFloat(node.dataset.parallax || "0");
+      const rect = node.getBoundingClientRect();
+      const offset = (rect.top - window.innerHeight * 0.35) * factor;
+      node.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+    }
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateOnScroll);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateOnScroll();
+}
 
 function startLiveTicker() {
   const tickerEl = document.getElementById("live-ticker");
