@@ -191,10 +191,23 @@
       <div class="three-col-grid">
         <div class="tactile-card" data-parallax="0.02">
           <div class="mini-stage" aria-hidden="true">
-            <div class="diet-bar">
-              <div class="diet-fill"></div>
+            <div class="pixel-scene">
+              <!-- 8-bit Light Hero running fast after shedding heavy pack -->
+              <svg class="px-sprite hero-sprint" width="36" height="32" viewBox="0 0 18 16" shape-rendering="crispEdges">
+                <rect x="6" y="1" width="6" height="2" fill="#e64833"/>
+                <rect x="5" y="3" width="8" height="4" fill="#fbd38d"/>
+                <rect x="7" y="4" width="1" height="2" fill="#181a18"/>
+                <rect x="10" y="4" width="1" height="2" fill="#181a18"/>
+                <rect x="5" y="7" width="8" height="5" fill="#3b82f6"/>
+                <rect x="3" y="8" width="2" height="3" fill="#f2b632"/>
+                <rect x="5" y="12" width="3" height="3" fill="#181a18"/>
+                <rect x="10" y="12" width="3" height="3" fill="#181a18"/>
+              </svg>
+              <div class="diet-bar">
+                <div class="diet-fill"></div>
+              </div>
             </div>
-            <span class="stage-caption">BUDGET :: 24 KB GREEN ZONE</span>
+            <span class="stage-caption">輕裝上陣 :: 砍掉廢話跑更快 (24 KB)</span>
           </div>
           <span class="mono-tag tag-coral">巧思 01 · 技能可攜與減法</span>
           <h3>投資「技能卡」，規則定期減肥</h3>
@@ -204,12 +217,25 @@
 
         <div class="tactile-card" data-parallax="-0.02">
           <div class="mini-stage" aria-hidden="true">
-            <div class="blocks-align">
-              <span class="blk b1">WHAT</span>
-              <span class="blk b2">WHY</span>
-              <span class="blk b3">HOW</span>
+            <div class="pixel-scene">
+              <!-- 8-bit Explorer checking map scroll before stepping on aligned blocks -->
+              <svg class="px-sprite hero-step" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="4" y="1" width="8" height="2" fill="#f2b632"/>
+                <rect x="4" y="3" width="8" height="4" fill="#fbd38d"/>
+                <rect x="6" y="4" width="1" height="2" fill="#181a18"/>
+                <rect x="9" y="4" width="1" height="2" fill="#181a18"/>
+                <rect x="4" y="7" width="8" height="5" fill="#22a666"/>
+                <rect x="12" y="7" width="3" height="4" fill="#fffdf7"/>
+                <rect x="4" y="12" width="3" height="3" fill="#181a18"/>
+                <rect x="9" y="12" width="3" height="3" fill="#181a18"/>
+              </svg>
+              <div class="blocks-align">
+                <span class="blk b1">WHAT</span>
+                <span class="blk b2">WHY</span>
+                <span class="blk b3">HOW</span>
+              </div>
             </div>
-            <span class="stage-caption">SPEC FIRST :: ALIGN TARGET</span>
+            <span class="stage-caption">先看地圖再鋪路 :: 規格對齊才出發</span>
           </div>
           <span class="mono-tag tag-amber">巧思 02 · 規格驅動開發</span>
           <h3>先講清楚「做什麼」，再談「怎麼做」</h3>
@@ -220,11 +246,30 @@
         <div class="tactile-card" data-parallax="0.02">
           <div class="mini-stage" aria-hidden="true">
             <div class="shield-lane">
-              <span class="bug-dot"></span>
-              <span class="hook-gate">[HOOK]</span>
-              <span class="pass-dot">OK</span>
+              <!-- 8-bit Shield Hero -->
+              <svg class="px-sprite" width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges">
+                <rect x="3" y="1" width="6" height="2" fill="#3b82f6"/>
+                <rect x="3" y="3" width="6" height="3" fill="#fbd38d"/>
+                <rect x="3" y="6" width="6" height="5" fill="#1d4ed8"/>
+                <rect x="9" y="5" width="4" height="6" fill="#4ade80"/>
+                <rect x="3" y="11" width="2" height="2" fill="#181a18"/>
+                <rect x="7" y="11" width="2" height="2" fill="#181a18"/>
+              </svg>
+              <span class="hook-gate">[HOOK 盾]</span>
+              <span class="fireball" title="Bug 火球"></span>
+              <!-- 8-bit Dragon -->
+              <svg class="px-sprite dragon-bob" width="30" height="28" viewBox="0 0 15 14" shape-rendering="crispEdges">
+                <rect x="4" y="1" width="3" height="2" fill="#f2b632"/>
+                <rect x="3" y="3" width="8" height="4" fill="#e64833"/>
+                <rect x="4" y="4" width="2" height="2" fill="#fffdf7"/>
+                <rect x="1" y="5" width="2" height="2" fill="#fb923c"/>
+                <rect x="5" y="7" width="8" height="5" fill="#b91c1c"/>
+                <rect x="11" y="4" width="3" height="3" fill="#f2b632"/>
+                <rect x="5" y="12" width="3" height="2" fill="#181a18"/>
+                <rect x="10" y="12" width="3" height="2" fill="#181a18"/>
+              </svg>
             </div>
-            <span class="stage-caption">GUARD :: BLOCK BAD OUTPUT</span>
+            <span class="stage-caption">HOOK 舉盾擋火球 :: 錯誤進不來</span>
           </div>
           <span class="mono-tag tag-mint">巧思 03 · 確定性信任金字塔</span>
           <h3>用自動檢查程式，取代口頭叮嚀</h3>
@@ -298,6 +343,20 @@
         <p>每次修改只鎖定 1 至 3 個檔案，像素光束巡迴檢查「對齊範圍 → 隔離實作 → 獨立驗收」。</p>
       </div>
 
+      <div class="pipeline-runner" aria-hidden="true">
+        <div class="runner-lane">
+          <svg class="px-sprite runner-hero" width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="6" height="2" fill="#e64833"/>
+            <rect x="4" y="3" width="6" height="3" fill="#fbd38d"/>
+            <rect x="4" y="6" width="6" height="5" fill="#3b82f6"/>
+            <rect x="10" y="5" width="3" height="2" fill="#f2b632"/>
+            <rect x="4" y="11" width="2" height="3" fill="#181a18"/>
+            <rect x="8" y="11" width="2" height="3" fill="#181a18"/>
+          </svg>
+        </div>
+        <span class="runner-caption">8-BIT 勇者實況：偵察鎖定 (Plan) → 揮劍測試 / 3 次停損 (Exec) → 舉旗過關 (Verify)</span>
+      </div>
+
       <div class="pipeline-grid">
         <div class="pipeline-track" aria-hidden="true">
           <div class="pipeline-train"></div>
@@ -351,12 +410,12 @@
       </div>
 
       <div class="memory-bridge" aria-hidden="true">
-        <span class="bridge-label">.md SYNC -&gt; CLOUD</span>
+        <span class="bridge-label">.md 飛鴿傳書 -&gt; 雲端</span>
         <div class="bridge-track">
-          <span class="bridge-packet pkt-1">note.md</span>
-          <span class="bridge-packet pkt-2">insight.md</span>
+          <span class="bridge-packet pkt-1">🕊 note.md</span>
+          <span class="bridge-packet pkt-2">🕊 insight.md</span>
         </div>
-        <span class="bridge-label lock-badge">[LOCK] SQLite INDEX LOCAL</span>
+        <span class="bridge-label lock-badge">🔒 SQLite 寶箱鎖在本機</span>
       </div>
 
       <div class="two-col-grid">
@@ -428,9 +487,17 @@
       </div>
 
       <div class="starter-banner">
-        <div>
-          <strong>AI Workflow Starter Kit（全套可執行入門包 · 含 Memory OS / BrainOS / Ollama / Hooks）</strong>
-          <p>內含 <code>Admin/</code> 完整骨架、<code>install.sh</code> 一鍵安裝（含 Ollama <code>nomic-embed-text</code> 與雙庫記憶引擎）、全部驗證腳本（<code>check_rule_budget.py</code>、<code>check_hygiene.py</code>、<code>guard_3a.py</code>、<code>check_trad_chinese.py</code>）與所有範本。</p>
+        <div class="starter-left">
+          <svg class="px-chest" width="48" height="44" viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="2" width="14" height="4" fill="#b45309" stroke="#181a18" stroke-width="1"/>
+            <rect x="1" y="6" width="14" height="8" fill="#d97706" stroke="#181a18" stroke-width="1"/>
+            <rect x="1" y="6" width="14" height="2" fill="#f2b632"/>
+            <rect x="6" y="5" width="4" height="4" fill="#fef08a" stroke="#181a18" stroke-width="1"/>
+          </svg>
+          <div>
+            <strong>AI Workflow Starter Kit（全套可執行入門包 · 含 Memory OS / BrainOS / Ollama / Hooks）</strong>
+            <p>內含 <code>Admin/</code> 完整骨架、<code>install.sh</code> 一鍵安裝（含 Ollama <code>nomic-embed-text</code> 與雙庫記憶引擎）、全部驗證腳本（<code>check_rule_budget.py</code>、<code>check_hygiene.py</code>、<code>guard_3a.py</code>、<code>check_trad_chinese.py</code>）與所有範本。</p>
+          </div>
         </div>
         <button id="pack-download-btn" class="btn-primary" type="button">
           <span class="dl-arrow" aria-hidden="true">▼</span>

@@ -423,6 +423,82 @@ body {
   color: #fffdf7;
 }
 
+.pixel-scene {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pixel-scene .diet-bar {
+  flex: 1;
+}
+
+.px-sprite {
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+.hero-sprint {
+  animation: px-sprint 0.9s steps(4) infinite;
+}
+
+.hero-step {
+  animation: px-bob 1.4s steps(3) infinite;
+}
+
+.dragon-bob {
+  animation: px-bob 1.1s steps(3) infinite;
+}
+
+.fireball {
+  width: 10px;
+  height: 10px;
+  background: #fb923c;
+  border: 2px solid #f2b632;
+  animation: fireball-block 1.8s steps(6) infinite;
+}
+
+.pipeline-runner {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--panel-dark);
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 var(--border);
+  color: #fffdf7;
+}
+
+.runner-lane {
+  position: relative;
+  height: 30px;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.runner-hero {
+  position: absolute;
+  bottom: 2px;
+  animation: runner-patrol 5.4s linear infinite;
+}
+
+.runner-caption {
+  display: block;
+  margin-top: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #a7f3d0;
+}
+
+.starter-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.px-chest {
+  flex-shrink: 0;
+  animation: px-bob 1.8s steps(3) infinite;
+}
+
 .stage-caption {
   display: block;
   margin-top: 8px;
@@ -1086,6 +1162,26 @@ a:focus-visible {
 @keyframes arrow-nudge {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(3px); }
+}
+
+@keyframes px-sprint {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -2px); }
+}
+
+@keyframes fireball-block {
+  0% { transform: translateX(36px); background: #fb923c; opacity: 1; }
+  48% { transform: translateX(-18px); background: #fb923c; opacity: 1; }
+  58% { transform: translateX(-8px) scale(1.2); background: #4ade80; opacity: 0.9; }
+  100% { transform: translateX(36px); background: #fb923c; opacity: 0; }
+}
+
+@keyframes runner-patrol {
+  0% { left: 2%; }
+  45% { left: 48%; }
+  55% { left: 46%; }
+  95% { left: 92%; }
+  100% { left: 2%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
