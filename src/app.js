@@ -278,9 +278,16 @@ setupParallaxAndScroll();
 
 function setupParallaxAndScroll() {
   const bgLayers = Array.from(document.querySelectorAll(".px-layer[data-speed]"));
-  const fgNodes = Array.from(document.querySelectorAll("[data-parallax]"));
   const progressBar = document.getElementById("scroll-progress");
+  const hudWalker = document.getElementById("hud-walker");
+  const skyTint = document.getElementById("sky-tint");
+  const heroCopy = document.querySelector(".hero-copy");
+  const heroVisual = document.querySelector(".hero-visual");
   const revealEls = Array.from(document.querySelectorAll(".reveal-block"));
+  const scrubCards = Array.from(
+    document.querySelectorAll(".tactile-card, .conveyor-box, .starter-banner, .template-box")
+  );
+  const sectionHeads = Array.from(document.querySelectorAll(".section-head"));
 
   if (typeof IntersectionObserver !== "undefined") {
     const io = new IntersectionObserver(
@@ -291,7 +298,7 @@ function setupParallaxAndScroll() {
           }
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.05 }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
@@ -301,23 +308,56 @@ function setupParallaxAndScroll() {
   let ticking = false;
   function updateOnScroll() {
     const y = window.scrollY || 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const vh = window.innerHeight || 800;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    const ratio = Math.min(1, Math.max(0, y / maxScroll));
+    const pct = (ratio * 100).toFixed(1);
+
     if (progressBar) {
-      const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
-      progressBar.style.width = `${pct.toFixed(1)}%`;
+      progressBar.style.width = `${pct}%`;
+    }
+    if (hudWalker) {
+      const bob = Math.sin(y * 0.08) * 2.5;
+      hudWalker.style.left = `${Math.min(98, Math.max(2, ratio * 100)).toFixed(1)}%`;
+      hudWalker.style.transform = `translate(-50%, ${bob.toFixed(1)}px)`;
+    }
+    if (skyTint) {
+      // Day -> Twilight/Dungeon -> Dawn transition across the page
+      const tint = Math.sin(ratio * Math.PI) * 0.72;
+      skyTint.style.opacity = tint.toFixed(2);
     }
 
     for (const layer of bgLayers) {
-      const speed = parseFloat(layer.dataset.speed || "0");
-      layer.style.transform = `translate3d(0, ${(-y * speed).toFixed(1)}px, 0)`;
+      const speedY = parseFloat(layer.dataset.speed || "0");
+      const speedX = parseFloat(layer.dataset.xspeed || "0");
+      layer.style.transform = `translate3d(${(y * speedX).toFixed(1)}px, ${(-y * speedY).toFixed(1)}px, 0)`;
     }
 
-    for (const node of fgNodes) {
-      const factor = parseFloat(node.dataset.parallax || "0");
-      const rect = node.getBoundingClientRect();
-      const offset = (rect.top - window.innerHeight * 0.35) * factor;
-      node.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+    // Dramatic Hero Scroll-Scrubbed Separation
+    if (heroCopy && heroVisual) {
+      const heroFactor = Math.min(1, y / 520);
+      heroCopy.style.transform = `translate3d(${(-heroFactor * 28).toFixed(1)}px, ${(-heroFactor * 44).toFixed(1)}px, 0)`;
+      heroCopy.style.opacity = (1 - heroFactor * 0.45).toFixed(2);
+      heroVisual.style.transform = `perspective(900px) translate3d(${(heroFactor * 24).toFixed(1)}px, ${(heroFactor * 28).toFixed(1)}px, 0) rotateY(${(-heroFactor * 6).toFixed(2)}deg) scale(${(1 - heroFactor * 0.06).toFixed(3)})`;
     }
+
+    // Real-time 3D perspective & staggered parallax for cards
+    scrubCards.forEach((card, idx) => {
+      const rect = card.getBoundingClientRect();
+      const centerDelta = (rect.top + rect.height * 0.5 - vh * 0.52) / vh;
+      const clamped = Math.max(-1, Math.min(1, centerDelta));
+      const tiltX = clamped * 7;
+      const shiftY = clamped * (idx % 2 === 0 ? 18 : -14);
+      const scale = 1 - Math.abs(clamped) * 0.035;
+      card.style.transform = `perspective(950px) translate3d(0, ${shiftY.toFixed(1)}px, 0) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    });
+
+    sectionHeads.forEach((head) => {
+      const rect = head.getBoundingClientRect();
+      const delta = (rect.top - vh * 0.4) * -0.06;
+      head.style.transform = `translate3d(0, ${delta.toFixed(1)}px, 0)`;
+    });
+
     ticking = false;
   }
 
