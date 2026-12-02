@@ -261,18 +261,39 @@
         <div class="tactile-card step-card step-1">
           <span class="mono-tag tag-coral">01 · Plan</span>
           <h3>鎖定微範圍與驗收條件</h3>
+          <div class="subflow" aria-label="Plan 細部流程">
+            <span class="sf-node">鎖定 1–3 檔</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">寫驗收條件</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">列測試指令</span>
+          </div>
           <p class="plain-text">動手前先講清楚只改哪幾個檔案、完成後要看到什麼結果，雙方對齊才開始。</p>
           <p class="tech-text">產出 Given / When / Then 驗收案例與驗證指令，禁止直接進入無邊界修改。</p>
         </div>
         <div class="tactile-card step-card step-2">
           <span class="mono-tag tag-amber">02 · Exec</span>
           <h3>隔離實作與三振停損</h3>
+          <div class="subflow" aria-label="Exec 細部流程">
+            <span class="sf-node">先寫測試 Red</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">實作通過 Green</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node sf-warn">3 次未過停損</span>
+          </div>
           <p class="plain-text">專心完成程式與測試；同一個錯誤連修 3 次仍未通過就立刻停手回報，避免越改越亂。</p>
           <p class="tech-text">單一上下文執行 TDD（Red → Green），超出範圍或達 3-strike 即觸發停損。</p>
         </div>
         <div class="tactile-card step-card step-3">
           <span class="mono-tag tag-mint">03 · Verify</span>
           <h3>獨立檢查與結果回報</h3>
+          <div class="subflow" aria-label="Verify 細部流程">
+            <span class="sf-node">乾淨視角接手</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">跑測試 + Hook</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node sf-ok">全過才回報</span>
+          </div>
           <p class="plain-text">換由乾淨的檢查視角跑完測試，確認沒有跳過或放寬條件，再交由使用者確認。</p>
           <p class="tech-text">獨立 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
         </div>

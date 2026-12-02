@@ -64,6 +64,15 @@ flowchart LR
   - 對應 Skills：`skill-plan`、`skill-exec`、`skill-verify`。
   - 對應 Hooks：`guard_3a.py`、`check_trad_chinese.py`。
 
+```mermaid
+flowchart LR
+    P1["Plan: 鎖定 1-3 檔"] --> P2["寫 Given/When/Then"]
+    P2 --> E1["Exec: 先測後寫 (Red->Green)"]
+    E1 --> E2{"連錯 3 次?"}
+    E2 -- "是" --> Stop["停損回報使用者"]
+    E2 -- "否" --> V1["Verify: 乾淨視角跑測試 + Hook"]
+```
+
 ---
 
 ## 4. 雙庫記憶分流（Memory OS × BrainOS）：短期工程筆記 vs 長期知識圖譜

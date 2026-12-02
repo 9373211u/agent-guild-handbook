@@ -7,7 +7,8 @@ const PILLARS = [
     plain:
       "把所有工作守則、技能規範（Skills）、檢查程式（Hooks）與外掛清單（MCP 範本）集中放在同一個總部資料夾，再用符號連結（Symlink）接給 Antigravity 與 Claude Code。換新電腦時，只要讓 AI 讀取還原指南（RESTORE.md）就能自動接回全部設定。",
     tech:
-      "以 ~/AgentProjects/Admin 作為 Single Source of Truth：global/ 維護 GEMINI.md 與 CLAUDE.md、custom/ 與 external/ 分離自製與第三方 Skills、mcp/mcp.template.json 僅存結構與 ${ENV_VAR} 佔位符，真實憑證由使用者透過 getpass 輸入。"
+      "以 ~/AgentProjects/Admin 作為 Single Source of Truth：global/ 維護 GEMINI.md 與 CLAUDE.md、custom/ 與 external/ 分離自製與第三方 Skills、mcp/mcp.template.json 僅存結構與 ${ENV_VAR} 佔位符，真實憑證由使用者透過 getpass 輸入。",
+    flow: ["修改 Admin 正本", "Symlink 即時映射", "各工具同步生效", "RESTORE.md 換機還原"]
   },
   {
     id: "backup",
@@ -17,7 +18,8 @@ const PILLARS = [
     plain:
       "GitHub 專心管理純文字與程式碼，Google Drive 專心管理圖片、錄音、簡報與大型試算表，兩邊透過捷徑（./assets）相連但實體分家，避免雲端同步破壞 Git 版本庫。專案資料夾最多 3 層，依功能命名，不建 temp/ 或 final/。",
     tech:
-      "Git 版控區（~/AgentProjects/<project>/）與 Google Drive 同步區（My Drive/Projects/<project>/{assets,raw-data,deliverables}）實體隔離；.gitignore 鎖死排除 assets 軟連結、.env 與二進位大檔。"
+      "Git 版控區（~/AgentProjects/<project>/）與 Google Drive 同步區（My Drive/Projects/<project>/{assets,raw-data,deliverables}）實體隔離；.gitignore 鎖死排除 assets 軟連結、.env 與二進位大檔。",
+    flow: ["依功能開 3 層目錄", "純文字進 GitHub", "大檔進 Drive + 建 ./assets", "金鑰與快取留本機"]
   },
   {
     id: "3a",
@@ -27,7 +29,8 @@ const PILLARS = [
     plain:
       "每次只處理 1 至 3 個檔案的小範圍：先對齊目標（Plan）、再隔離實作且同錯卡關 3 次即停損（Exec）、最後由獨立檢查視角驗收（Verify）。關鍵規則交給自動檢查程式（Hook）把關，不消耗對話額度反覆提醒。",
     tech:
-      "由 skill-plan、skill-exec、skill-verify 搭配 hooks/guard_3a.py 與 hooks/check_trad_chinese.py 執行確定性檢查；多 Agent 並行修改同一倉庫時強制使用 git worktree 隔離。"
+      "由 skill-plan、skill-exec、skill-verify 搭配 hooks/guard_3a.py 與 hooks/check_trad_chinese.py 執行確定性檢查；多 Agent 並行修改同一倉庫時強制使用 git worktree 隔離。",
+    flow: ["Plan 鎖定 1–3 檔", "Exec 寫測與實作", "3 次未過即停損", "Verify 獨立驗收 + Hook"]
   },
   {
     id: "memory",
@@ -37,7 +40,8 @@ const PILLARS = [
     plain:
       "用同一套搜尋引擎掛載兩本分開的筆記本：Memory OS 專記程式除錯與架構決定（global/ 與 projects/）；BrainOS 接上 Obsidian 管理個人研究與跨領域洞察。純文字 .md 放 iCloud 同步，SQLite 索引留在本機避免鎖死；Notion 只負責跨裝置看任務進度。",
     tech:
-      "共用 Admin/scripts/memory_engine/mcp_server.py 掛載雙實例：memory-os（--mode memory，query_memory / save_memory）與 k-graph-os（--mode brain，query_brain / save_insight），索引隔離於 ~/.local/share/{memory-os,brain-os}/index，並以 check_rule_budget.py 守住 24 KB 規則上限。"
+      "共用 Admin/scripts/memory_engine/mcp_server.py 掛載雙實例：memory-os（--mode memory，query_memory / save_memory）與 k-graph-os（--mode brain，query_brain / save_insight），索引隔離於 ~/.local/share/{memory-os,brain-os}/index，並以 check_rule_budget.py 守住 24 KB 規則上限。",
+    flow: ["遇到問題先 query 查記憶", "純 .md 走雲端同步", "SQLite 索引留本機", "固定慣例升格回規範檔"]
   },
   {
     id: "services",
@@ -47,7 +51,8 @@ const PILLARS = [
     plain:
       "所有本機小工具或 Server 都禁止設定開機自動啟動，統一登記到一份總清單，透過本機網頁總控台按需開啟或關閉。",
     tech:
-      "透過 register-service.py 註冊至 services/services.json，由 control_server.py 與本機面板提供狀態檢查與啟停控制。"
+      "透過 register-service.py 註冊至 services/services.json，由 control_server.py 與本機面板提供狀態檢查與啟停控制。",
+    flow: ["register-service.py 登記", "寫入 services.json", "進總控台面板", "按需一鍵啟停"]
   },
   {
     id: "ux",
@@ -57,7 +62,8 @@ const PILLARS = [
     plain:
       "規定 AI 第一行必須直接講結論或動作，不寫客套開場白；多步驟任務標註目前進度，技術名詞旁必附白話解釋，結尾只留一個明確的下一步。",
     tech:
-      "將低認知負荷輸出規範與白話雙軌原則寫入全域規則檔，搭配單一問題收斂機制降低決策成本。"
+      "將低認知負荷輸出規範與白話雙軌原則寫入全域規則檔，搭配單一問題收斂機制降低決策成本。",
+    flow: ["第一行直給結論", "保留技術細節 + 白話翻譯", "標註目前步驟進度", "結尾給唯一明確下一步"]
   }
 ];
 
@@ -177,6 +183,13 @@ function renderPillars() {
   detailEl.classList.remove("is-pop");
   void detailEl.offsetWidth;
   detailEl.classList.add("is-pop");
+  const flowHtml = (current.flow || [])
+    .map((step, i) => {
+      const arrow = i < current.flow.length - 1 ? '<span class="df-arrow">→</span>' : "";
+      return `<span class="df-step">${step}</span>${arrow}`;
+    })
+    .join("");
+
   detailEl.innerHTML = `
     <h3>${current.title}</h3>
     <span class="pain-badge">${current.pain}</span>
@@ -187,6 +200,10 @@ function renderPillars() {
     <div class="block-tech">
       <span class="block-title">技術實作</span>
       <p>${current.tech}</p>
+    </div>
+    <div class="detail-flow-wrap">
+      <span class="detail-flow-title">細部運作流程</span>
+      <div class="detail-flow">${flowHtml}</div>
     </div>
   `;
 
