@@ -72,70 +72,109 @@ body {
   padding: 0 24px;
 }
 
-/* 8-Bit Topbar & Scroll Progress */
-.topbar {
+/* Classic NES Zelda HUD Topbar */
+.nes-hud {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(245, 240, 225, 0.96);
-  border-bottom: 3px solid var(--border);
+  background: #0c0c10;
+  color: #fffdf7;
+  border-bottom: 3px solid #fce4a0;
 }
 
-.topbar-inner {
+.hud-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
-  gap: 16px;
+  height: 58px;
+  gap: 14px;
 }
 
-.brand {
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--ink);
+  gap: 8px;
+  color: #fce4a0;
   text-decoration: none;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.02em;
+  font-size: 13.5px;
 }
 
-.brand-mark {
+.hud-slots {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-slot {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  background: var(--panel-dark);
-  border: 2px solid var(--border);
+  width: 30px;
+  height: 30px;
+  border: 2px solid #2888e8;
+  background: #101828;
+  font-size: 13px;
 }
 
-.nav-links {
+.hud-slot small {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  padding: 0 3px;
+  background: #0c0c10;
+  color: #fce4a0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.hud-nav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
-.nav-links a {
-  color: var(--ink);
+.hud-nav a {
+  color: #e2e8f0;
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   padding: 4px 6px;
   border: 2px solid transparent;
-  transition: border-color 0.12s steps(2), background-color 0.12s steps(2);
 }
 
-.nav-links a:hover {
-  border-color: var(--border);
-  background: var(--amber-soft);
+.hud-nav a:hover {
+  color: #fce4a0;
+  border-color: #d86820;
+  background: #1a2030;
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: #38d868;
+}
+
+.hud-hearts {
+  display: inline-flex;
+  gap: 3px;
 }
 
 .scroll-progress-wrap {
   height: 6px;
-  background: var(--surface-muted);
-  border-top: 2px solid var(--border);
+  background: #1a2030;
+  border-top: 2px solid #2d3c5c;
 }
 
 .scroll-progress-bar {
@@ -143,11 +182,31 @@ body {
   width: 0%;
   background: repeating-linear-gradient(
     90deg,
-    var(--coral) 0 12px,
-    var(--amber) 12px 24px,
-    var(--mint) 24px 36px
+    #d82820 0 10px,
+    #f2b632 10px 20px,
+    #38d868 20px 30px
   );
   transition: width 0.08s linear;
+}
+
+.nes-dialog-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin-bottom: 16px;
+  border: 3px solid #2888e8;
+  background: #0c1020;
+  color: #38d868;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 #181818;
+}
+
+.dungeon-stage {
+  background: #0c1020;
+  border: 2px solid #2888e8;
 }
 
 /* Hero */
@@ -1196,6 +1255,11 @@ a:focus-visible {
 }
 
 @media (max-width: 900px) {
+  .hud-slots,
+  .hud-stats {
+    display: none;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     padding: 36px 0;

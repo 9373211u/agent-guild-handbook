@@ -3,70 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Workflow Handbook｜8-Bit 個人 AI 作業系統</title>
+  <title>AI Workflow Handbook｜紅白機像素個人 AI 作業系統</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Parallax Background Layers (8-bit pixel sky / mountains / blocks) -->
+  <!-- Hyrule Overworld 3-Layer Pixel Tilemap Parallax -->
   <div class="parallax-bg" aria-hidden="true">
-    <div class="px-layer px-far" data-speed="0.12">
-      <svg class="px-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
-        <g fill="#e4dcc8">
-          <rect x="80" y="90" width="48" height="16"/><rect x="96" y="74" width="32" height="16"/>
-          <rect x="420" y="140" width="64" height="16"/><rect x="436" y="124" width="32" height="16"/>
-          <rect x="820" y="70" width="56" height="16"/><rect x="836" y="54" width="24" height="16"/>
-          <rect x="1030" y="180" width="48" height="16"/><rect x="1046" y="164" width="24" height="16"/>
-        </g>
-        <g fill="#dfd5bd">
-          <rect x="180" y="420" width="80" height="80"/>
-          <rect x="200" y="390" width="40" height="30"/>
-          <rect x="680" y="400" width="96" height="100"/>
-          <rect x="704" y="368" width="48" height="32"/>
-          <rect x="980" y="440" width="72" height="60"/>
-        </g>
-      </svg>
-    </div>
-    <div class="px-layer px-mid" data-speed="0.26">
-      <svg class="px-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-        <g fill="#d5cbb2" opacity="0.65">
-          <rect x="40" y="260" width="12" height="12"/>
-          <rect x="310" y="190" width="10" height="10"/>
-          <rect x="590" y="310" width="14" height="14"/>
-          <rect x="910" y="230" width="12" height="12"/>
-          <rect x="1120" y="340" width="10" height="10"/>
-          <rect x="140" y="540" width="12" height="12"/>
-          <rect x="760" y="580" width="14" height="14"/>
+    <div class="px-layer px-far" data-speed="0.10">
+      <svg class="px-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+        <defs>
+          <pattern id="sand-tile" width="32" height="32" patternUnits="userSpaceOnUse">
+            <rect width="32" height="32" fill="#f3dfa8"/>
+            <rect x="4" y="6" width="2" height="2" fill="#e0c67c"/>
+            <rect x="20" y="18" width="2" height="2" fill="#e0c67c"/>
+            <rect x="12" y="26" width="2" height="2" fill="#d4b464"/>
+            <rect x="26" y="8" width="2" height="2" fill="#fff2c8"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="720" fill="url(#sand-tile)" />
+        <!-- Distant Brick Dungeon Wall Silhouette -->
+        <g fill="#d8be7c" opacity="0.55">
+          <rect x="0" y="540" width="1200" height="180"/>
+          <rect x="80" y="490" width="96" height="50"/>
+          <rect x="340" y="510" width="128" height="30"/>
+          <rect x="780" y="480" width="112" height="60"/>
+          <rect x="1020" y="505" width="96" height="35"/>
         </g>
       </svg>
     </div>
-    <div class="px-layer px-near" data-speed="0.42">
-      <div class="px-float-block pb-1"></div>
-      <div class="px-float-block pb-2"></div>
-      <div class="px-float-block pb-3"></div>
+
+    <div class="px-layer px-mid" data-speed="0.24">
+      <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+        <!-- Pixel Bushes (3-tone NES Zelda Overworld Bushes) -->
+        <g transform="translate(56, 140) scale(3)">
+          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/>
+          <rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
+          <rect x="3" y="2" width="10" height="11" fill="#188838"/>
+          <rect x="2" y="4" width="12" height="7" fill="#188838"/>
+          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
+          <rect x="9" y="5" width="3" height="2" fill="#58d854"/>
+        </g>
+        <g transform="translate(1060, 220) scale(3)">
+          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/>
+          <rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
+          <rect x="3" y="2" width="10" height="11" fill="#188838"/>
+          <rect x="2" y="4" width="12" height="7" fill="#188838"/>
+          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
+        </g>
+        <g transform="translate(80, 560) scale(3)">
+          <rect x="2" y="2" width="12" height="12" fill="#683818"/>
+          <rect x="3" y="3" width="10" height="10" fill="#985828"/>
+          <rect x="4" y="4" width="4" height="3" fill="#c87838"/>
+          <rect x="9" y="8" width="3" height="3" fill="#c87838"/>
+        </g>
+        <g transform="translate(1040, 610) scale(3)">
+          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/>
+          <rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
+          <rect x="3" y="2" width="10" height="11" fill="#188838"/>
+          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="px-layer px-near" data-speed="0.40">
+      <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+        <!-- Floating Pixel Rupees -->
+        <g transform="translate(180, 320) scale(2.5)">
+          <rect x="2" y="0" width="4" height="12" fill="#181818"/>
+          <rect x="1" y="2" width="6" height="8" fill="#181818"/>
+          <rect x="2" y="2" width="4" height="8" fill="#38d868"/>
+          <rect x="3" y="3" width="1" height="5" fill="#b8f8c8"/>
+        </g>
+        <g transform="translate(990, 440) scale(2.5)">
+          <rect x="2" y="0" width="4" height="12" fill="#181818"/>
+          <rect x="1" y="2" width="6" height="8" fill="#181818"/>
+          <rect x="2" y="2" width="4" height="8" fill="#2888e8"/>
+          <rect x="3" y="3" width="1" height="5" fill="#a8d8ff"/>
+        </g>
+      </svg>
     </div>
   </div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <rect x="2" y="2" width="6" height="6" fill="#e64833"/>
-            <rect x="10" y="2" width="6" height="6" fill="#f2b632"/>
-            <rect x="2" y="10" width="14" height="6" fill="#22a666"/>
+  <!-- Classic NES Zelda HUD Topbar -->
+  <header class="nes-hud">
+    <div class="container hud-inner">
+      <div class="hud-left">
+        <a href="#top" class="hud-brand">
+          <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="7" y="1" width="2" height="14" fill="#fce4a0"/>
+            <rect x="4" y="10" width="8" height="2" fill="#d86820"/>
+            <rect x="7" y="2" width="2" height="8" fill="#ffffff"/>
           </svg>
-        </span>
-        <span class="brand-name">AI WORKFLOW HANDBOOK</span>
-      </a>
-      <nav class="nav-links" aria-label="主導覽">
-        <a href="#philosophy">設計哲學</a>
-        <a href="#architecture">6 大支柱</a>
-        <a href="#admin">Admin 總部</a>
-        <a href="#workflow">3A 開發流</a>
+          <span>AI WORKFLOW OS</span>
+        </a>
+        <div class="hud-slots" aria-hidden="true">
+          <span class="hud-slot"><small>B</small>📜</span>
+          <span class="hud-slot"><small>A</small>🛡</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="主導覽">
+        <a href="#philosophy">巧思</a>
+        <a href="#architecture">6大支柱</a>
+        <a href="#admin">Admin</a>
+        <a href="#workflow">3A流程</a>
         <a href="#memory">雙庫記憶</a>
         <a href="#backup">雙軌備份</a>
         <a href="#templates">打包下載</a>
       </nav>
+
+      <div class="hud-stats" aria-hidden="true">
+        <span class="hud-rupee">◆ 19 FILES</span>
+        <span class="hud-hearts">
+          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
+          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
+          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
+        </span>
+      </div>
     </div>
     <div class="scroll-progress-wrap" aria-hidden="true">
       <div class="scroll-progress-bar" id="scroll-progress"></div>
@@ -76,7 +129,7 @@
   <main id="top" class="container">
     <section class="hero">
       <div class="hero-copy" data-parallax="0.04">
-        <div class="status-pill">
+        <div class="nes-dialog-pill">
           <span class="px-led" aria-hidden="true"></span>
           <span id="live-ticker">SYS.READY :: Admin 正在同步規則與記憶</span>
           <span class="px-cursor" aria-hidden="true">▌</span>
@@ -102,81 +155,87 @@
 
       <div class="hero-visual" data-parallax="-0.06" aria-label="8-Bit AI 系統即時訊號流架構圖">
         <div class="topology-header">
-          <span class="mono-meta">8-BIT TOPOLOGY :: LIVE</span>
+          <span class="mono-meta">HYRULE-SYS :: LIVE TOPOLOGY</span>
           <span class="mono-meta live-badge">■ 4 CHANNELS ACTIVE</span>
         </div>
-        <svg class="topology-svg" viewBox="0 0 460 348" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <svg class="topology-svg" viewBox="0 0 460 352" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
           <defs>
-            <pattern id="pxgrid" width="16" height="16" patternUnits="userSpaceOnUse">
-              <rect x="0" y="0" width="2" height="2" fill="rgba(255,255,255,0.08)"/>
+            <pattern id="dungeon-floor" width="32" height="32" patternUnits="userSpaceOnUse">
+              <rect width="32" height="32" fill="#101828"/>
+              <rect x="1" y="1" width="14" height="14" fill="#162238"/>
+              <rect x="17" y="1" width="14" height="14" fill="#141e32"/>
+              <rect x="1" y="17" width="14" height="14" fill="#141e32"/>
+              <rect x="17" y="17" width="14" height="14" fill="#162238"/>
             </pattern>
           </defs>
-          <rect class="grid-drift" x="-16" y="-16" width="492" height="380" fill="url(#pxgrid)" />
+          <rect width="460" height="352" fill="url(#dungeon-floor)" />
 
-          <!-- Orthogonal 8-bit Pixel Tracks -->
-          <path d="M 230 76 L 230 132" stroke="rgba(255,255,255,0.2)" stroke-width="3" />
-          <path d="M 230 188 L 230 216 L 92 216 L 92 248" stroke="rgba(255,255,255,0.2)" stroke-width="3" />
-          <path d="M 230 188 L 230 248" stroke="rgba(255,255,255,0.2)" stroke-width="3" />
-          <path d="M 230 188 L 230 216 L 368 216 L 368 248" stroke="rgba(255,255,255,0.2)" stroke-width="3" />
+          <!-- Pixel Energy Tracks -->
+          <path d="M 230 78 L 230 134" stroke="#2d3c5c" stroke-width="4" />
+          <path d="M 230 190 L 230 218 L 92 218 L 92 250" stroke="#2d3c5c" stroke-width="4" />
+          <path d="M 230 190 L 230 250" stroke="#2d3c5c" stroke-width="4" />
+          <path d="M 230 190 L 230 218 L 368 218 L 368 250" stroke="#2d3c5c" stroke-width="4" />
 
-          <!-- Flowing 8-bit Dashed Tracks -->
-          <path class="flow-line flow-coral" d="M 230 76 L 230 132" stroke="#e64833" stroke-width="3" />
-          <path class="flow-line flow-mint" d="M 230 188 L 230 216 L 92 216 L 92 248" stroke="#22a666" stroke-width="3" />
-          <path class="flow-line flow-blue" d="M 230 188 L 230 248" stroke="#3b82f6" stroke-width="3" />
-          <path class="flow-line flow-amber" d="M 230 188 L 230 216 L 368 216 L 368 248" stroke="#f2b632" stroke-width="3" />
+          <path class="flow-line" d="M 230 78 L 230 134" stroke="#d82820" stroke-width="3" />
+          <path class="flow-line" d="M 230 190 L 230 218 L 92 218 L 92 250" stroke="#38d868" stroke-width="3" />
+          <path class="flow-line" d="M 230 190 L 230 250" stroke="#2888e8" stroke-width="3" />
+          <path class="flow-line" d="M 230 190 L 230 218 L 368 218 L 368 250" stroke="#f2b632" stroke-width="3" />
 
-          <!-- Pixel Square Packets -->
-          <rect x="-4" y="-4" width="8" height="8" fill="#ff8a75">
-            <animateMotion dur="1.6s" repeatCount="indefinite" path="M 230 76 L 230 132" />
-          </rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#4ade80">
-            <animateMotion dur="2.3s" repeatCount="indefinite" path="M 230 188 L 230 216 L 92 216 L 92 248" />
-          </rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#60a5fa">
-            <animateMotion dur="2s" repeatCount="indefinite" begin="0.5s" path="M 230 188 L 230 248" />
-          </rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#f2b632">
-            <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.8s" path="M 230 188 L 230 216 L 368 216 L 368 248" />
-          </rect>
+          <!-- Traveling Pixel Energy Orbs -->
+          <rect x="-4" y="-4" width="8" height="8" fill="#ff9890"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 230 78 L 230 134" /></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#88f8a8"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 230 190 L 230 218 L 92 218 L 92 250" /></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#88c8ff"><animateMotion dur="1.9s" repeatCount="indefinite" begin="0.5s" path="M 230 190 L 230 250" /></rect>
+          <rect x="-4" y="-4" width="8" height="8" fill="#fce4a0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 230 190 L 230 218 L 368 218 L 368 250" /></rect>
 
-          <!-- Node 1: Admin -->
-          <g transform="translate(115, 20)" class="svg-node-bob">
-            <rect width="230" height="56" fill="#1e2436" stroke="#e64833" stroke-width="3" />
-            <rect x="16" y="23" width="10" height="10" fill="#e64833" class="node-pulse" />
-            <text x="34" y="25" fill="#fffdf7" font-size="13" font-weight="700">Admin 設定總部（SSOT）</text>
-            <text x="34" y="43" fill="#fca5a5" font-size="11" font-family="ui-monospace, monospace">rules · skills · hooks · mcp</text>
+          <!-- Node 1: Admin SSOT (NES Dialog Box Style) -->
+          <g transform="translate(105, 18)" class="svg-node-bob">
+            <rect width="250" height="60" fill="#0c1020" stroke="#fce4a0" stroke-width="3" />
+            <rect x="4" y="4" width="242" height="52" fill="none" stroke="#d86820" stroke-width="1" />
+            <!-- 16x16 Hero Head Icon -->
+            <g transform="translate(14, 16) scale(1.8)">
+              <rect x="4" y="0" width="8" height="2" fill="#38b838"/>
+              <rect x="2" y="2" width="12" height="3" fill="#188838"/>
+              <rect x="3" y="5" width="10" height="6" fill="#fce4a0"/>
+              <rect x="5" y="6" width="2" height="3" fill="#181818"/>
+              <rect x="9" y="6" width="2" height="3" fill="#181818"/>
+              <rect x="2" y="6" width="1" height="3" fill="#d86820"/>
+              <rect x="13" y="6" width="1" height="3" fill="#d86820"/>
+              <rect x="4" y="11" width="8" height="4" fill="#38b838"/>
+            </g>
+            <text x="54" y="27" fill="#fffdf7" font-size="13" font-weight="700">Admin 設定總部（SSOT）</text>
+            <text x="54" y="45" fill="#fce4a0" font-size="11" font-family="ui-monospace, monospace">rules · skills · hooks · mcp</text>
           </g>
 
           <!-- Node 2: Runtime -->
-          <g transform="translate(125, 132)">
-            <rect width="210" height="56" fill="#23293d" stroke="#22a666" stroke-width="3" />
-            <rect x="16" y="23" width="10" height="10" fill="#22a666" class="node-pulse-delay" />
+          <g transform="translate(120, 134)">
+            <rect width="220" height="56" fill="#0c1020" stroke="#38d868" stroke-width="3" />
+            <rect x="14" y="22" width="10" height="10" fill="#38d868" class="node-pulse" />
             <text x="34" y="25" fill="#fffdf7" font-size="13" font-weight="700">AI 執行層（Runtime）</text>
-            <text x="34" y="43" fill="#86efac" font-size="11" font-family="ui-monospace, monospace">Antigravity · Claude Code</text>
+            <text x="34" y="43" fill="#88f8a8" font-size="11" font-family="ui-monospace, monospace">Antigravity · Claude Code</text>
           </g>
 
           <!-- Node 3a: Memory OS -->
-          <g transform="translate(16, 248)">
-            <rect width="152" height="68" fill="#1e2436" stroke="#22a666" stroke-width="3" />
+          <g transform="translate(16, 250)">
+            <rect width="152" height="72" fill="#0c1020" stroke="#38d868" stroke-width="3" />
             <text x="14" y="26" fill="#fffdf7" font-size="13" font-weight="700">Memory OS</text>
             <text x="14" y="44" fill="#cbd5e1" font-size="11">工程除錯與決策</text>
-            <text x="14" y="60" fill="#4ade80" font-size="10.5" font-family="ui-monospace, monospace">query_memory</text>
+            <text x="14" y="61" fill="#38d868" font-size="10.5" font-family="ui-monospace, monospace">query_memory</text>
           </g>
 
           <!-- Node 3b: Projects -->
-          <g transform="translate(178, 248)">
-            <rect width="104" height="68" fill="#1e2436" stroke="#3b82f6" stroke-width="3" />
+          <g transform="translate(178, 250)">
+            <rect width="104" height="72" fill="#0c1020" stroke="#2888e8" stroke-width="3" />
             <text x="12" y="26" fill="#fffdf7" font-size="13" font-weight="700">各專案</text>
             <text x="12" y="44" fill="#cbd5e1" font-size="11">3A 開發流</text>
-            <text x="12" y="60" fill="#60a5fa" font-size="10.5" font-family="ui-monospace, monospace">AGENTS.md</text>
+            <text x="12" y="61" fill="#88c8ff" font-size="10.5" font-family="ui-monospace, monospace">AGENTS.md</text>
           </g>
 
           <!-- Node 3c: BrainOS -->
-          <g transform="translate(292, 248)">
-            <rect width="152" height="68" fill="#1e2436" stroke="#f2b632" stroke-width="3" />
+          <g transform="translate(292, 250)">
+            <rect width="152" height="72" fill="#0c1020" stroke="#f2b632" stroke-width="3" />
             <text x="14" y="26" fill="#fffdf7" font-size="13" font-weight="700">BrainOS</text>
             <text x="14" y="44" fill="#cbd5e1" font-size="11">長期知識圖譜</text>
-            <text x="14" y="60" fill="#f2b632" font-size="10.5" font-family="ui-monospace, monospace">query_brain</text>
+            <text x="14" y="61" fill="#fce4a0" font-size="10.5" font-family="ui-monospace, monospace">query_brain</text>
           </g>
         </svg>
       </div>
@@ -185,29 +244,35 @@
     <section id="philosophy" class="section reveal-block">
       <div class="section-head">
         <h2>01 / 三個核心設計巧思：為什麼 AI 越用越聽話</h2>
-        <p>每張像素卡片上方都有一個小動畫，展示這套系統如何用巧思解決 AI 常見毛病。</p>
+        <p>用紅白機精靈動畫演繹這套系統如何解決 AI 常見的失控毛病。</p>
       </div>
 
       <div class="three-col-grid">
         <div class="tactile-card" data-parallax="0.02">
-          <div class="mini-stage" aria-hidden="true">
+          <div class="mini-stage dungeon-stage" aria-hidden="true">
             <div class="pixel-scene">
-              <!-- 8-bit Light Hero running fast after shedding heavy pack -->
-              <svg class="px-sprite hero-sprint" width="36" height="32" viewBox="0 0 18 16" shape-rendering="crispEdges">
-                <rect x="6" y="1" width="6" height="2" fill="#e64833"/>
-                <rect x="5" y="3" width="8" height="4" fill="#fbd38d"/>
-                <rect x="7" y="4" width="1" height="2" fill="#181a18"/>
-                <rect x="10" y="4" width="1" height="2" fill="#181a18"/>
-                <rect x="5" y="7" width="8" height="5" fill="#3b82f6"/>
-                <rect x="3" y="8" width="2" height="3" fill="#f2b632"/>
-                <rect x="5" y="12" width="3" height="3" fill="#181a18"/>
-                <rect x="10" y="12" width="3" height="3" fill="#181a18"/>
+              <!-- Detailed 16x16 Green-Tunic Hero Sprite -->
+              <svg class="px-sprite hero-sprint" width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="6" height="2" fill="#38b838"/>
+                <rect x="3" y="2" width="10" height="2" fill="#188838"/>
+                <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
+                <rect x="5" y="5" width="2" height="2" fill="#181818"/>
+                <rect x="9" y="5" width="2" height="2" fill="#181818"/>
+                <rect x="3" y="5" width="1" height="2" fill="#d86820"/>
+                <rect x="12" y="5" width="1" height="2" fill="#d86820"/>
+                <rect x="4" y="8" width="8" height="4" fill="#38b838"/>
+                <rect x="4" y="10" width="8" height="1" fill="#d86820"/>
+                <rect x="1" y="8" width="3" height="3" fill="#fce4a0"/>
+                <rect x="12" y="7" width="3" height="4" fill="#2888e8"/>
+                <rect x="13" y="8" width="1" height="2" fill="#fce4a0"/>
+                <rect x="4" y="12" width="3" height="3" fill="#985828"/>
+                <rect x="9" y="12" width="3" height="3" fill="#985828"/>
               </svg>
               <div class="diet-bar">
                 <div class="diet-fill"></div>
               </div>
             </div>
-            <span class="stage-caption">輕裝上陣 :: 砍掉廢話跑更快 (24 KB)</span>
+            <span class="stage-caption">輕裝上陣 :: 砍掉冗長規則才跑得快 (24 KB)</span>
           </div>
           <span class="mono-tag tag-coral">巧思 01 · 技能可攜與減法</span>
           <h3>投資「技能卡」，規則定期減肥</h3>
@@ -216,18 +281,21 @@
         </div>
 
         <div class="tactile-card" data-parallax="-0.02">
-          <div class="mini-stage" aria-hidden="true">
+          <div class="mini-stage dungeon-stage" aria-hidden="true">
             <div class="pixel-scene">
-              <!-- 8-bit Explorer checking map scroll before stepping on aligned blocks -->
-              <svg class="px-sprite hero-step" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <rect x="4" y="1" width="8" height="2" fill="#f2b632"/>
-                <rect x="4" y="3" width="8" height="4" fill="#fbd38d"/>
-                <rect x="6" y="4" width="1" height="2" fill="#181a18"/>
-                <rect x="9" y="4" width="1" height="2" fill="#181a18"/>
-                <rect x="4" y="7" width="8" height="5" fill="#22a666"/>
-                <rect x="12" y="7" width="3" height="4" fill="#fffdf7"/>
-                <rect x="4" y="12" width="3" height="3" fill="#181a18"/>
-                <rect x="9" y="12" width="3" height="3" fill="#181a18"/>
+              <!-- Detailed 16x16 Hero holding Blueprint Scroll -->
+              <svg class="px-sprite hero-step" width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="6" height="2" fill="#f2b632"/>
+                <rect x="3" y="2" width="10" height="2" fill="#d86820"/>
+                <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
+                <rect x="5" y="5" width="2" height="2" fill="#181818"/>
+                <rect x="9" y="5" width="2" height="2" fill="#181818"/>
+                <rect x="4" y="8" width="8" height="4" fill="#188838"/>
+                <rect x="11" y="6" width="4" height="5" fill="#fffdf7"/>
+                <rect x="12" y="7" width="2" height="1" fill="#2888e8"/>
+                <rect x="12" y="9" width="2" height="1" fill="#d82820"/>
+                <rect x="4" y="12" width="3" height="3" fill="#683818"/>
+                <rect x="9" y="12" width="3" height="3" fill="#683818"/>
               </svg>
               <div class="blocks-align">
                 <span class="blk b1">WHAT</span>
@@ -244,32 +312,43 @@
         </div>
 
         <div class="tactile-card" data-parallax="0.02">
-          <div class="mini-stage" aria-hidden="true">
+          <div class="mini-stage dungeon-stage" aria-hidden="true">
             <div class="shield-lane">
-              <!-- 8-bit Shield Hero -->
-              <svg class="px-sprite" width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges">
-                <rect x="3" y="1" width="6" height="2" fill="#3b82f6"/>
-                <rect x="3" y="3" width="6" height="3" fill="#fbd38d"/>
-                <rect x="3" y="6" width="6" height="5" fill="#1d4ed8"/>
-                <rect x="9" y="5" width="4" height="6" fill="#4ade80"/>
-                <rect x="3" y="11" width="2" height="2" fill="#181a18"/>
-                <rect x="7" y="11" width="2" height="2" fill="#181a18"/>
+              <!-- Detailed 16x16 Hero with Mirror Shield -->
+              <svg class="px-sprite" width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="4" y="0" width="6" height="2" fill="#38b838"/>
+                <rect x="2" y="2" width="9" height="2" fill="#188838"/>
+                <rect x="3" y="4" width="7" height="4" fill="#fce4a0"/>
+                <rect x="5" y="5" width="1" height="2" fill="#181818"/>
+                <rect x="8" y="5" width="1" height="2" fill="#181818"/>
+                <rect x="3" y="8" width="7" height="4" fill="#38b838"/>
+                <!-- Large Shield -->
+                <rect x="10" y="5" width="5" height="8" fill="#2888e8"/>
+                <rect x="11" y="6" width="3" height="6" fill="#fce4a0"/>
+                <rect x="12" y="7" width="1" height="4" fill="#d82820"/>
+                <rect x="3" y="12" width="3" height="3" fill="#985828"/>
+                <rect x="7" y="12" width="3" height="3" fill="#985828"/>
               </svg>
               <span class="hook-gate">[HOOK 盾]</span>
               <span class="fireball" title="Bug 火球"></span>
-              <!-- 8-bit Dragon -->
-              <svg class="px-sprite dragon-bob" width="30" height="28" viewBox="0 0 15 14" shape-rendering="crispEdges">
-                <rect x="4" y="1" width="3" height="2" fill="#f2b632"/>
-                <rect x="3" y="3" width="8" height="4" fill="#e64833"/>
-                <rect x="4" y="4" width="2" height="2" fill="#fffdf7"/>
-                <rect x="1" y="5" width="2" height="2" fill="#fb923c"/>
-                <rect x="5" y="7" width="8" height="5" fill="#b91c1c"/>
-                <rect x="11" y="4" width="3" height="3" fill="#f2b632"/>
-                <rect x="5" y="12" width="3" height="2" fill="#181a18"/>
-                <rect x="10" y="12" width="3" height="2" fill="#181a18"/>
+              <!-- Detailed 16x16 NES Dragon (Aquamentus style) -->
+              <svg class="px-sprite dragon-bob" width="38" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="2" height="2" fill="#fce4a0"/>
+                <rect x="8" y="1" width="2" height="1" fill="#fce4a0"/>
+                <rect x="3" y="2" width="7" height="4" fill="#188838"/>
+                <rect x="4" y="3" width="2" height="2" fill="#fffdf7"/>
+                <rect x="4" y="4" width="1" height="1" fill="#d82820"/>
+                <rect x="0" y="4" width="3" height="2" fill="#d82820"/>
+                <rect x="9" y="2" width="6" height="4" fill="#38d868"/>
+                <rect x="11" y="1" width="4" height="2" fill="#fce4a0"/>
+                <rect x="4" y="6" width="9" height="6" fill="#0c5020"/>
+                <rect x="5" y="7" width="5" height="4" fill="#38b838"/>
+                <rect x="13" y="9" width="3" height="2" fill="#188838"/>
+                <rect x="4" y="12" width="3" height="3" fill="#0c5020"/>
+                <rect x="10" y="12" width="3" height="3" fill="#0c5020"/>
               </svg>
             </div>
-            <span class="stage-caption">HOOK 舉盾擋火球 :: 錯誤進不來</span>
+            <span class="stage-caption">舉起 HOOK 大盾彈飛噴火龍 :: 錯誤進不來</span>
           </div>
           <span class="mono-tag tag-mint">巧思 03 · 確定性信任金字塔</span>
           <h3>用自動檢查程式，取代口頭叮嚀</h3>
@@ -340,21 +419,25 @@
     <section id="workflow" class="section reveal-block">
       <div class="section-head">
         <h2>04 / 3A 微型開發流：主流線 + 細部流程圖</h2>
-        <p>每次修改只鎖定 1 至 3 個檔案，像素光束巡迴檢查「對齊範圍 → 隔離實作 → 獨立驗收」。</p>
+        <p>每次修改只鎖定 1 至 3 個檔案，綠衣勇者巡迴檢查「對齊範圍 → 隔離實作 → 獨立驗收」。</p>
       </div>
 
       <div class="pipeline-runner" aria-hidden="true">
         <div class="runner-lane">
-          <svg class="px-sprite runner-hero" width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges">
-            <rect x="4" y="1" width="6" height="2" fill="#e64833"/>
-            <rect x="4" y="3" width="6" height="3" fill="#fbd38d"/>
-            <rect x="4" y="6" width="6" height="5" fill="#3b82f6"/>
-            <rect x="10" y="5" width="3" height="2" fill="#f2b632"/>
-            <rect x="4" y="11" width="2" height="3" fill="#181a18"/>
-            <rect x="8" y="11" width="2" height="3" fill="#181a18"/>
+          <svg class="px-sprite runner-hero" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="5" y="0" width="6" height="2" fill="#38b838"/>
+            <rect x="3" y="2" width="10" height="2" fill="#188838"/>
+            <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
+            <rect x="5" y="5" width="2" height="2" fill="#181818"/>
+            <rect x="9" y="5" width="2" height="2" fill="#181818"/>
+            <rect x="4" y="8" width="8" height="4" fill="#38b838"/>
+            <rect x="12" y="6" width="3" height="2" fill="#fce4a0"/>
+            <rect x="13" y="3" width="2" height="5" fill="#ffffff"/>
+            <rect x="4" y="12" width="3" height="3" fill="#985828"/>
+            <rect x="9" y="12" width="3" height="3" fill="#985828"/>
           </svg>
         </div>
-        <span class="runner-caption">8-BIT 勇者實況：偵察鎖定 (Plan) → 揮劍測試 / 3 次停損 (Exec) → 舉旗過關 (Verify)</span>
+        <span class="runner-caption">QUEST LOG :: 偵察鎖定 (Plan) → 揮劍測試 / 3 次停損 (Exec) → 舉旗過關 (Verify)</span>
       </div>
 
       <div class="pipeline-grid">
@@ -412,10 +495,10 @@
       <div class="memory-bridge" aria-hidden="true">
         <span class="bridge-label">.md 飛鴿傳書 -&gt; 雲端</span>
         <div class="bridge-track">
-          <span class="bridge-packet pkt-1">🕊 note.md</span>
-          <span class="bridge-packet pkt-2">🕊 insight.md</span>
+          <span class="bridge-packet pkt-1">note.md</span>
+          <span class="bridge-packet pkt-2">insight.md</span>
         </div>
-        <span class="bridge-label lock-badge">🔒 SQLite 寶箱鎖在本機</span>
+        <span class="bridge-label lock-badge">[LOCK] SQLite 寶箱鎖在本機</span>
       </div>
 
       <div class="two-col-grid">
@@ -488,11 +571,18 @@
 
       <div class="starter-banner">
         <div class="starter-left">
-          <svg class="px-chest" width="48" height="44" viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="1" y="2" width="14" height="4" fill="#b45309" stroke="#181a18" stroke-width="1"/>
-            <rect x="1" y="6" width="14" height="8" fill="#d97706" stroke="#181a18" stroke-width="1"/>
-            <rect x="1" y="6" width="14" height="2" fill="#f2b632"/>
-            <rect x="6" y="5" width="4" height="4" fill="#fef08a" stroke="#181a18" stroke-width="1"/>
+          <!-- Detailed 16x16 NES Treasure Chest -->
+          <svg class="px-chest" width="52" height="48" viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="1" width="14" height="13" fill="#181818"/>
+            <rect x="2" y="2" width="12" height="4" fill="#c87838"/>
+            <rect x="2" y="3" width="12" height="1" fill="#fce4a0"/>
+            <rect x="2" y="6" width="12" height="1" fill="#181818"/>
+            <rect x="2" y="7" width="12" height="6" fill="#985828"/>
+            <rect x="3" y="8" width="10" height="4" fill="#b86828"/>
+            <rect x="6" y="4" width="4" height="5" fill="#f2b632"/>
+            <rect x="7" y="5" width="2" height="3" fill="#181818"/>
+            <rect x="2" y="2" width="2" height="11" fill="#d8a830"/>
+            <rect x="12" y="2" width="2" height="11" fill="#d8a830"/>
           </svg>
           <div>
             <strong>AI Workflow Starter Kit（全套可執行入門包 · 含 Memory OS / BrainOS / Ollama / Hooks）</strong>
@@ -518,7 +608,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>AI Workflow Handbook · 8-Bit Parallax Edition</span>
+      <span>AI Workflow Handbook · NES Overworld Edition</span>
       <span>純靜態前端建置 · 離線也能直接打包下載 Starter Kit</span>
     </div>
   </footer>
