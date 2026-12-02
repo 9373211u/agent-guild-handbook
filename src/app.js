@@ -179,7 +179,8 @@ function renderPillars() {
     `
   ).join("");
 
-  const current = PILLARS.find((p) => p.id === activePillarId) || PILLARS[0];
+  const currentIdx = Math.max(0, PILLARS.findIndex((p) => p.id === activePillarId));
+  const current = PILLARS[currentIdx] || PILLARS[0];
   detailEl.classList.remove("is-pop");
   void detailEl.offsetWidth;
   detailEl.classList.add("is-pop");
@@ -205,6 +206,7 @@ function renderPillars() {
       <span class="detail-flow-title">細部運作流程</span>
       <div class="detail-flow">${flowHtml}</div>
     </div>
+    <div class="mobile-swipe-hint">← 手指左右滑動切換（${currentIdx + 1} / ${PILLARS.length}）→</div>
   `;
 
   listEl.querySelectorAll(".pillar-item").forEach((btn) => {
@@ -213,6 +215,44 @@ function renderPillars() {
       renderPillars();
     });
   });
+
+  const activeTab = listEl.querySelector(".pillar-item.is-active");
+  if (activeTab && activeTab.scrollIntoView && (window.innerWidth || 1200) <= 900) {
+    activeTab.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }
+}
+
+function setupPillarSwipe() {
+  const detailEl = document.getElementById("pillar-detail");
+  if (!detailEl) return;
+  let startX = 0;
+  let startY = 0;
+
+  detailEl.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  detailEl.addEventListener(
+    "touchend",
+    (e) => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+
+      const idx = Math.max(0, PILLARS.findIndex((p) => p.id === activePillarId));
+      const nextIdx = dx < 0 ? (idx + 1) % PILLARS.length : (idx - 1 + PILLARS.length) % PILLARS.length;
+      activePillarId = PILLARS[nextIdx].id;
+      renderPillars();
+    },
+    { passive: true }
+  );
 }
 
 function renderTemplates() {
@@ -269,6 +309,7 @@ function setupCopyButton() {
 
 document.body.dataset.mode = "dual";
 renderPillars();
+setupPillarSwipe();
 renderTemplates();
 setupModeButtons();
 setupCopyButton();
