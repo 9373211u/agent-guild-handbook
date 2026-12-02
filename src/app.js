@@ -291,10 +291,10 @@ function setupParallaxAndScroll() {
   const CHAPTERS = [
     "CH.1 村莊出發：領取藍圖",
     "CH.2 舉盾擋噴火龍",
-    "CH.3 點亮 6 座神殿",
-    "CH.4 Admin 指揮中心",
+    "CH.3 Admin 設定總部",
+    "CH.4 雙塔記憶引擎",
     "CH.5 闖過 3A 三關",
-    "CH.6 雙塔飛鴿存檔",
+    "CH.6 點亮 6 座神殿",
     "CH.7 雙軌貨車備份",
     "CH.8 開啟黃金寶箱"
   ];

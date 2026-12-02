@@ -121,10 +121,10 @@
       <nav class="hud-nav" aria-label="主導覽">
         <a href="#top" data-goto="0">總覽</a>
         <a href="#philosophy" data-goto="1">巧思</a>
-        <a href="#architecture" data-goto="2">6大支柱</a>
-        <a href="#admin" data-goto="3">Admin</a>
+        <a href="#admin" data-goto="2">Admin</a>
+        <a href="#memory" data-goto="3">雙庫記憶</a>
         <a href="#workflow" data-goto="4">3A流程</a>
-        <a href="#memory" data-goto="5">雙庫記憶</a>
+        <a href="#architecture" data-goto="5">6大支柱</a>
         <a href="#backup" data-goto="6">雙軌備份</a>
         <a href="#templates" data-goto="7">打包下載</a>
       </nav>
@@ -392,25 +392,21 @@
       </div>
     </section>
 
-    <section id="architecture" class="scene" data-scene="2">
+    <section id="admin" class="scene" data-scene="2">
       <div class="container">
       <div class="section-head">
-        <h2>02 / 系統的 6 根支柱（含細部運作流程）</h2>
-        <p>點選左側任一張像素卡，右側就會彈出對應解法與細部流程圖。</p>
-      </div>
-
-      <div class="pillar-layout">
-        <div class="pillar-list" id="pillar-list"></div>
-        <article class="pillar-detail" id="pillar-detail"></article>
-      </div>
-      </div>
-    </section>
-
-    <section id="admin" class="scene" data-scene="3">
-      <div class="container">
-      <div class="section-head">
-        <h2>03 / 設定總部 Admin：會自動同步的指揮中心</h2>
+        <h2>02 / 核心一：設定總部 Admin（SSOT 指揮中心）</h2>
         <p>所有規則、技能、把關腳本、記憶引擎與服務清單都集中於 <code>~/AgentProjects/Admin</code>，透過符號連結同步出去。</p>
+      </div>
+
+      <div class="subflow" aria-label="Admin 細部運作流程">
+        <span class="sf-node">修改 Admin 正本</span>
+        <span class="sf-arrow">→</span>
+        <span class="sf-node">Symlink 同步全工具</span>
+        <span class="sf-arrow">→</span>
+        <span class="sf-node">Hooks 自動把關</span>
+        <span class="sf-arrow">→</span>
+        <span class="sf-node sf-ok">check_rule_budget 守住 24 KB</span>
       </div>
 
       <div class="two-col-grid">
@@ -454,10 +450,61 @@
       </div>
     </section>
 
+    <section id="memory" class="scene" data-scene="3">
+      <div class="container">
+      <div class="section-head">
+        <h2>03 / 核心二與三：Memory OS × BrainOS 雙庫記憶引擎</h2>
+        <p>共用同一套搜尋引擎，卻分成兩本筆記本：純 <code>.md</code> 筆記飛上雲端同步，SQLite 索引穩穩鎖在本機。</p>
+      </div>
+
+      <div class="memory-bridge" aria-hidden="true">
+        <span class="bridge-label">.md 飛鴿傳書 -&gt; 雲端</span>
+        <div class="bridge-track">
+          <span class="bridge-packet pkt-1">note.md</span>
+          <span class="bridge-packet pkt-2">insight.md</span>
+        </div>
+        <span class="bridge-label lock-badge">[LOCK] SQLite 寶箱鎖在本機</span>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="tactile-card">
+          <span class="mono-tag tag-mint">Memory OS · 工程動態記憶</span>
+          <h3>記錄專案除錯、環境踩坑與架構決策</h3>
+          <div class="subflow" aria-label="Memory OS 細部運作流程">
+            <span class="sf-node">除錯前 query_memory</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">BM25 + Ollama 搜尋</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">save_memory 存 .md</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node sf-ok">慣例升格回規範</span>
+          </div>
+          <p class="plain-text">分為 <code>global/</code> 與 <code>projects/&lt;專案&gt;/</code> 兩層目錄，除錯前先查詢、解完問題後寫回精簡結論；若成為固定慣例則升格回規範檔。</p>
+          <p class="tech-text">MCP 實例 <code>memory-os</code>（<code>--mode memory</code>），提供 <code>query_memory</code> / <code>read_memory</code> / <code>save_memory</code>，索引存於 <code>~/.local/share/memory-os/index</code>。</p>
+        </div>
+        <div class="tactile-card">
+          <span class="mono-tag tag-amber">BrainOS · 個人知識圖譜（k-graph-os）</span>
+          <h3>記錄長期研究、方法論與跨領域洞察</h3>
+          <div class="subflow" aria-label="BrainOS 細部運作流程">
+            <span class="sf-node">跨領域 query_brain</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">read_node 讀圖譜</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node">僅作背景參考</span>
+            <span class="sf-arrow">→</span>
+            <span class="sf-node sf-ok">save_insight 沉澱</span>
+          </div>
+          <p class="plain-text">直接串接 Obsidian Vault，讓 AI 在需要背景脈絡時查閱長期知識庫，並可將值得沉澱的洞察寫回圖譜。</p>
+          <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
     <section id="workflow" class="scene" data-scene="4">
       <div class="container">
       <div class="section-head">
-        <h2>04 / 3A 微型開發流：主流線 + 細部流程圖</h2>
+        <h2>04 / 實戰執行：3A 微型開發流（主流線 + 細部流程圖）</h2>
         <p>每次修改只鎖定 1 至 3 個檔案，綠衣勇者巡迴檢查「對齊範圍 → 隔離實作 → 獨立驗收」。</p>
       </div>
 
@@ -526,35 +573,16 @@
       </div>
     </section>
 
-    <section id="memory" class="scene" data-scene="5">
+    <section id="architecture" class="scene" data-scene="5">
       <div class="container">
       <div class="section-head">
-        <h2>05 / 雙庫記憶引擎：Memory OS × BrainOS</h2>
-        <p>共用同一套搜尋引擎，卻分成兩本筆記本：純 <code>.md</code> 筆記飛上雲端同步，SQLite 索引穩穩鎖在本機。</p>
+        <h2>05 / 系統 6 大支柱百科（點選看細部流程）</h2>
+        <p>點選左側任一張像素卡，右側就會彈出對應解法與細部流程圖。</p>
       </div>
 
-      <div class="memory-bridge" aria-hidden="true">
-        <span class="bridge-label">.md 飛鴿傳書 -&gt; 雲端</span>
-        <div class="bridge-track">
-          <span class="bridge-packet pkt-1">note.md</span>
-          <span class="bridge-packet pkt-2">insight.md</span>
-        </div>
-        <span class="bridge-label lock-badge">[LOCK] SQLite 寶箱鎖在本機</span>
-      </div>
-
-      <div class="two-col-grid">
-        <div class="tactile-card">
-          <span class="mono-tag tag-mint">Memory OS · 工程動態記憶</span>
-          <h3>記錄專案除錯、環境踩坑與架構決策</h3>
-          <p class="plain-text">分為 <code>global/</code> 與 <code>projects/&lt;專案&gt;/</code> 兩層目錄，除錯前先查詢、解完問題後寫回精簡結論；若成為固定慣例則升格回規範檔。</p>
-          <p class="tech-text">MCP 實例 <code>memory-os</code>（<code>--mode memory</code>），提供 <code>query_memory</code> / <code>read_memory</code> / <code>save_memory</code>，索引存於 <code>~/.local/share/memory-os/index</code>。</p>
-        </div>
-        <div class="tactile-card">
-          <span class="mono-tag tag-amber">BrainOS · 個人知識圖譜（k-graph-os）</span>
-          <h3>記錄長期研究、方法論與跨領域洞察</h3>
-          <p class="plain-text">直接串接 Obsidian Vault，讓 AI 在需要背景脈絡時查閱長期知識庫，並可將值得沉澱的洞察寫回圖譜。</p>
-          <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
-        </div>
+      <div class="pillar-layout">
+        <div class="pillar-list" id="pillar-list"></div>
+        <article class="pillar-detail" id="pillar-detail"></article>
       </div>
       </div>
     </section>
