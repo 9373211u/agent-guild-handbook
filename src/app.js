@@ -63,6 +63,22 @@ const PILLARS = [
 
 const TEMPLATES = [
   {
+    id: "admin",
+    label: "Admin 總部結構",
+    desc: "建立你自己的 ~/AgentProjects/Admin 總部與 Symlink 接線",
+    code: `~/AgentProjects/Admin/
+├── AGENTS.md              # 總部自己的協作規範
+├── RESTORE.md             # 換新電腦時給 AI 讀的還原指南
+├── global/                # GEMINI.md / CLAUDE.md（Symlink 連去各工具）
+├── custom/                # 自製共用 Skills
+├── external/              # 第三方 Skills（保留原樣）
+├── projects/              # 特定專案專用規範
+├── mcp/mcp.template.json  # 零金鑰的 MCP 範本
+├── hooks/                 # 自動把關程式（繁中、3A 防呆）
+├── scripts/               # 共用記憶引擎、容量檢查、衛生檢查
+└── services/              # 按需服務清單與本機總控台`
+  },
+  {
     id: "global",
     label: "全域工作規範",
     desc: "貼到 GEMINI.md 或 CLAUDE.md，替你的 AI 建立核心紀律",

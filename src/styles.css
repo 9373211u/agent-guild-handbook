@@ -259,7 +259,8 @@ body {
   gap: 16px;
 }
 
-.memory-grid {
+.memory-grid,
+.admin-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
@@ -406,7 +407,8 @@ body[data-mode="tech"] .plain-text {
 @media (max-width: 820px) {
   .pillar-layout,
   .steps-grid,
-  .memory-grid {
+  .memory-grid,
+  .admin-grid {
     grid-template-columns: 1fr;
   }
 }

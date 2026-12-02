@@ -37,6 +37,7 @@ agent-guild-handbook/
 ├── docs/
 │   └── architecture-guide.md    # 6 大核心架構白話＋技術雙軌指南
 ├── templates/
+│   ├── admin-structure.md       # Admin 設定總部（SSOT）目錄與 Symlink 範本
 │   ├── global-rules.md          # 全域工作規範範本（可複製給你的 AI）
 │   ├── project-agents.md        # 單一專案 AGENTS.md 範本
 │   ├── mcp.template.json        # 零金鑰洩漏的 MCP 設定範本

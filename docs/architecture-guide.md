@@ -18,13 +18,17 @@ flowchart LR
 
 ---
 
-## 1. 公會總部（SSOT + Symlink）：改一次，全部 AI 工具同步
+## 1. 公會總部 Admin（SSOT + Symlink）：改一次，全部 AI 工具同步
 
-- **白話解釋**：想像你有兩位助理（Antigravity 和 Claude Code），以前每換一位助理都要重新印一份工作守則給他；現在你把所有守則、技能卡（Skills）與外掛工具清單（MCP 範本）**全部集中在一個「總部資料夾」**（例如 `~/AgentProjects/Admin`），再用「桌面捷徑（Symlink）」連給每一位助理。以後只要改總部的檔案，兩位助理立刻同步生效；換新電腦時，只要讓 AI 讀一份 `RESTORE.md` 還原指南，就能自動把所有捷徑接回來。
-- **技術實作**：
-  - `global/` 存放各工具全域規範（`GEMINI.md`、`CLAUDE.md`）。
-  - `custom/` 與 `external/` 分開存放自製技能與第三方技能，避免混改覆蓋。
-  - `mcp/mcp.template.json` 只存結構與 `${ENV_VAR}` 佔位符，真實金鑰由使用者透過終端機 `getpass` 輸入，AI 零接觸密碼。
+- **白話解釋**：想像你有兩位助理（Antigravity 和 Claude Code），以前每換一位助理都要重新印一份工作守則給他；現在你把所有守則、技能卡（Skills）、防呆檢查程式（Hooks）、共用記憶引擎、服務總控台與外掛工具清單（MCP 範本）**全部集中在 `~/AgentProjects/Admin` 這個「公會總部」**，再用「桌面捷徑（Symlink）」連給每一位助理。以後只要改總部的檔案，兩位助理立刻同步生效；換新電腦時，只要讓 AI 讀一份 `RESTORE.md` 還原指南，就能自動把所有捷徑接回來。
+- **Admin 總部內部地圖**：
+  - `global/`：放 `GEMINI.md`、`CLAUDE.md`，透過 Symlink 連到各自系統目錄。
+  - `custom/` 與 `external/`：自製技能與第三方技能分開存放，避免混改覆蓋。
+  - `projects/`：放特定專案專用的 `AGENTS.md` 與設定。
+  - `mcp/mcp.template.json`：只存結構與 `${ENV_VAR}` 佔位符，真實金鑰由使用者透過終端機 `getpass` 輸入，AI 零接觸密碼。
+  - `hooks/`：放 `guard_3a.py`、`check_trad_chinese.py` 等確定性防呆程式。
+  - `scripts/` 與 `services/`：放共用記憶引擎（`memory_engine/`）、規則容量檢查（`check_rule_budget.py`）、衛生檢查（`check_hygiene.py`）與按需服務總控台（`control_server.py`、`services.json`）。
+  - `RESTORE.md`：換機還原指南，記錄所有 Symlink 與帳號清單。
 
 ---
 
