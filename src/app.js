@@ -280,30 +280,22 @@ function setupParallaxAndScroll() {
   const bgLayers = Array.from(document.querySelectorAll(".px-layer[data-speed]"));
   const progressBar = document.getElementById("scroll-progress");
   const hudWalker = document.getElementById("hud-walker");
+  const hudChapter = document.getElementById("hud-chapter");
   const skyTint = document.getElementById("sky-tint");
   const heroCopy = document.querySelector(".hero-copy");
   const heroVisual = document.querySelector(".hero-visual");
-  const revealEls = Array.from(document.querySelectorAll(".reveal-block"));
-  const scrubCards = Array.from(
+  const flyCards = Array.from(
     document.querySelectorAll(".tactile-card, .conveyor-box, .starter-banner, .template-box")
   );
-  const sectionHeads = Array.from(document.querySelectorAll(".section-head"));
 
-  if (typeof IntersectionObserver !== "undefined") {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        }
-      },
-      { threshold: 0.05 }
-    );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }
+  const CHAPTERS = [
+    [0.14, "CH.1 村莊出發"],
+    [0.32, "CH.2 舉盾擋噴火龍"],
+    [0.50, "CH.3 點亮 6 座神殿"],
+    [0.68, "CH.4 闖過 3A 三關"],
+    [0.84, "CH.5 雙塔飛鴿存檔"],
+    [1.01, "CH.6 開啟黃金寶箱"]
+  ];
 
   let ticking = false;
   function updateOnScroll() {
@@ -321,9 +313,12 @@ function setupParallaxAndScroll() {
       hudWalker.style.left = `${Math.min(98, Math.max(2, ratio * 100)).toFixed(1)}%`;
       hudWalker.style.transform = `translate(-50%, ${bob.toFixed(1)}px)`;
     }
+    if (hudChapter) {
+      const hit = CHAPTERS.find(([limit]) => ratio <= limit) || CHAPTERS[CHAPTERS.length - 1];
+      hudChapter.textContent = hit[1];
+    }
     if (skyTint) {
-      // Day -> Twilight/Dungeon -> Dawn transition across the page
-      const tint = Math.sin(ratio * Math.PI) * 0.72;
+      const tint = Math.sin(ratio * Math.PI) * 0.68;
       skyTint.style.opacity = tint.toFixed(2);
     }
 
@@ -333,29 +328,34 @@ function setupParallaxAndScroll() {
       layer.style.transform = `translate3d(${(y * speedX).toFixed(1)}px, ${(-y * speedY).toFixed(1)}px, 0)`;
     }
 
-    // Dramatic Hero Scroll-Scrubbed Separation
     if (heroCopy && heroVisual) {
       const heroFactor = Math.min(1, y / 520);
-      heroCopy.style.transform = `translate3d(${(-heroFactor * 28).toFixed(1)}px, ${(-heroFactor * 44).toFixed(1)}px, 0)`;
-      heroCopy.style.opacity = (1 - heroFactor * 0.45).toFixed(2);
-      heroVisual.style.transform = `perspective(900px) translate3d(${(heroFactor * 24).toFixed(1)}px, ${(heroFactor * 28).toFixed(1)}px, 0) rotateY(${(-heroFactor * 6).toFixed(2)}deg) scale(${(1 - heroFactor * 0.06).toFixed(3)})`;
+      heroCopy.style.transform = `translate3d(${(-heroFactor * 24).toFixed(1)}px, ${(-heroFactor * 36).toFixed(1)}px, 0)`;
+      heroCopy.style.opacity = (1 - heroFactor * 0.4).toFixed(2);
+      heroVisual.style.transform = `perspective(900px) translate3d(${(heroFactor * 20).toFixed(1)}px, ${(heroFactor * 22).toFixed(1)}px, 0) rotateY(${(-heroFactor * 5).toFixed(2)}deg) scale(${(1 - heroFactor * 0.05).toFixed(3)})`;
     }
 
-    // Real-time 3D perspective & staggered parallax for cards
-    scrubCards.forEach((card, idx) => {
+    // Bottom 20% Dramatic Fly-In -> Top 80% Locked Stable Reading Zone
+    const stableLine = vh * 0.80;
+    const entrySpan = vh * 0.24;
+    flyCards.forEach((card, idx) => {
       const rect = card.getBoundingClientRect();
-      const centerDelta = (rect.top + rect.height * 0.5 - vh * 0.52) / vh;
-      const clamped = Math.max(-1, Math.min(1, centerDelta));
-      const tiltX = clamped * 7;
-      const shiftY = clamped * (idx % 2 === 0 ? 18 : -14);
-      const scale = 1 - Math.abs(clamped) * 0.035;
-      card.style.transform = `perspective(950px) translate3d(0, ${shiftY.toFixed(1)}px, 0) rotateX(${tiltX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-    });
-
-    sectionHeads.forEach((head) => {
-      const rect = head.getBoundingClientRect();
-      const delta = (rect.top - vh * 0.4) * -0.06;
-      head.style.transform = `translate3d(0, ${delta.toFixed(1)}px, 0)`;
+      if (rect.top <= stableLine) {
+        // Inside top 80% stable reading zone: completely steady!
+        card.style.transform = "none";
+        card.style.opacity = "1";
+      } else {
+        // Inside bottom 20% (or below): fly in dramatically from outside!
+        const progress = Math.max(0, Math.min(1, (vh * 1.04 - rect.top) / entrySpan));
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const dir = idx % 3 === 0 ? -1 : idx % 3 === 2 ? 1 : 0;
+        const fromX = dir * 130 * (1 - ease);
+        const fromY = 72 * (1 - ease);
+        const rot = dir * 5 * (1 - ease);
+        const scale = 0.84 + 0.16 * ease;
+        card.style.transform = `translate3d(${fromX.toFixed(1)}px, ${fromY.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = (0.15 + 0.85 * ease).toFixed(2);
+      }
     });
 
     ticking = false;
@@ -401,16 +401,83 @@ function getStarterKitFiles() {
       path: "ai-workflow-starter-kit/README.md",
       content: `# AI Workflow Starter Kit（全套可執行入門包）
 
-內含：Admin 設定總部骨架、Memory OS + BrainOS 雙庫記憶引擎、Ollama 嵌入設定、Hooks 自動把關與驗證腳本。
+## 最快上手方式：直接交給你的 AI Agent
 
-## 一鍵安裝（macOS）
+解壓縮後，打開 Antigravity 或 Claude Code，對它說：
+> 「請讀取這包裡的 \`INSTALL_FOR_AGENT.md\`，幫我把這套系統安裝到我的電腦。」
 
-1. 解壓後將 \`Admin/\` 移到 \`~/AgentProjects/Admin/\`（或直接在解壓目錄執行）。
-2. 在終端機執行：
+## 包含內容
+- \`Admin/\`：完整設定總部（含 \`AGENTS.md\`、\`global/GEMINI.md\`、\`global/CLAUDE.md\`、6 個自訂 Skills、Hooks、Memory OS / BrainOS 引擎與驗證腳本）
+- \`INSTALL_FOR_AGENT.md\`：給 AI Agent 執行的自動化安裝與外部套件連結指南
+- \`install.sh\`：一鍵執行腳本（安裝 Ollama 嵌入模型、建立 Python 虛擬環境、接上 Symlink 與跑檢查）
+- \`templates/project-agents.md\`：新專案用的 \`AGENTS.md\` 範本
+`
+    },
+    {
+      path: "ai-workflow-starter-kit/INSTALL_FOR_AGENT.md",
+      content: `# AI Agent 自動化安裝指南（INSTALL_FOR_AGENT.md）
+
+> 你正在協助使用者將解壓後的 **AI Workflow Starter Kit** 部署到他的電腦上。請依序完成以下 5 個步驟，並嚴格遵守「安全紅線：絕不讀取、索取或記錄真實 API Key / Token」。
+
+---
+
+## 步驟 1：移動設定總部（SSOT）至 \`~/AgentProjects/Admin\`
+
+1. 確認本壓縮包內的 \`Admin/\` 資料夾。
+2. 若 \`~/AgentProjects/Admin\` 尚未存在，將本目錄的 \`Admin/\` 完整移動或複製到 \`~/AgentProjects/Admin/\`。
+3. 若已存在，請先比對差異再合併，勿直接覆蓋使用者現有客製化內容。
+
+## 步驟 2：建立全域規則、自訂 Skills 與 Hooks 的 Symlink
+
+請依使用者使用的 AI 工具建立符號連結（macOS / Linux）：
+
+\`\`\`bash
+# 1. 全域規則
+mkdir -p "$HOME/.gemini" "$HOME/.claude"
+ln -sfn "$HOME/AgentProjects/Admin/global/GEMINI.md" "$HOME/.gemini/GEMINI.md"
+ln -sfn "$HOME/AgentProjects/Admin/global/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+
+# 2. 自訂 Skills（Antigravity 全域位置：~/.gemini/config/skills/）
+mkdir -p "$HOME/.gemini/config/skills"
+for s in skill-plan skill-exec skill-verify skill-handover folder-tidy github-board; do
+  ln -sfn "$HOME/AgentProjects/Admin/custom/$s" "$HOME/.gemini/config/skills/$s"
+done
+
+# 3. Hooks 自動檢查程式（複製或連結至工具設定目錄）
+ln -sfn "$HOME/AgentProjects/Admin/hooks" "$HOME/.gemini/hooks"
+\`\`\`
+
+## 步驟 3：安裝 Ollama、Memory OS 與 BrainOS 雙庫記憶引擎
+
+1. 確認本機已安裝 **Ollama**（若無可透過 \`brew install ollama\` 或 https://ollama.com/download 安裝），啟動後拉取向量嵌入模型：
    \`\`\`bash
-   bash install.sh
+   ollama pull nomic-embed-text
    \`\`\`
-3. 若還沒啟動 Ollama，執行 \`ollama serve\`，之後打開 Antigravity 或 Claude Code 即可直接使用 \`memory-os\` 與 \`k-graph-os\`。
+2. 執行總部內附的初始化腳本，自動建立共用 \`.venv\`、\`Memory OS\` 與 \`BrainOS\` 資料夾，並寫入 \`~/.gemini/config/mcp_config.json\`：
+   \`\`\`bash
+   bash "$HOME/AgentProjects/Admin/scripts/setup-memory-engine.sh"
+   \`\`\`
+
+## 步驟 4：安裝外部 Skills、MCP 與 Plugins（附官方來源與指令）
+
+以下為搭配使用的外部工具與社群技能，請依使用者需求協助安裝或引導登入：
+
+| 類型 | 名稱 | 安裝指令／方式 | 官方來源連結 |
+| :--- | :--- | :--- | :--- |
+| **Skill** | \`agent-browser\` | \`npm install -g agent-browser && agent-browser install\`<br>\`npx vskill@latest install vercel-labs/agent-browser/agent-browser\` | https://github.com/vercel-labs/agent-browser |
+| **Skill** | \`systematic-debugging\` | \`npx skills add obra/superpowers --skill systematic-debugging\` | https://github.com/obra/superpowers |
+| **Skill** | \`unslop\` | 從 GitHub 下載 \`SKILL.md\` 與 \`references/\` 放入 \`Admin/external/unslop\` 並建 Symlink | https://github.com/heydamir/unslop |
+| **MCP** | \`github\` | 依 \`Admin/mcp/mcp.template.json\` 設定，由使用者於終端機用 Python \`getpass\` 輸入 \`GITHUB_PAT\` | https://github.com/github/github-mcp-server |
+| **Plugin** | \`Notion\` | 於 Antigravity Plugins Manager 搜尋並登入授權 Notion 帳號 | Antigravity Marketplace |
+
+## 步驟 5：執行確定性驗證
+
+安裝完成後，請執行以下兩個腳本確認一切正常：
+\`\`\`bash
+python3 "$HOME/AgentProjects/Admin/scripts/check_rule_budget.py"
+python3 "$HOME/AgentProjects/Admin/scripts/check_hygiene.py"
+\`\`\`
+回報使用者已完成安裝的項目、已建立的 Symlink，以及還需要使用者手動登入（如 Notion / GitHub PAT）的清單。
 `
     },
     {
@@ -424,14 +491,13 @@ TARGET_ADMIN="$HOME/AgentProjects/Admin"
 mkdir -p "$HOME/AgentProjects"
 if [ "$ROOT_DIR/Admin" != "$TARGET_ADMIN" ]; then
   if [ -d "$TARGET_ADMIN" ]; then
-    echo "[install] 偵測到已存在 $TARGET_ADMIN，將直接於現有目錄補齊設定。"
+    echo "[install] 偵測到已存在 $TARGET_ADMIN，將保留現有檔案。"
   else
     cp -R "$ROOT_DIR/Admin" "$TARGET_ADMIN"
     echo "[install] 已複製 Admin 總部至 $TARGET_ADMIN"
   fi
 fi
 
-# 1. 檢查並設定 Ollama 與嵌入模型
 if ! command -v ollama >/dev/null 2>&1; then
   if command -v brew >/dev/null 2>&1; then
     echo "[install] 正在透過 Homebrew 安裝 Ollama..."
@@ -442,65 +508,37 @@ if ! command -v ollama >/dev/null 2>&1; then
 fi
 
 if command -v ollama >/dev/null 2>&1; then
-  echo "[install] 正在檢查 Ollama nomic-embed-text 模型..."
-  if ! pgrep -x ollama >/dev/null 2>&1; then
-    echo "[install] 提示：請於背景啟動 'ollama serve' 後再執行 'ollama pull nomic-embed-text'"
-  else
+  if pgrep -x ollama >/dev/null 2>&1; then
     ollama pull nomic-embed-text || true
+  else
+    echo "[install] 提示：請啟動 'ollama serve' 後執行 'ollama pull nomic-embed-text'"
   fi
 fi
 
-# 2. 建立記憶引擎虛擬環境與 Memory OS / BrainOS 目錄
 chmod +x "$TARGET_ADMIN/scripts/setup-memory-engine.sh"
 bash "$TARGET_ADMIN/scripts/setup-memory-engine.sh"
 
-# 3. 建立全域規則 Symlink
-mkdir -p "$HOME/.gemini" "$HOME/.claude"
+mkdir -p "$HOME/.gemini/config/skills" "$HOME/.claude"
 ln -sfn "$TARGET_ADMIN/global/GEMINI.md" "$HOME/.gemini/GEMINI.md"
 ln -sfn "$TARGET_ADMIN/global/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+for s in skill-plan skill-exec skill-verify skill-handover folder-tidy github-board; do
+  if [ -d "$TARGET_ADMIN/custom/$s" ]; then
+    ln -sfn "$TARGET_ADMIN/custom/$s" "$HOME/.gemini/config/skills/$s"
+  fi
+done
 
-# 4. 執行規範容量與衛生檢查
 python3 "$TARGET_ADMIN/scripts/check_rule_budget.py" || true
 python3 "$TARGET_ADMIN/scripts/check_hygiene.py" || true
 
-echo "[install] 全部設定完成！請開啟 Antigravity 或 Claude Code 開始使用。"
-`
-    },
-    {
-      path: "ai-workflow-starter-kit/Admin/AGENTS.md",
-      content: `# Admin 設定總部（SSOT）規範
-
-1. 所有全域規則、Skills、Hooks 與 MCP 範本統一集中於此資料夾。
-2. 嚴禁在此倉庫存放真實密碼、API Key、Token 或 .env 內容。
-3. 修改規範或技能後，確認對應的 Symlink 與 RESTORE.md 同步。
+echo "[install] 全部設定完成！若要安裝外部 Skills 與 MCP，請讓 AI 讀取 INSTALL_FOR_AGENT.md。"
 `
     },
     {
       path: "ai-workflow-starter-kit/Admin/RESTORE.md",
       content: `# 新電腦／同事環境還原指南
 
-請 AI 讀取本文件後，協助執行以下步驟：
-1. 確認已執行 \`bash install.sh\`（或手動執行 \`bash Admin/scripts/setup-memory-engine.sh\`）建立共用記憶引擎、\`Memory OS\` 與 \`BrainOS\`。
-2. 確認 \`ollama pull nomic-embed-text\` 已下載完成（混合搜尋向量嵌入用）。
-3. 確認 \`Admin/global/GEMINI.md\` 與 \`Admin/global/CLAUDE.md\` 已建立 Symlink。
-4. 檢查 \`Admin/mcp/mcp.template.json\`，若有需要外部 API Key 的項目，改寫為 Python \`getpass\` 指令交由使用者自行在終端機輸入，AI 嚴禁經手真實憑證。
+請直接參閱並執行根目錄的 \`INSTALL_FOR_AGENT.md\`，或執行 \`bash install.sh\`。
 `
-    },
-    {
-      path: "ai-workflow-starter-kit/Admin/global/GEMINI.md",
-      content: TEMPLATES.find((t) => t.id === "global").code + "\n"
-    },
-    {
-      path: "ai-workflow-starter-kit/Admin/global/CLAUDE.md",
-      content: TEMPLATES.find((t) => t.id === "global").code + "\n"
-    },
-    {
-      path: "ai-workflow-starter-kit/Admin/mcp/mcp.template.json",
-      content: TEMPLATES.find((t) => t.id === "mcp").code + "\n"
-    },
-    {
-      path: "ai-workflow-starter-kit/Admin/custom/3a-workflow.md",
-      content: TEMPLATES.find((t) => t.id === "3a").code + "\n"
     },
     {
       path: "ai-workflow-starter-kit/templates/project-agents.md",
