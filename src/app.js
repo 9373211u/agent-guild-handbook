@@ -299,22 +299,39 @@ function setupParallaxAndScroll() {
     "CH.8 開啟黃金寶箱"
   ];
 
+  const stageEl = document.getElementById("top");
+  const flashEl = document.getElementById("scene-flash");
   let current = 0;
   let lastSwitchAt = 0;
   const total = Math.max(1, scenes.length);
 
   function goToScene(nextIdx) {
     const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+    const prevIdx = current;
+    const movingDown = clamped >= prevIdx;
     current = clamped;
     const ratio = total > 1 ? current / (total - 1) : 0;
 
+    if (prevIdx !== current) {
+      if (flashEl) {
+        flashEl.classList.remove("is-firing");
+        void flashEl.offsetWidth;
+        flashEl.classList.add("is-firing");
+      }
+      if (stageEl) {
+        stageEl.classList.remove("is-shaking");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("is-shaking");
+      }
+    }
+
     scenes.forEach((sc, i) => {
-      sc.classList.remove("is-active", "is-above");
+      sc.classList.remove("is-active", "is-leaving-up", "is-leaving-down");
       if (i === current) {
         sc.classList.add("is-active");
         sc.scrollTop = 0;
-      } else if (i < current) {
-        sc.classList.add("is-above");
+      } else if (i === prevIdx && prevIdx !== current) {
+        sc.classList.add(movingDown ? "is-leaving-up" : "is-leaving-down");
       }
     });
 
