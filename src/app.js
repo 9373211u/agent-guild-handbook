@@ -351,14 +351,79 @@ function startLiveTicker() {
 }
 
 function getStarterKitFiles() {
+  const extraFiles =
+    typeof window !== "undefined" && Array.isArray(window.STARTER_BUNDLE)
+      ? window.STARTER_BUNDLE
+      : [];
+
   return [
     {
       path: "ai-workflow-starter-kit/README.md",
-      content: `# AI Workflow Starter Kit（開箱即用入門包）
+      content: `# AI Workflow Starter Kit（全套可執行入門包）
 
-1. 將此資料夾內的 \`Admin/\` 放到 \`~/AgentProjects/Admin/\`（或你習慣的專案根目錄）。
-2. 打開你的 AI 工具（Antigravity 或 Claude Code），請它讀取 \`Admin/RESTORE.md\`，即可自動建立 Symlink 並檢查環境。
-3. 新開業務專案時，複製 \`templates/project-agents.md\` 改名為 \`AGENTS.md\` 放進專案根目錄。
+內含：Admin 設定總部骨架、Memory OS + BrainOS 雙庫記憶引擎、Ollama 嵌入設定、Hooks 自動把關與驗證腳本。
+
+## 一鍵安裝（macOS）
+
+1. 解壓後將 \`Admin/\` 移到 \`~/AgentProjects/Admin/\`（或直接在解壓目錄執行）。
+2. 在終端機執行：
+   \`\`\`bash
+   bash install.sh
+   \`\`\`
+3. 若還沒啟動 Ollama，執行 \`ollama serve\`，之後打開 Antigravity 或 Claude Code 即可直接使用 \`memory-os\` 與 \`k-graph-os\`。
+`
+    },
+    {
+      path: "ai-workflow-starter-kit/install.sh",
+      content: `#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+TARGET_ADMIN="$HOME/AgentProjects/Admin"
+
+mkdir -p "$HOME/AgentProjects"
+if [ "$ROOT_DIR/Admin" != "$TARGET_ADMIN" ]; then
+  if [ -d "$TARGET_ADMIN" ]; then
+    echo "[install] 偵測到已存在 $TARGET_ADMIN，將直接於現有目錄補齊設定。"
+  else
+    cp -R "$ROOT_DIR/Admin" "$TARGET_ADMIN"
+    echo "[install] 已複製 Admin 總部至 $TARGET_ADMIN"
+  fi
+fi
+
+# 1. 檢查並設定 Ollama 與嵌入模型
+if ! command -v ollama >/dev/null 2>&1; then
+  if command -v brew >/dev/null 2>&1; then
+    echo "[install] 正在透過 Homebrew 安裝 Ollama..."
+    brew install ollama
+  else
+    echo "[install] 請先安裝 Ollama：https://ollama.com/download"
+  fi
+fi
+
+if command -v ollama >/dev/null 2>&1; then
+  echo "[install] 正在檢查 Ollama nomic-embed-text 模型..."
+  if ! pgrep -x ollama >/dev/null 2>&1; then
+    echo "[install] 提示：請於背景啟動 'ollama serve' 後再執行 'ollama pull nomic-embed-text'"
+  else
+    ollama pull nomic-embed-text || true
+  fi
+fi
+
+# 2. 建立記憶引擎虛擬環境與 Memory OS / BrainOS 目錄
+chmod +x "$TARGET_ADMIN/scripts/setup-memory-engine.sh"
+bash "$TARGET_ADMIN/scripts/setup-memory-engine.sh"
+
+# 3. 建立全域規則 Symlink
+mkdir -p "$HOME/.gemini" "$HOME/.claude"
+ln -sfn "$TARGET_ADMIN/global/GEMINI.md" "$HOME/.gemini/GEMINI.md"
+ln -sfn "$TARGET_ADMIN/global/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+
+# 4. 執行規範容量與衛生檢查
+python3 "$TARGET_ADMIN/scripts/check_rule_budget.py" || true
+python3 "$TARGET_ADMIN/scripts/check_hygiene.py" || true
+
+echo "[install] 全部設定完成！請開啟 Antigravity 或 Claude Code 開始使用。"
 `
     },
     {
@@ -375,10 +440,10 @@ function getStarterKitFiles() {
       content: `# 新電腦／同事環境還原指南
 
 請 AI 讀取本文件後，協助執行以下步驟：
-1. 將 \`Admin/global/GEMINI.md\` 以 Symlink 連結至 \`~/.gemini/GEMINI.md\`（或對應的全域規則路徑）。
-2. 將 \`Admin/global/CLAUDE.md\` 以 Symlink 連結至 \`~/.claude/CLAUDE.md\`。
-3. 檢查 \`Admin/mcp/mcp.template.json\`，若有需要外部 API Key 的項目，改寫為 Python \`getpass\` 指令交由使用者自行在終端機輸入，AI 嚴禁經手真實憑證。
-4. 建立 \`Memory OS\` 與 \`BrainOS\` 的純 \`.md\` 目錄（放 iCloud / Drive）與本機索引目錄（\`~/.local/share/\`）。
+1. 確認已執行 \`bash install.sh\`（或手動執行 \`bash Admin/scripts/setup-memory-engine.sh\`）建立共用記憶引擎、\`Memory OS\` 與 \`BrainOS\`。
+2. 確認 \`ollama pull nomic-embed-text\` 已下載完成（混合搜尋向量嵌入用）。
+3. 確認 \`Admin/global/GEMINI.md\` 與 \`Admin/global/CLAUDE.md\` 已建立 Symlink。
+4. 檢查 \`Admin/mcp/mcp.template.json\`，若有需要外部 API Key 的項目，改寫為 Python \`getpass\` 指令交由使用者自行在終端機輸入，AI 嚴禁經手真實憑證。
 `
     },
     {
@@ -400,7 +465,8 @@ function getStarterKitFiles() {
     {
       path: "ai-workflow-starter-kit/templates/project-agents.md",
       content: TEMPLATES.find((t) => t.id === "project").code + "\n"
-    }
+    },
+    ...extraFiles
   ];
 }
 
