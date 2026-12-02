@@ -174,6 +174,9 @@ function renderPillars() {
   ).join("");
 
   const current = PILLARS.find((p) => p.id === activePillarId) || PILLARS[0];
+  detailEl.classList.remove("is-pop");
+  void detailEl.offsetWidth;
+  detailEl.classList.add("is-pop");
   detailEl.innerHTML = `
     <h3>${current.title}</h3>
     <span class="pain-badge">${current.pain}</span>
@@ -253,6 +256,23 @@ renderTemplates();
 setupModeButtons();
 setupCopyButton();
 setupDownloadButtons();
+startLiveTicker();
+
+function startLiveTicker() {
+  const tickerEl = document.getElementById("live-ticker");
+  if (!tickerEl) return;
+  const messages = [
+    "系統運作中：Admin 正在同步規則與記憶",
+    "Memory OS：已檢索專案歷史踩坑紀錄",
+    "BrainOS：已連結 Obsidian 長期知識圖譜",
+    "3A 檢查閘門：範圍鎖定與繁中檢查綠燈"
+  ];
+  let idx = 0;
+  setInterval(() => {
+    idx = (idx + 1) % messages.length;
+    tickerEl.textContent = messages[idx];
+  }, 3200);
+}
 
 function getStarterKitFiles() {
   return [
