@@ -252,3 +252,172 @@ renderPillars();
 renderTemplates();
 setupModeButtons();
 setupCopyButton();
+setupDownloadButtons();
+
+function getStarterKitFiles() {
+  return [
+    {
+      path: "ai-workflow-starter-kit/README.md",
+      content: `# AI Workflow Starter Kit（開箱即用入門包）
+
+1. 將此資料夾內的 \`Admin/\` 放到 \`~/AgentProjects/Admin/\`（或你習慣的專案根目錄）。
+2. 打開你的 AI 工具（Antigravity 或 Claude Code），請它讀取 \`Admin/RESTORE.md\`，即可自動建立 Symlink 並檢查環境。
+3. 新開業務專案時，複製 \`templates/project-agents.md\` 改名為 \`AGENTS.md\` 放進專案根目錄。
+`
+    },
+    {
+      path: "ai-workflow-starter-kit/Admin/AGENTS.md",
+      content: `# Admin 設定總部（SSOT）規範
+
+1. 所有全域規則、Skills、Hooks 與 MCP 範本統一集中於此資料夾。
+2. 嚴禁在此倉庫存放真實密碼、API Key、Token 或 .env 內容。
+3. 修改規範或技能後，確認對應的 Symlink 與 RESTORE.md 同步。
+`
+    },
+    {
+      path: "ai-workflow-starter-kit/Admin/RESTORE.md",
+      content: `# 新電腦／同事環境還原指南
+
+請 AI 讀取本文件後，協助執行以下步驟：
+1. 將 \`Admin/global/GEMINI.md\` 以 Symlink 連結至 \`~/.gemini/GEMINI.md\`（或對應的全域規則路徑）。
+2. 將 \`Admin/global/CLAUDE.md\` 以 Symlink 連結至 \`~/.claude/CLAUDE.md\`。
+3. 檢查 \`Admin/mcp/mcp.template.json\`，若有需要外部 API Key 的項目，改寫為 Python \`getpass\` 指令交由使用者自行在終端機輸入，AI 嚴禁經手真實憑證。
+4. 建立 \`Memory OS\` 與 \`BrainOS\` 的純 \`.md\` 目錄（放 iCloud / Drive）與本機索引目錄（\`~/.local/share/\`）。
+`
+    },
+    {
+      path: "ai-workflow-starter-kit/Admin/global/GEMINI.md",
+      content: TEMPLATES.find((t) => t.id === "global").code + "\n"
+    },
+    {
+      path: "ai-workflow-starter-kit/Admin/global/CLAUDE.md",
+      content: TEMPLATES.find((t) => t.id === "global").code + "\n"
+    },
+    {
+      path: "ai-workflow-starter-kit/Admin/mcp/mcp.template.json",
+      content: TEMPLATES.find((t) => t.id === "mcp").code + "\n"
+    },
+    {
+      path: "ai-workflow-starter-kit/Admin/custom/3a-workflow.md",
+      content: TEMPLATES.find((t) => t.id === "3a").code + "\n"
+    },
+    {
+      path: "ai-workflow-starter-kit/templates/project-agents.md",
+      content: TEMPLATES.find((t) => t.id === "project").code + "\n"
+    }
+  ];
+}
+
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i];
+    for (let j = 0; j < 8; j++) {
+      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function buildZipBlob(files) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const file of files) {
+    const nameBytes = encoder.encode(file.path);
+    const dataBytes = encoder.encode(file.content);
+    const crc = crc32(dataBytes);
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(localHeader.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, dataBytes.length, true);
+    lv.setUint32(22, dataBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+
+    localParts.push(localHeader, dataBytes);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(centralHeader.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, dataBytes.length, true);
+    cv.setUint32(24, dataBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+
+    centralParts.push(centralHeader);
+    offset += localHeader.length + dataBytes.length;
+  }
+
+  let centralSize = 0;
+  for (const part of centralParts) {
+    centralSize += part.length;
+  }
+
+  const endRecord = new Uint8Array(22);
+  const ev = new DataView(endRecord.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, endRecord], { type: "application/zip" });
+}
+
+function downloadStarterKit(buttonEl) {
+  const blob = buildZipBlob(getStarterKitFiles());
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ai-workflow-starter-kit.zip";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  if (buttonEl) {
+    const prev = buttonEl.textContent;
+    buttonEl.textContent = "已開始下載 Starter Kit";
+    setTimeout(() => {
+      buttonEl.textContent = prev;
+    }, 1800);
+  }
+}
+
+function setupDownloadButtons() {
+  const heroBtn = document.getElementById("hero-download-btn");
+  const packBtn = document.getElementById("pack-download-btn");
+  if (heroBtn) {
+    heroBtn.addEventListener("click", () => downloadStarterKit(heroBtn));
+  }
+  if (packBtn) {
+    packBtn.addEventListener("click", () => downloadStarterKit(packBtn));
+  }
+}

@@ -1,6 +1,14 @@
-# AI 協作系統：6 大核心架構指南
+# AI 協作系統：設計哲學與 6 大核心架構指南
 
 > **寫給非技術朋友的一句話**：別把 AI 當成每次都要重頭交代的臨時助手，把它整理成一套有**總部規矩（`Admin`）**、**標準驗收流程（3A）**與**雙層筆記本（`Memory OS` + `BrainOS`）**的個人作業系統。
+
+---
+
+## 核心設計哲學（為什麼這套系統有效）
+
+1. **通用底座 + 可攜帶技能，不做一次性工具**：把底層模型想成晶片、AI 工具想成作業系統，真正值得長期投資的是可跨工具帶走的「技能模組（Skills）」。同時避免規則無限膨脹——過多冗長提示詞反而會綁死模型表現，因此要定期幫規則瘦身。
+2. **先定義「做什麼與為什麼」，再決定「怎麼做」**：告別想到哪寫到哪的隨性對話。先用憲法層級的全域規則守住紅線，動手前先鎖定需求與驗收條件（What / Why），再進入技術實作（How）。
+3. **確定性檢查優先於口頭叮嚀**：不要在提示詞裡寫十遍「請記得檢查」，而是把能交給程式把關的事（目錄邊界、繁體中文檢查、流程閘門、測試驗證）全部做成確定性腳本（Hook / Lint），把大部分力氣花在驗證而不是盲目生成。
 
 ---
 
@@ -32,11 +40,15 @@ flowchart LR
 
 ---
 
-## 2. 雙軌備份與三層目錄規範：純文字與大檔案分家
+## 2. GitHub + Google Drive 雙軌完整備份與三層目錄：零死角換機還原
 
-- **白話解釋**：GitHub 就像「精密設計圖檔案櫃」，適合放純文字程式碼與規則；Google Drive 就像「大型倉庫」，適合放圖片、錄音、簡報與大型 Excel。**絕對不要把 `.git` 資料夾直接丟進 Google Drive**（雲端同步會鎖住檔案導致版本庫損壞），而是各自放好後，用一條捷徑把 Drive 裡的 `assets/` 接進專案裡。資料夾深度最多 **3 層**，依「功能」分類，禁止 `final/`、`temp/` 等模糊命名。
+- **白話解釋**：GitHub 就像「精密設計圖檔案櫃」，適合放純文字程式碼、規範、Skills 與 `Admin` 總部；Google Drive 就像「大型倉庫」，適合放圖片、錄音、簡報與大型 Excel。兩邊各自存放、透過捷徑（`./assets`）相連。**絕不把 `.git` 資料夾直接丟進 Google Drive**（雲端同步會鎖住檔案導致版本庫損毀）。
+- **完整備份三層分流（換機不漏接）**：
+  - **進 GitHub**：`Admin` 總部（規則、Skills、Hooks、MCP 範本、`RESTORE.md`）與各專案純文字程式碼。
+  - **進 Google Drive / iCloud**：各專案大型素材與交付物（`assets/`、`raw-data/`、`deliverables/`），以及 `Memory OS` / `BrainOS` 的純 `.md` 筆記。
+  - **僅留本機（絕不進雲端）**：真實 API Key / Token、Python `.venv`、SQLite 向量索引（避免外洩與多機鎖死；換機時由 `RESTORE.md` 與 `getpass` 在 2 分鐘內重建）。
 - **技術實作**：
-  - Git 版控區：`~/AgentProjects/<project>/`（只放 `src/`、`tests/`、`docs/`、`AGENTS.md`、`README.md`）。
+  - Git 版控區：`~/AgentProjects/<project>/`（只放 `src/`、`tests/`、`docs/`、`AGENTS.md`、`README.md`，最多 3 層）。
   - Google Drive 資產區：`My Drive/Projects/<project>/`（固定三個抽屜：`assets/`、`raw-data/`、`deliverables/`）。
 
 ---

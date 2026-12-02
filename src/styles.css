@@ -173,6 +173,8 @@ body {
 .btn-primary {
   background: var(--ink);
   color: var(--surface);
+  border: none;
+  cursor: pointer;
 }
 
 .btn-primary:hover {
@@ -412,6 +414,38 @@ body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.starter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.starter-banner strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.starter-banner p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  max-width: 680px;
 }
 
 .pipeline-grid {
@@ -679,6 +713,7 @@ a:focus-visible {
 
   .pillar-layout,
   .two-col-grid,
+  .three-col-grid,
   .pipeline-grid {
     grid-template-columns: 1fr;
   }
