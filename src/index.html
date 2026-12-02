@@ -37,6 +37,23 @@
           <rect x="1020" y="485" width="96" height="35"/>
         </g>
       </svg>
+      <!-- Flying 8-Bit Red/Gold Dragon cruising across the sky -->
+      <svg class="bg-dragon" width="96" height="72" viewBox="0 0 24 18" shape-rendering="crispEdges">
+        <g class="bg-dragon-wing">
+          <rect x="5" y="1" width="6" height="2" fill="#f2b632"/>
+          <rect x="4" y="3" width="8" height="3" fill="#e64833"/>
+          <rect x="6" y="4" width="4" height="2" fill="#fca5a5"/>
+        </g>
+        <!-- Body & Tail -->
+        <rect x="1" y="9" width="4" height="2" fill="#b91c1c"/>
+        <rect x="4" y="7" width="10" height="5" fill="#d82820"/>
+        <rect x="6" y="10" width="7" height="2" fill="#fce4a0"/>
+        <!-- Head, Horns & Fire -->
+        <rect x="13" y="4" width="2" height="2" fill="#fce4a0"/>
+        <rect x="14" y="6" width="6" height="4" fill="#e64833"/>
+        <rect x="17" y="7" width="1" height="1" fill="#fffdf7"/>
+        <rect x="20" y="8" width="3" height="2" fill="#fb923c" class="bg-dragon-fire"/>
+      </svg>
     </div>
 
     <div class="px-layer px-mid" data-speed="0.38" data-xspeed="0.06">
@@ -68,33 +85,84 @@
           <rect x="3" y="2" width="10" height="11" fill="#188838"/>
           <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
         </g>
+        <!-- Flickering Pixel Torch on Left Dungeon Brick -->
+        <g transform="translate(96, 515) scale(3)" class="bg-torch">
+          <rect x="3" y="6" width="2" height="6" fill="#683818"/>
+          <rect x="2" y="2" width="4" height="4" fill="#e64833"/>
+          <rect x="3" y="1" width="2" height="3" fill="#f2b632"/>
+          <rect x="3" y="3" width="2" height="2" fill="#fffdf7"/>
+        </g>
+      </svg>
+
+      <!-- King Slime with Golden Crown (Bouncing with Squash & Stretch) -->
+      <svg class="bg-slime-king" width="84" height="84" viewBox="0 0 18 18" shape-rendering="crispEdges">
+        <!-- Golden 3-prong Crown -->
+        <rect x="5" y="1" width="2" height="2" fill="#f2b632"/>
+        <rect x="8" y="0" width="2" height="3" fill="#f2b632"/>
+        <rect x="11" y="1" width="2" height="2" fill="#f2b632"/>
+        <rect x="5" y="3" width="8" height="2" fill="#d86820"/>
+        <rect x="6" y="3" width="2" height="1" fill="#d82820"/>
+        <rect x="10" y="3" width="2" height="1" fill="#38d868"/>
+        <!-- Slime Body -->
+        <rect x="4" y="5" width="10" height="2" fill="#1d4ed8"/>
+        <rect x="2" y="7" width="14" height="7" fill="#2563eb"/>
+        <rect x="1" y="9" width="16" height="5" fill="#2563eb"/>
+        <rect x="2" y="14" width="14" height="2" fill="#1e3a8a"/>
+        <!-- Glossy Highlight -->
+        <rect x="4" y="7" width="3" height="2" fill="#93c5fd"/>
+        <!-- Cute King Eyes & Smile -->
+        <rect x="5" y="9" width="2" height="3" fill="#fffdf7"/>
+        <rect x="11" y="9" width="2" height="3" fill="#fffdf7"/>
+        <rect x="6" y="10" width="1" height="2" fill="#181818"/>
+        <rect x="11" y="10" width="1" height="2" fill="#181818"/>
+        <rect x="7" y="13" width="4" height="1" fill="#181818"/>
+      </svg>
+
+      <!-- Flapping Pixel Bat -->
+      <svg class="bg-bat" width="54" height="36" viewBox="0 0 18 12" shape-rendering="crispEdges">
+        <rect x="1" y="2" width="4" height="3" fill="#6b21a8"/>
+        <rect x="13" y="2" width="4" height="3" fill="#6b21a8"/>
+        <rect x="4" y="4" width="10" height="4" fill="#9333ea"/>
+        <rect x="7" y="3" width="4" height="5" fill="#581c87"/>
+        <rect x="7" y="5" width="1" height="1" fill="#f2b632"/>
+        <rect x="10" y="5" width="1" height="1" fill="#f2b632"/>
       </svg>
     </div>
 
     <div class="px-layer px-near" data-speed="0.72" data-xspeed="-0.08">
       <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
-        <!-- Fast Foreground Rupees & Gold Triangles -->
-        <g transform="translate(160, 260) scale(3)">
+        <!-- Fast Foreground Rupees, Spinning Coins & Potion -->
+        <g transform="translate(160, 260) scale(3)" class="bg-rupee">
           <rect x="2" y="0" width="4" height="12" fill="#181818"/>
           <rect x="1" y="2" width="6" height="8" fill="#181818"/>
           <rect x="2" y="2" width="4" height="8" fill="#38d868"/>
           <rect x="3" y="3" width="1" height="5" fill="#b8f8c8"/>
         </g>
-        <g transform="translate(990, 380) scale(3)">
+        <g transform="translate(990, 380) scale(3)" class="bg-rupee-delay">
           <rect x="2" y="0" width="4" height="12" fill="#181818"/>
           <rect x="1" y="2" width="6" height="8" fill="#181818"/>
           <rect x="2" y="2" width="4" height="8" fill="#2888e8"/>
           <rect x="3" y="3" width="1" height="5" fill="#a8d8ff"/>
         </g>
-        <g transform="translate(60, 640) scale(3)">
-          <rect x="4" y="0" width="2" height="2" fill="#f2b632"/>
-          <rect x="2" y="2" width="6" height="2" fill="#f2b632"/>
-          <rect x="0" y="4" width="10" height="2" fill="#d86820"/>
+        <!-- Red Health Potion -->
+        <g transform="translate(110, 440) scale(3)" class="bg-rupee">
+          <rect x="3" y="0" width="4" height="2" fill="#d86820"/>
+          <rect x="2" y="2" width="6" height="2" fill="#cbd5e1"/>
+          <rect x="1" y="4" width="8" height="6" fill="#d82820"/>
+          <rect x="2" y="5" width="2" height="3" fill="#ff9890"/>
         </g>
-        <g transform="translate(1100, 120) scale(3)">
-          <rect x="4" y="0" width="2" height="2" fill="#f2b632"/>
-          <rect x="2" y="2" width="6" height="2" fill="#f2b632"/>
-          <rect x="0" y="4" width="10" height="2" fill="#d86820"/>
+        <!-- Spinning Gold Coins -->
+        <g transform="translate(260, 120) scale(3)" class="bg-coin">
+          <rect x="2" y="0" width="4" height="10" fill="#181818"/>
+          <rect x="1" y="2" width="6" height="6" fill="#181818"/>
+          <rect x="2" y="1" width="4" height="8" fill="#f2b632"/>
+          <rect x="3" y="3" width="2" height="4" fill="#fffdf7"/>
+        </g>
+        <g transform="translate(940, 180) scale(3)" class="bg-coin-delay">
+          <rect x="2" y="0" width="4" height="10" fill="#181818"/>
+          <rect x="1" y="2" width="6" height="6" fill="#181818"/>
+          <rect x="2" y="1" width="4" height="8" fill="#f2b632"/>
+          <rect x="3" y="3" width="2" height="4" fill="#fffdf7"/>
         </g>
       </svg>
     </div>
