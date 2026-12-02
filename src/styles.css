@@ -1629,6 +1629,30 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  .pillar-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pillar-item {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+
+  .pillar-item strong {
+    margin-bottom: 0;
+    font-size: 13px;
+  }
+
+  .pillar-item span {
+    display: none;
+  }
+
   .pipeline-track {
     display: none;
   }
