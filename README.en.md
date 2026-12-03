@@ -5,8 +5,6 @@
 > **Turn scattered AI chats into a portable personal workflow system with shared rules and memory.**
 >
 > **Unattended Autonomy (~70% estimate):** 70% of routine checks, coding, and memory updates run on their own; 30% stays with you for goal setting, 3-strike stop-loss calls, credential login, and final sign-off.
->
-> **Unattended Autonomy (~70% estimate):** 70% of routine checks, coding, and memory updates run on their own; 30% stays with you for goal setting, 3-strike stop-loss calls, credential login, and final sign-off.
 
 A practical AI collaboration setup for creators, PMs, and independent builders. Built around **Admin (SSOT Headquarters) + Memory OS (Engineering Memory) + BrainOS (Knowledge Graph)** so tools like Antigravity and Claude Code follow one shared standard. Download the 24-file Starter Kit straight from your browser, or copy templates from `templates/`.
 
