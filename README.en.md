@@ -2,9 +2,11 @@
 
 > **Language**: [繁體中文](./README.md) | English · **Live Site**: [English](https://agent-guild-handbook.vercel.app/en) | [繁體中文](https://agent-guild-handbook.vercel.app/)
 
-> **Turn scattered AI chats into a disciplined, memory-backed, portable personal operating system.**
+> **Turn scattered AI chats into a portable personal workflow system with shared rules and memory.**
+>
+> **Unattended Autonomy (~70% estimate):** 70% of routine checks, coding, and memory updates run on their own; 30% stays with you for goal setting, 3-strike stop-loss calls, credential login, and final sign-off.
 
-A practical AI collaboration system for creators, PMs, and independent builders. Built around **Admin (SSOT Headquarters) + Memory OS (Engineering Memory) + BrainOS (Knowledge Graph)** so tools like Antigravity and Claude Code follow one consistent standard. You can download the 24-file Starter Kit directly in your browser or copy templates from `templates/`.
+A practical AI collaboration setup for creators, PMs, and independent builders. Built around **Admin (SSOT Headquarters) + Memory OS (Engineering Memory) + BrainOS (Knowledge Graph)** so tools like Antigravity and Claude Code follow one shared standard. Download the 24-file Starter Kit straight from your browser, or copy templates from `templates/`.
 
 ---
 
@@ -13,7 +15,7 @@ A practical AI collaboration system for creators, PMs, and independent builders.
 | Goal | Entry | Description |
 | :--- | :--- | :--- |
 | **Live Interactive Handbook** | [agent-guild-handbook.vercel.app/en](https://agent-guild-handbook.vercel.app/en) | Explore the system diagrams and download the Starter Kit `.zip` |
-| **Local Web Source** | [src/en.html](./src/en.html) | Pure static frontend—open directly without a build step |
+| **Local Web Source** | [src/en.html](./src/en.html) | Pure static frontend. Open directly without a build step |
 | **Architecture Guide** | [docs/architecture-guide.en.md](./docs/architecture-guide.en.md) | Plain-language + technical walkthrough of all 6 pillars |
 | **Copy-Ready Templates** | [templates/](./templates/) | Global rules, project `AGENTS.md`, secret-free MCP template, and 3A checklist |
 
