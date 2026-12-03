@@ -4,7 +4,7 @@
 
 > **Turn scattered AI chats into a disciplined, memory-backed, portable personal operating system.**
 
-A practical AI collaboration blueprint for creators, PMs, and independent builders. Built around **Admin (SSOT Headquarters) + Memory OS (Engineering Memory) + BrainOS (Knowledge Graph)** so tools like Antigravity and Claude Code work under one consistent standard—and anyone can copy `templates/` or download the Starter Kit to get running fast.
+A practical AI collaboration system for creators, PMs, and independent builders. Built around **Admin (SSOT Headquarters) + Memory OS (Engineering Memory) + BrainOS (Knowledge Graph)** so tools like Antigravity and Claude Code follow one consistent standard. You can download the 24-file Starter Kit directly in your browser or copy templates from `templates/`.
 
 ---
 
@@ -12,20 +12,32 @@ A practical AI collaboration blueprint for creators, PMs, and independent builde
 
 | Goal | Entry | Description |
 | :--- | :--- | :--- |
-| **Interactive 8-Bit Web Showcase** | [src/en.html](./src/en.html) | Open locally or on GitHub Pages to explore the system & download the Starter Kit `.zip` |
-| **Architecture Guide** | [docs/architecture-guide.en.md](./docs/architecture-guide.en.md) | Plain-language + technical dual-track walkthrough of all 6 pillars |
+| **Live Interactive Handbook** | [agent-guild-handbook.vercel.app/en](https://agent-guild-handbook.vercel.app/en) | Explore the system diagrams and download the Starter Kit `.zip` |
+| **Local Web Source** | [src/en.html](./src/en.html) | Pure static frontend—open directly without a build step |
+| **Architecture Guide** | [docs/architecture-guide.en.md](./docs/architecture-guide.en.md) | Plain-language + technical walkthrough of all 6 pillars |
 | **Copy-Ready Templates** | [templates/](./templates/) | Global rules, project `AGENTS.md`, secret-free MCP template, and 3A checklist |
 
 ---
 
 ## Problems This Architecture Solves
 
-1. **Rules scattered across AI tools?** → **`Admin` SSOT + Symlinks**: Keep global rules, skills, hooks, and shared scripts in one headquarters and symlink them to every tool.
-2. **Large binaries bloating Git or messy folders?** → **Dual-Track Backup + 3-Layer Folder Cap**: Text and code go to GitHub; media and deliverables go to Google Drive; directories never exceed 3 levels.
-3. **AI breaking unrelated code or claiming done without testing?** → **3A Micro-Workflow + Deterministic Hooks**: Lock 1–3 files with Given/When/Then criteria (`Plan`), isolate execution with a 3-strike stop-loss (`Exec`), and verify independently (`Verify`).
-4. **Re-explaining context every new chat?** → **Dual Memory (`Memory OS` × `BrainOS`)**: Engineering pitfalls live in `Memory OS`, long-term insights live in `BrainOS` (Obsidian), pure `.md` syncs via cloud while SQLite indexes stay local.
-5. **Too many background servers eating RAM?** → **On-Demand Service Console**: No auto-start daemons; register local tools and toggle them on demand.
-6. **Walls of jargon with no clear next action?** → **Plain-Language Dual-Track Output**: Lead with the conclusion and one concrete next step, pairing technical terms with plain explanations.
+1. **Rules scattered across AI tools** → **`Admin` SSOT + Symlinks**: Keep global rules, skills, hooks, and shared scripts in one headquarters and symlink them to every tool.
+2. **Large binaries bloating Git or messy folders** → **Dual-Track Backup + 3-Layer Folder Cap**: Text and code go to GitHub; media and deliverables go to Google Drive; directories stay within 3 levels.
+3. **AI breaking unrelated code or losing alignment on big builds** → **3A Micro-Workflow + Macro Project Rhythm**: Small tasks lock 1–3 files (`Plan → Exec → Verify`); large projects start with a blueprint and shared interface contracts before splitting parallel `git worktree` tickets.
+4. **Re-explaining context in every new chat** → **Dual Memory (`Memory OS` × `BrainOS`)**: Engineering lessons live in `Memory OS`, long-term notes live in `BrainOS` (Obsidian), pure `.md` syncs via cloud while SQLite indexes stay local.
+5. **Too many background servers eating RAM** → **On-Demand Service Console**: No auto-start daemons; register local tools and toggle them from one console when needed.
+6. **Walls of jargon with no clear next action** → **Plain-Language Dual-Track Output**: Lead with the conclusion and one concrete next step, pairing technical terms with plain explanations.
+
+---
+
+## Handling Large Projects (Blueprint + Contract First)
+
+The 3A micro-flow works for 1–3 file tasks. When a project spans **2 or more independent modules** or **more than 3 tickets**, the system switches to a macro rhythm before writing module internals:
+
+1. **Draft a Lightweight Blueprint (`docs/blueprint.md`)**: Define module boundaries and milestones (or `docs/blueprints/<sub-project>.md` up to 2 levels for composite products).
+2. **Lock Inter-Module Contracts First**: Ticket #1 defines and verifies shared APIs, schemas, and types so parallel modules connect cleanly later.
+3. **Split Milestones with `git worktree`**: Break each module into 1–3 file 3A tickets and run them in isolated `git worktree` branches without file collisions.
+4. **Verify Against Blueprint Drift**: Final verification runs deterministic tests and checks that interfaces still match `docs/blueprint.md`.
 
 ---
 
