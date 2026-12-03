@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Workflow Handbook｜個人 AI 作業系統架構</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -189,9 +190,9 @@
           <div class="card">
             <span class="mono-tag">01 · Plan</span>
             <h3>鎖定微範圍與驗收條件</h3>
-            <div class="subflow"><span class="sf-node">鎖定 1–3 檔</span><span class="sf-arrow">→</span><span class="sf-node">寫驗收條件</span><span class="sf-arrow">→</span><span class="sf-node">列測試指令</span></div>
-            <p class="plain-text">動手前先講清楚只改哪幾個檔案、完成後要看到什麼結果，雙方對齊才開始。</p>
-            <p class="tech-text">產出 Given / When / Then 驗收案例與驗證指令，禁止直接進入無邊界修改。</p>
+            <div class="subflow"><span class="sf-node">鎖定 1–3 檔</span><span class="sf-arrow">→</span><span class="sf-node">掃波及範圍</span><span class="sf-arrow">→</span><span class="sf-node">寫驗收條件</span></div>
+            <p class="plain-text">動手前先講清楚只改哪幾個檔案、會不會連帶弄壞別處，以及完成後要看到什麼結果。</p>
+            <p class="tech-text">產出 Given / When / Then 驗收案例、波及與安全前提（標註僅推測／已指認／已實測），以及確定性驗證指令。</p>
           </div>
           <div class="card">
             <span class="mono-tag tag-amber">02 · Exec</span>
@@ -217,8 +218,8 @@
             <span class="sf-node">3. Milestone 拆 3A + worktree</span><span class="sf-arrow">→</span>
             <span class="sf-node sf-ok">Verify 查藍圖無漂移</span>
           </div>
-          <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖。</p>
-          <p class="tech-text"><code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）：產出 <code>docs/blueprint.md</code>（複合產品拆 <code>docs/blueprints/*.md</code>）→ 第一張 3A 票先鎖定模組間 API/Schema 合約 → 各模組拆微票並以 <code>git worktree</code> 並行 → <code>skill-verify</code> 驗收時同步比對有無偏離藍圖。</p>
+          <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖；遇到重大架構分歧時，也可派 2–3 個分身平行對打（<code>skill-arena</code>）再擇優整併。</p>
+          <p class="tech-text"><code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）：產出 <code>docs/blueprint.md</code>（複合產品拆 <code>docs/blueprints/*.md</code>）→ 第一張 3A 票先鎖定模組間 API/Schema 合約 → 必要時以 <code>skill-arena</code>（<code>Workspace: "share"</code>）對打定案 → 各模組拆微票並行 → <code>skill-verify</code> 驗收時同步比對有無偏離藍圖。</p>
         </div>
       </div>
     </section>

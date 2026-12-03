@@ -56,12 +56,12 @@ flowchart LR
 ## 3. 3A 微型開發流 + Hook 防呆：先對齊範圍再動手，程式把關不靠口頭提醒
 
 - **白話解釋**：叫 AI 一次寫完大功能通常會改壞別的地方。所以我們規定每次只處理一個小範圍，分成三步：
-  1. **Plan（鎖定範圍）**：先講好只動哪 1～3 個檔案、成功長什麼樣子。
+  1. **Plan（鎖定範圍與波及檢查）**：先講好只動哪 1～3 個檔案、掃描跨檔案暗處波及（Blast Radius）並標註安全前提實證分級，確認成功長什麼樣子；遇重大架構分歧時，可選用 `skill-arena` 派 2–3 個分身平行對打擇優。
   2. **Exec（隔離實作）**：開一個乾淨的執行者專心寫程式與測試；同一問題卡關 3 次立刻停損回報。
   3. **Verify（獨立驗收）**：換另一位沒寫過這段程式的「檢查員」跑測試驗收，防止球員兼裁判。
   - 同時在關鍵節點放 **Hook 自動檢查程式**（例如自動檢查是否使用繁體中文、是否跳過 Plan 直接改碼），用低成本程式取代昂貴的 AI 口頭提醒。
 - **技術實作**：
-  - 對應 Skills：`skill-plan`、`skill-exec`、`skill-verify`。
+  - 對應 Skills：`skill-plan`（含波及檢查）、`skill-exec`、`skill-verify`、`skill-arena`（選配多方案對打）。
   - 對應 Hooks：`guard_3a.py`、`check_trad_chinese.py`。
   - **大型專案 3 步節奏（Scale Gate：跨 ≥ 2 模組或 > 3 票）**：
     1. **總藍圖**：建立輕量 `docs/blueprint.md`（或複合產品 `docs/blueprints/<sub-project>.md`），切出模組與里程碑。

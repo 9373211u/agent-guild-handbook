@@ -38,7 +38,7 @@ flowchart LR
 
 ## 3. 3A Micro-Workflow + Large-Project 3-Step Rhythm
 
-- **Small tasks**: `Plan` (lock 1–3 files + Given/When/Then) → `Exec` (TDD Red→Green, 3-strike stop-loss) → `Verify` (clean subagent runs checks + hooks).
+- **Small tasks**: `Plan` (lock 1–3 files + blast-radius safety premise + Given/When/Then) → `Exec` (TDD Red→Green, 3-strike stop-loss) → `Verify` (clean subagent runs checks + hooks); for high-stakes design choices, optionally run `skill-arena` (2–3 parallel agents + graft).
 - **Large products (Scale Gate: ≥ 2 modules or > 3 tickets)**:
   1. **Blueprint**: Draft a concise `docs/blueprint.md` (or `docs/blueprints/<sub-project>.md`) defining modules and milestones.
   2. **Contract First**: Lock shared inter-module contracts (API / types / schemas) in the first 3A ticket—like standardizing pipe & wire connectors before workers build each floor.

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Workflow Handbook｜Personal AI Operating System</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -189,9 +190,9 @@
           <div class="card">
             <span class="mono-tag">01 · Plan</span>
             <h3>Lock Scope &amp; Acceptance Criteria</h3>
-            <div class="subflow"><span class="sf-node">1–3 Files</span><span class="sf-arrow">→</span><span class="sf-node">Given/When/Then</span><span class="sf-arrow">→</span><span class="sf-node">Verify Cmds</span></div>
-            <p class="plain-text">Agree on which 1–3 files can change and what "done" looks like before writing a single line of code.</p>
-            <p class="tech-text">Produces micro-spec with Given/When/Then ACs and deterministic test commands.</p>
+            <div class="subflow"><span class="sf-node">1–3 Files</span><span class="sf-arrow">→</span><span class="sf-node">Blast Radius</span><span class="sf-arrow">→</span><span class="sf-node">Given/When/Then</span></div>
+            <p class="plain-text">Agree on which 1–3 files can change, what else might break downstream, and what "done" looks like before writing code.</p>
+            <p class="tech-text">Produces micro-spec with Given/When/Then ACs, blast-radius safety premise (guessed / cited / tested), and deterministic test commands.</p>
           </div>
           <div class="card">
             <span class="mono-tag tag-amber">02 · Exec</span>
@@ -217,8 +218,8 @@
             <span class="sf-node">3. Split 3A + worktree</span><span class="sf-arrow">→</span>
             <span class="sf-node sf-ok">Verify No Drift</span>
           </div>
-          <p class="plain-text">Standardize pipe and wire connectors on every floor before electricians and plumbers start. Once module contracts are locked, each team can run small 3A tickets in parallel.</p>
-          <p class="tech-text"><code>skill-plan</code> Scale Gate (≥ 2 modules or &gt; 3 tickets): draft <code>docs/blueprint.md</code> → lock API/schema contracts in ticket #1 → split milestones into 3A tickets with <code>git worktree</code> → <code>skill-verify</code> checks against blueprint drift.</p>
+          <p class="plain-text">Standardize pipe and wire connectors on every floor before electricians and plumbers start. For high-stakes design choices, you can run 2–3 parallel agents in <code>skill-arena</code> and graft the strongest ideas into one clean plan.</p>
+          <p class="tech-text"><code>skill-plan</code> Scale Gate (≥ 2 modules or &gt; 3 tickets): draft <code>docs/blueprint.md</code> → lock API/schema contracts in ticket #1 → optionally run <code>skill-arena</code> (<code>Workspace: "share"</code>) for competing designs → split milestones into 3A tickets → <code>skill-verify</code> checks against blueprint drift.</p>
         </div>
       </div>
     </section>
