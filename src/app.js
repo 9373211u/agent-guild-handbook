@@ -359,6 +359,7 @@ function renderBlueprint() {
           <path d="M 448 150 L 472 150 L 472 193 L 492 193" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
           <path d="M 686 69 L 730 69" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-green)"/>
           <path d="M 686 193 L 730 193" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+          <path d="M 591 154 L 591 112" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arr-amber)"/>
           <path d="M 815 112 L 815 150" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 4"/>
           <path d="M 591 232 L 591 260" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
           <path d="M 348 264 L 348 180" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arr-blue)"/>
@@ -499,8 +500,78 @@ function renderBlueprint() {
       `
     },
     {
+      id: "macroflow",
+      label: "2. 大型專案開發流程",
+      defaultInfo: "遇到橫跨 2 個以上模組或超過 3 張票的大型專案：先畫總藍圖 → 首票鎖定溝通合約 → 拆 3A 小票並以 git worktree 並行 → 驗收比對藍圖無漂移。",
+      nodes: {
+        scale: "Scale Gate 判斷：當專案橫跨 ≥ 2 個獨立模組或超過 3 張微任務票時，啟動大型專案節奏。",
+        blueprint: "1. 輕量總藍圖（docs/blueprint.md）：定義模組邊界與里程碑；複合產品拆為 docs/blueprints/*.md（最多兩層）。",
+        contract: "2. 首票先鎖溝通合約：第一張 3A 票先定好模組之間的 API、資料格式與型別合約，避免各自開發完卻接不起來。",
+        wt1: "3A. 模組 A 並行開發：依藍圖拆出 1–3 檔小施工單，在獨立的 git worktree 工作區走 Plan → Exec → Verify。",
+        wt2: "3B. 模組 B 並行開發：另一位代理在獨立 git worktree 同步開發，因溝通合約已鎖定，彼此不會互踩檔案。",
+        verify: "4. 合併與藍圖驗收：合併 worktree 後，由獨立 Verify 代理跑測試並比對 docs/blueprint.md，確認實作沒有偏離設計。"
+      },
+      svg: `
+        <svg class="blueprint-svg" viewBox="0 0 920 296" fill="none">
+          <defs>
+            <marker id="mc-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#60a5fa"/>
+            </marker>
+            <marker id="mc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="mc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+          <rect width="920" height="296" rx="8" fill="#020817"/>
+          <path d="M 176 148 L 204 148" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#mc-blue)"/>
+          <path d="M 376 148 L 404 148" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#mc-blue)"/>
+          <path d="M 576 148 L 592 148 L 592 76 L 604 76" stroke="#34d399" stroke-width="1.5" marker-end="url(#mc-green)"/>
+          <path d="M 576 148 L 592 148 L 592 220 L 604 220" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#mc-amber)"/>
+          <path d="M 752 76 L 768 76 L 768 134 L 780 134" stroke="#34d399" stroke-width="1.5" marker-end="url(#mc-green)"/>
+          <path d="M 752 220 L 768 220 L 768 162 L 780 162" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#mc-amber)"/>
+
+          <circle r="3.5" fill="#34d399"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 100 148 L 592 148 L 592 76 L 768 76 L 768 134 L 784 134"/></circle>
+          <circle r="3.5" fill="#fbbf24"><animateMotion dur="4.0s" repeatCount="indefinite" begin="1.0s" path="M 100 148 L 592 148 L 592 220 L 768 220 L 768 162 L 784 162"/></circle>
+
+          <g class="bp-node" data-key="scale" transform="translate(24, 118)">
+            <rect width="152" height="60" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">Scale Gate</text>
+            <text x="14" y="45" fill="#fde68a" font-size="10" font-family="monospace">≥ 2 模組 / &gt; 3 票</text>
+          </g>
+          <g class="bp-node" data-key="blueprint" transform="translate(208, 118)">
+            <rect width="168" height="60" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">1. 輕量總藍圖</text>
+            <text x="14" y="45" fill="#93c5fd" font-size="10" font-family="monospace">docs/blueprint.md</text>
+          </g>
+          <g class="bp-node" data-key="contract" transform="translate(408, 118)">
+            <rect width="168" height="60" rx="6" fill="#0b1f4d" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">2. 首票鎖溝通合約</text>
+            <text x="14" y="45" fill="#93c5fd" font-size="10" font-family="monospace">API · 型別 · Schema</text>
+          </g>
+          <g class="bp-node" data-key="wt1" transform="translate(608, 48)">
+            <rect width="144" height="56" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="12" y="25" fill="#f8fafc" font-size="11.5" font-weight="700">3A. 模組 A 並行</text>
+            <text x="12" y="43" fill="#6ee7b7" font-size="10" font-family="monospace">git worktree · 3A</text>
+          </g>
+          <g class="bp-node" data-key="wt2" transform="translate(608, 192)">
+            <rect width="144" height="56" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="12" y="25" fill="#f8fafc" font-size="11.5" font-weight="700">3B. 模組 B 並行</text>
+            <text x="12" y="43" fill="#fde68a" font-size="10" font-family="monospace">git worktree · 3A</text>
+          </g>
+          <g class="bp-node" data-key="verify" transform="translate(784, 108)">
+            <rect width="112" height="80" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.6"/>
+            <text x="12" y="30" fill="#f8fafc" font-size="12" font-weight="700">4. 合併驗收</text>
+            <text x="12" y="49" fill="#6ee7b7" font-size="10" font-family="monospace">對照藍圖</text>
+            <text x="12" y="65" fill="#94a3b8" font-size="9.5">無偏離才過關</text>
+          </g>
+        </svg>
+      `
+    },
+    {
       id: "memoryflow",
-      label: "2. 雙庫記憶讀寫與同步流",
+      label: "3. 雙庫記憶讀寫與同步流",
       defaultInfo: "Memory OS 與 BrainOS 共用引擎但徹底隔離：純 .md 放 iCloud 同步，SQLite 索引留本機，穩定慣例再升格回規範檔。",
       nodes: {
         trigger: "遇到新問題、除錯、技術選型或研究查詢時，主動觸發記憶檢索。",
@@ -566,7 +637,7 @@ function renderBlueprint() {
     },
     {
       id: "backupflow",
-      label: "3. 跨機備份與還原資料流",
+      label: "4. 跨機備份與還原資料流",
       defaultInfo: "GitHub 管純文字與 Admin 總部，Google Drive / iCloud 管大檔與純 .md 筆記，真實金鑰與索引永遠留本機，換機靠 RESTORE.md 秒速重建。",
       nodes: {
         source: "所有專案產出與設定分為三類：純文字程式碼、大型素材筆記、敏感憑證與本機索引。",

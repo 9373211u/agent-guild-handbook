@@ -319,6 +319,7 @@ function renderBlueprint() {
           <path d="M 448 150 L 472 150 L 472 193 L 492 193" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-arr-amber)"/>
           <path d="M 686 69 L 730 69" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-arr-green)"/>
           <path d="M 686 193 L 730 193" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-arr-amber)"/>
+          <path d="M 591 154 L 591 112" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#en-arr-amber)"/>
           <path d="M 815 112 L 815 150" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 4"/>
           <path d="M 591 232 L 591 260" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
           <path d="M 348 264 L 348 180" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#en-arr-blue)"/>
@@ -459,8 +460,78 @@ function renderBlueprint() {
       `
     },
     {
+      id: "macroflow",
+      label: "2. Macro Project Workflow",
+      defaultInfo: "For projects spanning 2+ modules or > 3 tickets: draft a lightweight blueprint -> lock inter-module contracts in ticket #1 -> split 3A tickets with git worktree -> verify against blueprint drift.",
+      nodes: {
+        scale: "Scale Gate: triggered when a project spans >= 2 independent modules or > 3 micro-tasks.",
+        blueprint: "1. Lightweight Blueprint (docs/blueprint.md): defines module boundaries and milestones (or docs/blueprints/*.md for composite products).",
+        contract: "2. Lock Contracts First: ticket #1 defines shared APIs, data schemas, and types before module internals are built.",
+        wt1: "3A. Module A Parallel Track: 1-3 file 3A micro-tasks running inside an isolated git worktree.",
+        wt2: "3B. Module B Parallel Track: another agent works in its own git worktree without file collisions.",
+        verify: "4. Merge & Blueprint Check: skill-verify runs deterministic tests and checks that interfaces did not drift from docs/blueprint.md."
+      },
+      svg: `
+        <svg class="blueprint-svg" viewBox="0 0 920 296" fill="none">
+          <defs>
+            <marker id="en-mc-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#60a5fa"/>
+            </marker>
+            <marker id="en-mc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="en-mc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+          <rect width="920" height="296" rx="8" fill="#020817"/>
+          <path d="M 176 148 L 204 148" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-mc-blue)"/>
+          <path d="M 376 148 L 404 148" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-mc-blue)"/>
+          <path d="M 576 148 L 592 148 L 592 76 L 604 76" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-mc-green)"/>
+          <path d="M 576 148 L 592 148 L 592 220 L 604 220" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-mc-amber)"/>
+          <path d="M 752 76 L 768 76 L 768 134 L 780 134" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-mc-green)"/>
+          <path d="M 752 220 L 768 220 L 768 162 L 780 162" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-mc-amber)"/>
+
+          <circle r="3.5" fill="#34d399"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 100 148 L 592 148 L 592 76 L 768 76 L 768 134 L 784 134"/></circle>
+          <circle r="3.5" fill="#fbbf24"><animateMotion dur="4.0s" repeatCount="indefinite" begin="1.0s" path="M 100 148 L 592 148 L 592 220 L 768 220 L 768 162 L 784 162"/></circle>
+
+          <g class="bp-node" data-key="scale" transform="translate(24, 118)">
+            <rect width="152" height="60" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">Scale Gate</text>
+            <text x="14" y="45" fill="#fde68a" font-size="10" font-family="monospace">&gt;= 2 mod / &gt; 3 tickets</text>
+          </g>
+          <g class="bp-node" data-key="blueprint" transform="translate(208, 118)">
+            <rect width="168" height="60" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">1. Blueprint</text>
+            <text x="14" y="45" fill="#93c5fd" font-size="10" font-family="monospace">docs/blueprint.md</text>
+          </g>
+          <g class="bp-node" data-key="contract" transform="translate(408, 118)">
+            <rect width="168" height="60" rx="6" fill="#0b1f4d" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">2. Lock Contracts</text>
+            <text x="14" y="45" fill="#93c5fd" font-size="10" font-family="monospace">API · Types · Schema</text>
+          </g>
+          <g class="bp-node" data-key="wt1" transform="translate(608, 48)">
+            <rect width="144" height="56" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="12" y="25" fill="#f8fafc" font-size="11.5" font-weight="700">3A. Module A</text>
+            <text x="12" y="43" fill="#6ee7b7" font-size="10" font-family="monospace">git worktree · 3A</text>
+          </g>
+          <g class="bp-node" data-key="wt2" transform="translate(608, 192)">
+            <rect width="144" height="56" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="12" y="25" fill="#f8fafc" font-size="11.5" font-weight="700">3B. Module B</text>
+            <text x="12" y="43" fill="#fde68a" font-size="10" font-family="monospace">git worktree · 3A</text>
+          </g>
+          <g class="bp-node" data-key="verify" transform="translate(784, 108)">
+            <rect width="112" height="80" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.6"/>
+            <text x="12" y="30" fill="#f8fafc" font-size="12" font-weight="700">4. Verify</text>
+            <text x="12" y="49" fill="#6ee7b7" font-size="10" font-family="monospace">Blueprint</text>
+            <text x="12" y="65" fill="#94a3b8" font-size="9.5">No Drift Check</text>
+          </g>
+        </svg>
+      `
+    },
+    {
       id: "memoryflow",
-      label: "2. Dual Memory Sync Flow",
+      label: "3. Dual Memory Sync Flow",
       defaultInfo: "Memory OS and BrainOS share one hybrid engine while isolating cloud markdown notes from local SQLite indexes.",
       nodes: {
         trigger: "Triggered when debugging, making architecture decisions, or researching past context.",
@@ -526,7 +597,7 @@ function renderBlueprint() {
     },
     {
       id: "backupflow",
-      label: "3. Backup & Restore Flow",
+      label: "4. Backup & Restore Flow",
       defaultInfo: "GitHub stores text & Admin; Google Drive/iCloud stores binaries & .md notes; secrets and indexes stay local and rebuild via README.md.",
       nodes: {
         source: "Split project outputs into 3 tracks: text/code, media/notes, and local secrets/indexes.",
