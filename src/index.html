@@ -218,8 +218,8 @@
             <span class="sf-node">3. Milestone 拆 3A + worktree</span><span class="sf-arrow">→</span>
             <span class="sf-node sf-ok">Verify 查藍圖無漂移</span>
           </div>
-          <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖；遇到重大架構分歧時，也可派 2–3 個分身平行對打（<code>skill-arena</code>）再擇優整併。</p>
-          <p class="tech-text"><code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）：產出 <code>docs/blueprint.md</code>（複合產品拆 <code>docs/blueprints/*.md</code>）→ 第一張 3A 票先鎖定模組間 API/Schema 合約 → 必要時以 <code>skill-arena</code>（<code>Workspace: "share"</code>）對打定案 → 各模組拆微票並行 → <code>skill-verify</code> 驗收時同步比對有無偏離藍圖。</p>
+          <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖；若需求還模糊，先用 <code>/grilling</code> 單題問透，遇到重大架構分歧，再用 <code>skill-arena</code> 派 2–3 個分身平行對打擇優。</p>
+          <p class="tech-text">前置選配：<code>/grilling</code>（收斂 What/Why）→ <code>skill-arena</code>（<code>Workspace: "share"</code> 比出 How）→ <code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）產出 <code>docs/blueprint.md</code> 與合約 → 拆 3A 微票並行 → <code>skill-verify</code> 驗收藍圖無漂移。</p>
         </div>
       </div>
     </section>
@@ -317,7 +317,7 @@
         <span class="footer-key"><kbd>[EN/中文]</kbd> 切換語系</span>
       </div>
       <div class="footer-meta">
-        <span>MIT License · Admin + Memory OS + BrainOS</span>
+        <span>MIT License · 受 <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer" class="footer-link">pstack</a> 與 <a href="https://github.com/ahmedbenaw/pstack" target="_blank" rel="noopener noreferrer" class="footer-link">ahmedbenaw/pstack</a> 啟發（Blast Radius / Arena）</span>
         <a href="https://github.com/9373211u/agent-guild-handbook/tree/main" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
       </div>
     </div>

@@ -70,7 +70,13 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    P1["Plan: 鎖定 1-3 檔"] --> P2["寫 Given/When/Then"]
+    G{"需求清楚嗎?"} -- "模糊" --> Grill["/grilling: 單題拷問 What/Why"]
+    G -- "清楚" --> A{"做法分歧?"}
+    Grill --> A
+    A -- "多方案" --> Arena["skill-arena: 2-3 分身對打擇優"]
+    A -- "明確" --> P1["Plan: 鎖 1-3 檔 + Blast Radius"]
+    Arena --> P1
+    P1 --> P2["寫 Given/When/Then"]
     P2 --> E1["Exec: 先測後寫 (Red->Green)"]
     E1 --> E2{"連錯 3 次?"}
     E2 -- "是" --> Stop["停損回報使用者"]
@@ -110,3 +116,10 @@ flowchart LR
   - **白話雙軌**：保留技術名詞供系統查證，但旁邊必附白話解釋（「這是什麼、為什麼動它、有什麼影響」）。
   - **降低記憶負擔**：多步驟任務標註進度（第幾步／共幾步），結尾只留一個明確的下一步。
 - **技術實作**：寫進全域規則檔（`GEMINI.md` / `CLAUDE.md`）作為最高優先級互動約束。
+
+---
+
+## 概念來源與啟發（Inspirations & References）
+
+- **改動波及檢查（Blast Radius）與多方案對打（`skill-arena`）**：受 Lauren Tan（poteto）的 [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) 與社群移植版 [`ahmedbenaw/pstack`](https://github.com/ahmedbenaw/pstack) 啟發，取其「安全前提須經實測證明」與「平行候選＋擇優嫁接（Arena）」精神，精簡整合進 `skill-plan` 與選配 `skill-arena`。
+- **單題決策樹拷問（`/grilling`）**：採用一次只問一題的決策樹訪談法，與 `skill-arena` 分工明確——`/grilling` 問清楚「要做什麼」，`skill-arena` 比出「怎麼做最好」，再交由 `3A` 執行。

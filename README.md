@@ -65,8 +65,35 @@ agent-guild-handbook/
 └── src/
     ├── index.html               # 互動式架構手冊網頁（繁中）
     ├── en.html                  # Interactive handbook (English)
+    ├── favicon.svg              # 網站向量圖示
     ├── styles.css               # 網頁樣式
     ├── app.js                   # 互動切換、SVG 流程圖與瀏覽器端 ZIP 打包
     ├── en.js                    # English interactive logic & ZIP builder
-    └── starter-bundle.js        # 內建 24 檔 Starter Kit 資料包
+    └── starter-bundle.js        # 內建 Starter Kit 資料包
 ```
+
+---
+
+## 高風險／分歧任務的完整前置順序（選配）
+
+日常 80% 小修改直接走 `3A`（`Plan → Exec → Verify`）；只有遇到「需求還沒想透」或「架構解法不只一種」時，才在開工前加上這兩關：
+
+```mermaid
+flowchart LR
+    U["模糊想法 / 新任務"] --> G{"需求清楚嗎？"}
+    G -- "還不確定" --> Grill["/grilling\n單題拷問對齊 What/Why"]
+    G -- "已清楚" --> A{"做法分歧嗎？"}
+    Grill --> A
+    A -- "多種方案" --> Arena["skill-arena\n2-3 分身對打＋擇優嫁接"]
+    A -- "做法明確" --> P["skill-plan (3A)\n鎖 1-3 檔 + Blast Radius 波及檢查"]
+    Arena --> P
+    P --> E["skill-exec\nTDD 實作 + 三振停損"] --> V["skill-verify\n獨立驗收 + Hook 把關"]
+```
+
+---
+
+## 概念來源與啟發（Inspirations & References）
+
+本架構部分工作流設計受到以下開源專案與實踐方法啟發，並針對「單人工作流＋非技術友善」精簡改寫：
+- **改動波及檢查（Blast Radius）與多方案對打（`skill-arena`）**：受 Lauren Tan（poteto）的 [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) 與社群 Claude Code 移植版 [`ahmedbenaw/pstack`](https://github.com/ahmedbenaw/pstack) 啟發，將其「先用實測證明安全性」與「平行候選＋擇優嫁接（Arena）」精簡整合進 3A 流程。
+- **單題決策樹拷問（`/grilling`）**：採用一次只問一題的結構化訪談法，在動手寫碼前先收斂需求邊界與取捨。

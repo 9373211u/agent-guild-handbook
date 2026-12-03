@@ -379,10 +379,11 @@ function renderBlueprint() {
     {
       id: "lifecycle",
       label: "1. Full Task Lifecycle",
-      defaultInfo: "From prompt to completion: load Admin rules -> Plan (1–3 files) -> Exec (3-strike stop-loss) -> Verify + Hooks -> save to Memory OS.",
+      defaultInfo: "From prompt to completion: optional /grilling -> skill-arena -> Plan (1–3 files + Blast Radius) -> Exec (3-strike stop-loss) -> Verify + Hooks -> Memory OS.",
       nodes: {
         user: "Prompt submitted: Admin global rules and project AGENTS.md are loaded automatically.",
-        plan: "Plan phase: define Given/When/Then acceptance criteria and verification commands before editing.",
+        precheck: "Optional pre-3A gates (/grilling -> skill-arena): run /grilling one question per turn if scope is fuzzy, and/or skill-arena (2–3 parallel agents + graft) when competing designs exist.",
+        plan: "Plan phase: define Given/When/Then acceptance criteria, blast-radius safety premise (guessed / cited / tested), and verification commands before editing.",
         scope: "Decision (<= 3 files?): if a task spans more than 3 files or multiple modules, split it or draft a blueprint first.",
         exec: "Exec phase: run isolated TDD (Red -> Green) strictly inside the approved file scope.",
         strike: "Decision (3 failures?): if the same error fails 3 times, stop immediately and report hypotheses to the user.",
@@ -411,6 +412,8 @@ function renderBlueprint() {
           <path d="M 484 224 L 428 224" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
           <path d="M 420 110 L 420 146 L 252 146 L 252 104" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#en-lc-amber)"/>
           <path d="M 756 110 L 756 146 L 672 146" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#en-lc-red)"/>
+          <path d="M 84 100 L 84 182" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#en-lc-blue)"/>
+          <path d="M 160 218 L 172 218 L 172 132 L 220 132 L 220 104" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#en-lc-blue)"/>
 
           <circle r="3.5" fill="#60a5fa"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 84 72 L 872 72 L 872 224 L 304 224"/></circle>
 
@@ -446,6 +449,12 @@ function renderBlueprint() {
           <rect x="526" y="135" width="142" height="22" rx="4" fill="#020817" stroke="rgba(248,113,113,0.45)" stroke-width="1"/>
           <text x="597" y="150" text-anchor="middle" fill="#fca5a5" font-size="10">Yes: Stop &amp; Escalate</text>
 
+          <g class="bp-node" data-key="precheck" transform="translate(24, 186)">
+            <rect width="136" height="66" rx="6" fill="#071534" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="10" y="22" fill="#f8fafc" font-size="11" font-weight="700">0. Optional Pre-3A</text>
+            <text x="10" y="39" fill="#38bdf8" font-size="9.5" font-family="monospace">/grilling (What/Why)</text>
+            <text x="10" y="54" fill="#93c5fd" font-size="9.5" font-family="monospace">-&gt; skill-arena (How)</text>
+          </g>
           <g class="bp-node" data-key="verify" transform="translate(484, 196)">
             <rect width="240" height="56" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
             <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">4. Verify + Hooks</text>

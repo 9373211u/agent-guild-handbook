@@ -419,10 +419,11 @@ function renderBlueprint() {
     {
       id: "lifecycle",
       label: "1. 完整任務生命週期",
-      defaultInfo: "從你下達指令開始：載入 Admin 規範 → 3A 規劃鎖定範圍 → 實作與三振停損 → Hook 自動把關 → 寫回 Memory OS。",
+      defaultInfo: "從你下達指令開始：遇模糊需求或高風險設計可先選配 /grilling → skill-arena → 再進 3A 規劃（含波及檢查）→ 實作與三振停損 → Hook 把關 → Memory OS。",
       nodes: {
         user: "你下達任務指令（Prompt）：系統自動注入 Admin/global 全域規範與當前專案 AGENTS.md。",
-        plan: "Plan 階段：先寫出 Given/When/Then 驗收條件與驗證指令，禁止直接改碼。",
+        precheck: "選配前置（/grilling → skill-arena）：需求模糊時用 /grilling 一次一題問透 What/Why；做法分歧時用 skill-arena 派 2–3 個分身平行對打、擇優嫁接後再進 Plan。",
+        plan: "Plan 階段：先寫出 Given/When/Then 驗收條件、跨檔案波及檢查（Blast Radius）與安全前提分級（僅推測／已指認／已實測），禁止直接改碼。",
         scope: "判斷菱形（範圍 ≤ 3 檔？）：若超過 3 個檔案或跨多個行為，必須先拆分任務才准進入 Exec。",
         exec: "Exec 階段：在隔離視角執行 TDD（Red → Green），嚴禁超出 Plan 鎖定範圍。",
         strike: "判斷菱形（連錯 3 次？）：若同一錯誤連修 3 次仍未通過，觸發三振停損，回報假設請人類拍板。",
@@ -451,6 +452,8 @@ function renderBlueprint() {
           <path d="M 484 224 L 428 224" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#lc-blue)"/>
           <path d="M 420 110 L 420 146 L 252 146 L 252 104" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#lc-amber)"/>
           <path d="M 756 110 L 756 146 L 672 146" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#lc-red)"/>
+          <path d="M 84 100 L 84 182" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#lc-blue)"/>
+          <path d="M 160 218 L 172 218 L 172 132 L 220 132 L 220 104" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#lc-blue)"/>
 
           <circle r="3.5" fill="#60a5fa"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 84 72 L 872 72 L 872 224 L 304 224"/></circle>
 
@@ -486,6 +489,12 @@ function renderBlueprint() {
           <rect x="526" y="135" width="142" height="22" rx="4" fill="#020817" stroke="rgba(248,113,113,0.45)" stroke-width="1"/>
           <text x="597" y="150" text-anchor="middle" fill="#fca5a5" font-size="10">是：停損回報人類</text>
 
+          <g class="bp-node" data-key="precheck" transform="translate(24, 186)">
+            <rect width="136" height="66" rx="6" fill="#071534" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="10" y="22" fill="#f8fafc" font-size="11" font-weight="700">0. 選配前置</text>
+            <text x="10" y="39" fill="#38bdf8" font-size="9.5" font-family="monospace">/grilling (定題)</text>
+            <text x="10" y="54" fill="#93c5fd" font-size="9.5" font-family="monospace">→ skill-arena (比稿)</text>
+          </g>
           <g class="bp-node" data-key="verify" transform="translate(484, 196)">
             <rect width="240" height="56" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
             <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">4. Verify + Hooks 把關</text>

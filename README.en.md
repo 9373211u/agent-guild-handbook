@@ -58,10 +58,37 @@ agent-guild-handbook/
 │   └── architecture-guide.en.md # English architecture guide
 ├── templates/                   # Copy-ready templates
 └── src/
-    ├── index.html               # Interactive 8-bit showcase (Traditional Chinese)
-    ├── en.html                  # Interactive 8-bit showcase (English)
-    ├── styles.css               # Shared NES-inspired pixel-art styles
+    ├── index.html               # Interactive handbook (Traditional Chinese)
+    ├── en.html                  # Interactive handbook (English)
+    ├── favicon.svg              # SVG site icon
+    ├── styles.css               # Shared styles
     ├── app.js                   # Interactive logic & ZIP builder (Traditional Chinese)
     ├── en.js                    # Interactive logic & ZIP builder (English)
     └── starter-bundle.js        # Bundled Admin scripts, skills, and hooks
 ```
+
+---
+
+## Optional Pre-3A Flow for Ambiguous or High-Stakes Tasks
+
+Routine 1–3 file edits go straight into `3A` (`Plan → Exec → Verify`). When requirements are still fuzzy or multiple architectures compete, add two optional gates before coding:
+
+```mermaid
+flowchart LR
+    U["Task / Idea"] --> G{"Requirements clear?"}
+    G -- "Fuzzy" --> Grill["/grilling\n1 question/turn for What/Why"]
+    G -- "Clear" --> A{"Multiple designs?"}
+    Grill --> A
+    A -- "Competing options" --> Arena["skill-arena\n2-3 parallel agents + graft"]
+    A -- "Clear path" --> P["skill-plan (3A)\nLock 1-3 files + Blast Radius"]
+    Arena --> P
+    P --> E["skill-exec\nTDD + 3-strike stop-loss"] --> V["skill-verify\nClean check + Hooks"]
+```
+
+---
+
+## Inspirations & References
+
+Several workflow mechanisms in this system are adapted from open-source engineering practices and streamlined for solo builders:
+- **Blast-Radius Check & `skill-arena`**: Inspired by Lauren Tan's (poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) and the community Claude Code port [`ahmedbenaw/pstack`](https://github.com/ahmedbenaw/pstack), distilling evidence-backed safety checks and parallel candidate grafting into a lightweight 3-step flow.
+- **Decision-Tree Interview (`/grilling`)**: Uses one-question-at-a-time structured interviewing to resolve scope and trade-offs before implementation begins.

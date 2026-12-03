@@ -38,7 +38,20 @@ flowchart LR
 
 ## 3. 3A Micro-Workflow + Large-Project 3-Step Rhythm
 
-- **Small tasks**: `Plan` (lock 1–3 files + blast-radius safety premise + Given/When/Then) → `Exec` (TDD Red→Green, 3-strike stop-loss) → `Verify` (clean subagent runs checks + hooks); for high-stakes design choices, optionally run `skill-arena` (2–3 parallel agents + graft).
+- **Small tasks**: `Plan` (lock 1–3 files + blast-radius safety premise + Given/When/Then) → `Exec` (TDD Red→Green, 3-strike stop-loss) → `Verify` (clean subagent runs checks + hooks).
+- **Optional pre-3A gates for fuzzy or high-stakes tasks**: Run `/grilling` (1 question per turn to clarify What/Why) and/or `skill-arena` (2–3 parallel agents + graft best ideas) before locking `skill-plan`.
+
+```mermaid
+flowchart LR
+    G{"Requirements clear?"} -- "Fuzzy" --> Grill["/grilling: Clarify What/Why"]
+    G -- "Clear" --> A{"Multiple designs?"}
+    Grill --> A
+    A -- "Competing options" --> Arena["skill-arena: 2-3 agents + graft"]
+    A -- "Clear path" --> P1["Plan: Lock 1-3 files + Blast Radius"]
+    Arena --> P1
+    P1 --> E1["Exec: TDD + 3-strike stop-loss"]
+    E1 --> V1["Verify: Clean subagent + Hooks"]
+```
 - **Large products (Scale Gate: ≥ 2 modules or > 3 tickets)**:
   1. **Blueprint**: Draft a concise `docs/blueprint.md` (or `docs/blueprints/<sub-project>.md`) defining modules and milestones.
   2. **Contract First**: Lock shared inter-module contracts (API / types / schemas) in the first 3A ticket—like standardizing pipe & wire connectors before workers build each floor.
@@ -57,3 +70,10 @@ flowchart LR
 ## 6. Plain-Language Dual-Track Communication
 
 - First line delivers the conclusion or action; technical details are paired with plain-language explanations; multi-step tasks show progress and end with one clear next step.
+
+---
+
+## Inspirations & References
+
+- **Blast-Radius Check & `skill-arena`**: Inspired by Lauren Tan's (poteto) [`pstack`](https://github.com/cursor/plugins/tree/main/pstack) and the community Claude Code port [`ahmedbenaw/pstack`](https://github.com/ahmedbenaw/pstack), distilling evidence-backed safety premises and parallel candidate grafting into a lightweight workflow.
+- **Decision-Tree Interview (`/grilling`)**: One-question-at-a-time interviewing paired cleanly with `skill-arena`—`/grilling` aligns on **What/Why**, `skill-arena` compares **How**, and `3A` executes.
