@@ -174,13 +174,11 @@ body {
   gap: 12px;
 }
 
-/* Hero (Inspired by tubaozkan.com Architectural 3x3 Matrix) */
+/* Hero */
 .hero-canvas {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: calc(100vh - 140px);
-  gap: 24px;
+  gap: 32px;
 }
 
 .hero-top {
@@ -226,91 +224,6 @@ body {
 .hero-role span {
   font-size: 14px;
   color: var(--ink-muted);
-}
-
-/* Center 3x3 Architectural Grid (Sharp CAD Wireframe + Mouse 3D Camera) */
-.matrix-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  perspective: 1200px;
-}
-
-.matrix-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-  max-width: 660px;
-  transform-style: preserve-3d;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.matrix-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-end;
-  text-align: right;
-  min-height: 112px;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.005) 100%);
-  color: var(--ink);
-  cursor: pointer;
-  transform-style: preserve-3d;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.matrix-tile.is-spacer {
-  cursor: default;
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.01);
-}
-
-.matrix-tile:not(.is-spacer):hover {
-  border-color: rgba(255, 255, 255, 0.78);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
-  transform: translate3d(0, 0, 18px);
-}
-
-.tile-kicker {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--ink);
-  margin-bottom: 2px;
-}
-
-.tile-title {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.dim-toggle {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.dim-btn {
-  padding: 4px 10px;
-  border: none;
-  background: transparent;
-  color: var(--ink-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.dim-btn.is-active {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--ink);
 }
 
 /* Hero Bottom Bar */
@@ -962,15 +875,6 @@ a:focus-visible {
 
   .hero-role {
     text-align: left;
-  }
-
-  .matrix-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .matrix-tile {
-    min-height: 82px;
-    padding: 10px;
   }
 
   .pillar-layout,

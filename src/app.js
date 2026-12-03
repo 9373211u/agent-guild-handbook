@@ -315,7 +315,6 @@ renderTemplates();
 setupModeButtons();
 setupCopyButton();
 setupDownloadButtons();
-setupMatrixToggle();
 setupNavigation();
 
 function renderBlueprint() {
@@ -666,45 +665,6 @@ function renderBlueprint() {
   }
 
   draw();
-}
-
-function setupMatrixToggle() {
-  const grid = document.getElementById("matrix-grid");
-  const buttons = document.querySelectorAll(".dim-btn");
-  const hero = document.querySelector(".hero-canvas");
-  if (!grid || !buttons.length) return;
-
-  let is3D = true;
-  function applyBaseTransform(rx = 14, ry = -12) {
-    if (!is3D) {
-      grid.style.transform = "rotateX(0deg) rotateY(0deg)";
-      return;
-    }
-    grid.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      buttons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      is3D = btn.dataset.dim === "3d";
-      grid.classList.toggle("is-3d", is3D);
-      applyBaseTransform();
-    });
-  });
-
-  if (hero) {
-    hero.addEventListener("mousemove", (e) => {
-      if (!is3D || (window.innerWidth || 1200) <= 900) return;
-      const rect = hero.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-      applyBaseTransform(14 - ny * 14, -10 + nx * 18);
-    });
-    hero.addEventListener("mouseleave", () => applyBaseTransform());
-  }
-
-  applyBaseTransform();
 }
 
 function setupNavigation() {
