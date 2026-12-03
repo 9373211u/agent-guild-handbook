@@ -709,7 +709,9 @@ body {
 
 .bp-node { cursor: pointer; }
 .bp-node:hover rect,
-.bp-node:hover polygon { stroke: #ffffff; }
+.bp-node:hover polygon,
+.bp-node.is-active rect,
+.bp-node.is-active polygon { stroke: #ffffff; stroke-width: 2; }
 
 .bp-dialog {
   margin-top: 12px;
@@ -892,31 +894,44 @@ a:focus-visible {
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
   html,
   body {
     height: auto;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
-  .scene-pager {
-    display: none;
+  body {
+    padding-top: 86px;
   }
 
   .header-inner {
     display: flex;
     height: auto;
     flex-wrap: wrap;
-    padding: 10px 0;
-    gap: 8px;
+    padding: 8px 0;
+    gap: 6px;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .header-right {
+    order: 2;
+    margin-left: auto;
   }
 
   .header-nav {
+    order: 3;
     display: flex;
     width: 100%;
     overflow-x: auto;
     white-space: nowrap;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
   }
 
   .header-nav a {

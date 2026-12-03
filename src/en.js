@@ -598,11 +598,20 @@ function renderBlueprint() {
     tabsEl.querySelectorAll(".bp-tab").forEach((btn) => {
       btn.addEventListener("click", () => { activeBpId = btn.dataset.bp; draw(); });
     });
-    stageEl.querySelectorAll(".bp-node").forEach((node) => {
-      node.addEventListener("click", () => {
-        const key = node.dataset.key;
-        dialogEl.innerHTML = `<span class="bp-dialog-tag">${key.toUpperCase()}</span><p>${current.nodes[key] || current.defaultInfo}</p>`;
-      });
+    const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const nodeEls = stageEl.querySelectorAll(".bp-node");
+    const selectNode = (node) => {
+      nodeEls.forEach((n) => n.classList.remove("is-active"));
+      node.classList.add("is-active");
+      const key = node.dataset.key;
+      dialogEl.innerHTML = `<span class="bp-dialog-tag">${key.toUpperCase()}</span><p>${current.nodes[key] || current.defaultInfo}</p>`;
+    };
+
+    nodeEls.forEach((node) => {
+      if (canHover) {
+        node.addEventListener("mouseenter", () => selectNode(node));
+      }
+      node.addEventListener("click", () => selectNode(node));
     });
   }
   draw();
