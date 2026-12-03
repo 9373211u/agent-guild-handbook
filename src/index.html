@@ -83,12 +83,12 @@
             <span class="mono-tag">原則 01 · 技能可攜與減法</span>
             <h3>投資「技能模組」，規則定期減肥</h3>
             <p class="plain-text">把模型當晶片、AI 軟體當作業系統，真正能跨平台帶走的是標準化技能（Skills）。規則太肥反而會綁死 AI，必須定期瘦身。</p>
-            <p class="tech-text">單一通用 Agent 底座搭配可攜帶 <code>SKILL.md</code>，以 <code>check_rule_budget.py</code> 控管 24 KB 上限，避免殘害效應（Hobbling）。</p>
+            <p class="tech-text">單一通用 Agent 底座搭配可攜帶 <code>SKILL.md</code>，以 <code>check_rule_budget.py</code> 控管 24 KB 上限，避免規則過長導致遵循度下降（Hobbling）。</p>
           </div>
           <div class="card">
             <span class="mono-tag tag-amber">原則 02 · 規格驅動開發</span>
             <h3>先講清楚「做什麼」，再談「怎麼做」</h3>
-            <p class="plain-text">告別想到哪寫到哪的隨性對話。先立好全域紅線，動手前先把目標與驗收標準對齊，最後才拆解步驟實作。</p>
+            <p class="plain-text">不再想到哪寫到哪。先訂好全域紅線，動手前對齊目標與驗收標準，最後才拆步驟實作。</p>
             <p class="tech-text">實作 What/Why 與 How 分離：<code>GEMINI.md</code> 守住邊界，<code>skill-plan</code> 鎖定 1–3 檔規格，<code>skill-exec</code> 才動手。</p>
           </div>
           <div class="card">
@@ -124,13 +124,13 @@
             <span class="mono-tag tag-amber">custom/ · external/</span>
             <h3>技能模組倉庫（Skills）</h3>
             <p class="plain-text">自製工作流程放 <code>custom/</code>，社群引入技能放 <code>external/</code>，兩邊分家避免更新覆蓋。</p>
-            <p class="tech-text">維持單一來源並以 Symlink 連結至各工具讀取路徑，確保所有 Agent 遵循一致的流程定義。</p>
+            <p class="tech-text">維持單一來源並以 Symlink 連結至各工具讀取路徑，確保不同工具讀到同一份流程定義。</p>
           </div>
           <div class="card">
             <span class="mono-tag tag-ok">mcp/ · hooks/</span>
             <h3>安全範本與自動把關</h3>
             <p class="plain-text">外掛設定只保留佔位符不存真實密碼；同時用自動檢查程式盯緊繁體中文輸出與開發流程。</p>
-            <p class="tech-text"><code>mcp.template.json</code> 僅存 <code>${ENV_VAR}</code> 佔位符；<code>hooks/guard_3a.py</code> 與 <code>check_trad_chinese.py</code> 執行確定性檢查。</p>
+            <p class="tech-text"><code>mcp.template.json</code> 僅存 <code>${ENV_VAR}</code> 佔位符；<code>hooks/guard_3a.py</code> 與 <code>check_trad_chinese.py</code> 執行固定規則檢查。</p>
           </div>
           <div class="card">
             <span class="mono-tag">scripts/ · services/</span>
@@ -170,7 +170,7 @@
               <span class="sf-node">僅作背景參考</span><span class="sf-arrow">→</span>
               <span class="sf-node sf-ok">save_insight 沉澱</span>
             </div>
-            <p class="plain-text">直接串接 Obsidian Vault，讓 AI 在需要背景脈絡時查閱長期知識庫，並可將值得沉澱的洞察寫回圖譜。</p>
+            <p class="plain-text">直接串接 Obsidian Vault，讓 AI 需要背景脈絡時直接查你的長期筆記，有價值的結論也能寫回圖譜。</p>
             <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
           </div>
         </div>
@@ -181,7 +181,7 @@
       <div class="container">
         <div class="section-head">
           <h2>04 / 實戰執行：3A 微型開發流與大型專案節奏</h2>
-          <p>小型任務鎖定 1 至 3 個檔案快速迭代；大型產品先立總藍圖與溝通合約，再拆小票並行開發。</p>
+          <p>小型任務鎖定 1 到 3 個檔案直接改；大型專案先畫總藍圖與介面合約，再拆成小票並行開發。</p>
         </div>
         <div class="three-col-grid">
           <div class="card">
@@ -231,7 +231,7 @@
         <div class="blueprint-stage" id="blueprint-stage"></div>
         <div class="bp-dialog" id="bp-dialog">
           <span class="bp-dialog-tag">INFO</span>
-          <p>點擊上方流程圖中的任一節點，這裡會顯示該步驟的白話與技術細節。</p>
+          <p>滑鼠移到上方流程圖的任一節點（手機版請點擊），這裡會顯示該步驟的白話與技術細節。</p>
         </div>
       </div>
     </section>
@@ -272,7 +272,7 @@
             <span class="mono-tag tag-warn">本機隔離 · 不進雲端</span>
             <h3>真實金鑰與本機資料庫索引</h3>
             <p class="plain-text">API 密碼、Python 虛擬環境與搜尋索引只留在當前電腦，換機時交給 AI 讀 <code>README.md</code> 即可秒速重建。</p>
-            <p class="tech-text">杜絕金鑰外洩與 SQLite <code>database is locked</code> 衝突，達成真正的跨機可重現性。</p>
+            <p class="tech-text">杜絕金鑰外洩與 SQLite <code>database is locked</code> 衝突，換新電腦時不會漏掉任何設定。</p>
           </div>
         </div>
       </div>

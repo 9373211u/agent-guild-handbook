@@ -76,13 +76,13 @@
       <div class="container">
         <div class="section-head">
           <h2>01 / Three Core Principles</h2>
-          <p>Reliability comes from structure, explicit specs, and deterministic checks—not bloated prompts.</p>
+          <p>Structure, explicit specs, and automated checks beat bloated prompts.</p>
         </div>
         <div class="three-col-grid">
           <div class="card">
             <span class="mono-tag">Principle 01 · Portable Skills</span>
             <h3>Invest in Skills, Keep Rules Lean</h3>
-            <p class="plain-text">Treat models as chips, AI apps as the OS, and Skills as the portable software you keep. Bloated rules slow AI down—trim excess text regularly.</p>
+            <p class="plain-text">Treat models as chips, AI apps as the OS, and Skills as the portable software you keep. Bloated rules slow AI down, so trim excess text regularly.</p>
             <p class="tech-text">One general agent harness + standardized <code>SKILL.md</code> modules, capped at 24 KB by <code>check_rule_budget.py</code> to prevent hobbling.</p>
           </div>
           <div class="card">
@@ -117,7 +117,7 @@
           <div class="card">
             <span class="mono-tag">global/ · projects/</span>
             <h3>Single Source for Rules</h3>
-            <p class="plain-text">Keep Antigravity (<code>GEMINI.md</code>), Claude Code (<code>CLAUDE.md</code>), and project rules in one place—edit once, sync everywhere.</p>
+            <p class="plain-text">Keep Antigravity (<code>GEMINI.md</code>), Claude Code (<code>CLAUDE.md</code>), and project rules in one place. Edit once and every tool stays in sync.</p>
             <p class="tech-text">Symlinked to <code>~/.gemini/GEMINI.md</code> and <code>~/.claude/CLAUDE.md</code>, paired with <code>RESTORE.md</code> for instant machine setup.</p>
           </div>
           <div class="card">
@@ -215,7 +215,7 @@
             <span class="sf-node">3. Split 3A + worktree</span><span class="sf-arrow">→</span>
             <span class="sf-node sf-ok">Verify No Drift</span>
           </div>
-          <p class="plain-text">Like standardizing pipe and wire connectors on every floor before electricians and plumbers start working in parallel—once module contracts are locked, each team runs small 3A tickets safely.</p>
+          <p class="plain-text">Standardize pipe and wire connectors on every floor before electricians and plumbers start. Once module contracts are locked, each team can run small 3A tickets in parallel.</p>
           <p class="tech-text"><code>skill-plan</code> Scale Gate (≥ 2 modules or &gt; 3 tickets): draft <code>docs/blueprint.md</code> → lock API/schema contracts in ticket #1 → split milestones into 3A tickets with <code>git worktree</code> → <code>skill-verify</code> checks against blueprint drift.</p>
         </div>
       </div>
@@ -231,7 +231,7 @@
         <div class="blueprint-stage" id="blueprint-stage"></div>
         <div class="bp-dialog" id="bp-dialog">
           <span class="bp-dialog-tag">INFO</span>
-          <p>Click any node in the diagram above to inspect its plain-English and technical details.</p>
+          <p>Hover any node above (or tap on mobile) to inspect its plain-English and technical details.</p>
         </div>
       </div>
     </section>
