@@ -24,11 +24,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
-  height: 100%;
+  height: auto;
   margin: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans TC", "PingFang TC", sans-serif;
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
   color: var(--ink);
@@ -135,37 +140,32 @@ body {
   background: var(--surface-hover);
 }
 
-/* Stage Viewport (Clean Editorial Transitions, No Parallax) */
+/* Continuous Single-Page Vertical Flow */
 .stage-viewport {
-  position: relative;
-  height: calc(100vh - 57px);
   width: 100%;
-  overflow: hidden;
 }
 
 .scene {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  padding: 36px 0 88px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 56px;
 }
 
-.scene.is-active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0);
-  z-index: 2;
+.scene[data-scene="0"] {
+  padding: 40px 0 56px;
 }
 
-.scene.is-leaving {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(0, -14px, 0);
-  z-index: 1;
+.site-footer {
+  padding: 32px 0 48px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 /* Hero (Inspired by tubaozkan.com Architectural 3x3 Matrix) */

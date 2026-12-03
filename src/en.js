@@ -544,72 +544,36 @@ function setupMatrixToggle() {
   applyBaseTransform();
 }
 
-function setupSceneDeck() {
+function setupNavigation() {
   const scenes = Array.from(document.querySelectorAll(".scene[data-scene]"));
-  const counterEl = document.getElementById("scene-counter");
-  const prevBtn = document.getElementById("prev-scene-btn");
-  const nextBtn = document.getElementById("next-scene-btn");
-  const navLinks = Array.from(document.querySelectorAll("[data-goto]"));
+  const navLinks = Array.from(document.querySelectorAll(".header-nav a[data-goto]"));
+  const triggers = Array.from(document.querySelectorAll("[data-goto]"));
 
-  let current = 0;
-  let lastSwitchAt = 0;
-  const total = Math.max(1, scenes.length);
-  const isMobile = () => (window.innerWidth || 1200) <= 900;
-
-  function goToScene(nextIdx) {
-    if (isMobile()) {
-      const target = scenes[Math.max(0, Math.min(total - 1, nextIdx))];
-      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-    const clamped = Math.max(0, Math.min(total - 1, nextIdx));
-    const prevIdx = current;
-    current = clamped;
-
-    scenes.forEach((sc, i) => {
-      sc.classList.remove("is-active", "is-leaving");
-      if (i === current) { sc.classList.add("is-active"); sc.scrollTop = 0; }
-      else if (i === prevIdx && prevIdx !== current) { sc.classList.add("is-leaving"); }
+  triggers.forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const idx = parseInt(el.dataset.goto || "0", 10);
+      const target = scenes[idx];
+      if (target && target.scrollIntoView) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
     });
-
-    navLinks.forEach((el) => {
-      if (el.tagName === "A") el.classList.toggle("is-current", parseInt(el.dataset.goto || "-1", 10) === current);
-    });
-    if (counterEl) counterEl.textContent = `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    if (prevBtn) prevBtn.disabled = current === 0;
-    if (nextBtn) nextBtn.disabled = current === total - 1;
-  }
-
-  function tryStep(dir) {
-    const now = Date.now();
-    if (now - lastSwitchAt < 420) return;
-    lastSwitchAt = now;
-    goToScene(current + dir);
-  }
-
-  window.addEventListener("wheel", (e) => {
-    if (isMobile() || Math.abs(e.deltaY) < 12) return;
-    const scrollHost = (e.target && e.target.closest ? e.target.closest(".template-code") : null) || scenes[current];
-    if (scrollHost && scrollHost.scrollHeight > scrollHost.clientHeight + 4) {
-      const atTop = scrollHost.scrollTop <= 2;
-      const atBottom = scrollHost.scrollTop + scrollHost.clientHeight >= scrollHost.scrollHeight - 2;
-      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
-    }
-    e.preventDefault();
-    tryStep(e.deltaY > 0 ? 1 : -1);
-  }, { passive: false });
-
-  window.addEventListener("keydown", (e) => {
-    if (isMobile()) return;
-    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); tryStep(1); }
-    else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); tryStep(-1); }
   });
 
-  if (prevBtn) prevBtn.addEventListener("click", () => goToScene(current - 1));
-  if (nextBtn) nextBtn.addEventListener("click", () => goToScene(current + 1));
-  navLinks.forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); goToScene(parseInt(el.dataset.goto || "0", 10)); }));
-
-  goToScene(0);
+  if (typeof IntersectionObserver !== "undefined") {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const idx = entry.target.dataset.scene;
+            navLinks.forEach((a) => a.classList.toggle("is-current", a.dataset.goto === idx));
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    scenes.forEach((s) => io.observe(s));
+  }
 }
 
 document.body.dataset.mode = "dual";
@@ -621,4 +585,4 @@ setupModeButtons();
 setupCopyButton();
 setupDownloadButtons();
 setupMatrixToggle();
-setupSceneDeck();
+setupNavigation();
