@@ -929,7 +929,7 @@ a:focus-visible {
 
 @media (max-width: 900px) {
   html {
-    scroll-padding-top: 72px;
+    scroll-padding-top: 78px;
   }
 
   html,
@@ -939,15 +939,19 @@ a:focus-visible {
   }
 
   body {
-    padding-top: 56px;
+    padding-top: 62px;
   }
 
-  .header-inner {
+  .site-header .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 56px;
-    padding: 0;
+    height: auto;
+    min-height: 60px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
     gap: 12px;
   }
 
@@ -958,7 +962,7 @@ a:focus-visible {
   .header-nav {
     display: none;
     position: absolute;
-    top: 56px;
+    top: 100%;
     left: 0;
     right: 0;
     z-index: 39;
