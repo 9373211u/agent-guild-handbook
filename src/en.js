@@ -285,6 +285,96 @@ function renderBlueprint() {
 
   const BLUEPRINTS = [
     {
+      id: "overview",
+      label: "0. System Overview",
+      defaultInfo: "End-to-end architecture: Admin HQ injects rules -> AI Runtime routes to 3A or Large-Project flow -> Hooks enforce gates -> Memory OS & Dual Backup.",
+      nodes: {
+        admin: "Admin HQ (SSOT): centralizes global rules, skills, hooks, and MCP templates via symlinks to Antigravity and Claude Code.",
+        user: "Developer Prompt: describe your goal in plain language; the system routes between 1–3 file 3A tasks and multi-module blueprints.",
+        runtime: "AI Runtime: auto-injects global rules and project AGENTS.md while enforcing the 24 KB rule budget.",
+        exec3a: "3A Micro-Task Rhythm: lock 1–3 files, then run Plan (Given/When/Then) -> Exec (TDD + 3-strike stop) -> Verify.",
+        scale: "Large-Project Rhythm: draft system blueprint and freeze contracts first, then run parallel 3A slices in isolated git worktrees.",
+        memory: "Dual Memory Engine: Memory OS tracks engineering lessons; BrainOS links long-term Obsidian knowledge via local Ollama search.",
+        backup: "Dual-Track Backup: GitHub stores text & code; Google Drive/iCloud stores binaries & .md notes; secrets & SQLite stay local.",
+        hooks: "Automated Hook Gates: guard_3a.py, check_rule_budget.py, and check_trad_chinese.py enforce discipline automatically."
+      },
+      svg: `
+        <svg class="blueprint-svg" viewBox="0 0 920 330" fill="none">
+          <defs>
+            <marker id="en-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#60a5fa"/>
+            </marker>
+            <marker id="en-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="en-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+          <rect width="920" height="330" rx="8" fill="#020817"/>
+          <path d="M 112 106 L 112 134 L 244 134" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#en-arr-blue)"/>
+          <path d="M 112 162 L 112 134 L 244 134" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M 448 118 L 472 118 L 472 69 L 492 69" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-arr-green)"/>
+          <path d="M 448 150 L 472 150 L 472 193 L 492 193" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-arr-amber)"/>
+          <path d="M 686 69 L 730 69" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-arr-green)"/>
+          <path d="M 686 193 L 730 193" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-arr-amber)"/>
+          <path d="M 815 112 L 815 150" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M 591 232 L 591 260" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="M 348 264 L 348 180" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#en-arr-blue)"/>
+
+          <circle r="3.5" fill="#60a5fa"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 112 106 L 112 134 L 248 134 L 448 118 L 472 118 L 472 69 L 734 69"/></circle>
+          <circle r="3.5" fill="#fbbf24"><animateMotion dur="3.8s" repeatCount="indefinite" begin="1.1s" path="M 112 162 L 112 134 L 248 134 L 448 150 L 472 150 L 472 193 L 734 193"/></circle>
+
+          <g class="bp-node" data-key="admin" transform="translate(24, 30)">
+            <rect width="176" height="76" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12.5" font-weight="700">Admin HQ (SSOT)</text>
+            <text x="14" y="45" fill="#93c5fd" font-size="10.5" font-family="monospace">SSOT · Symlinks</text>
+            <text x="14" y="62" fill="#94a3b8" font-size="10">Rules / Skills / Hooks</text>
+          </g>
+          <g class="bp-node" data-key="user" transform="translate(24, 162)">
+            <rect width="176" height="66" rx="6" fill="#071534" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12.5" font-weight="700">Developer Prompt</text>
+            <text x="14" y="46" fill="#cbd5e1" font-size="10.5" font-family="monospace">Plain-Language Task</text>
+          </g>
+          <g class="bp-node" data-key="runtime" transform="translate(248, 92)">
+            <rect width="200" height="84" rx="6" fill="#0b1f4d" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="16" y="28" fill="#f8fafc" font-size="13" font-weight="700">AI Runtime Engine</text>
+            <text x="16" y="48" fill="#93c5fd" font-size="10.5" font-family="monospace">Antigravity / Claude</text>
+            <text x="16" y="67" fill="#cbd5e1" font-size="10">Auto Rules · 24 KB Cap</text>
+          </g>
+          <g class="bp-node" data-key="exec3a" transform="translate(496, 30)">
+            <rect width="190" height="78" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12.5" font-weight="700">3A Micro-Task Flow</text>
+            <text x="14" y="45" fill="#6ee7b7" font-size="10.5" font-family="monospace">Plan -&gt; Exec -&gt; Verify</text>
+            <text x="14" y="63" fill="#94a3b8" font-size="10">&lt;= 3 files · 3-Strike</text>
+          </g>
+          <g class="bp-node" data-key="scale" transform="translate(496, 154)">
+            <rect width="190" height="78" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12.5" font-weight="700">Large-Project Flow</text>
+            <text x="14" y="45" fill="#fde68a" font-size="10.5" font-family="monospace">Blueprint + Contract</text>
+            <text x="14" y="63" fill="#94a3b8" font-size="10">git worktree isolation</text>
+          </g>
+          <g class="bp-node" data-key="memory" transform="translate(734, 30)">
+            <rect width="162" height="78" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12.5" font-weight="700">Dual Memory</text>
+            <text x="14" y="45" fill="#6ee7b7" font-size="10.5" font-family="monospace">Memory × BrainOS</text>
+            <text x="14" y="63" fill="#94a3b8" font-size="10">Ollama + Local SQLite</text>
+          </g>
+          <g class="bp-node" data-key="backup" transform="translate(734, 154)">
+            <rect width="162" height="78" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12.5" font-weight="700">Dual-Track Backup</text>
+            <text x="14" y="45" fill="#fde68a" font-size="10.5" font-family="monospace">GitHub × Drive</text>
+            <text x="14" y="63" fill="#94a3b8" font-size="10">5-Min Restore</text>
+          </g>
+          <g class="bp-node" data-key="hooks" transform="translate(24, 264)">
+            <rect width="872" height="42" rx="6" fill="#050e24" stroke="rgba(96,165,250,0.45)" stroke-width="1.5"/>
+            <text x="18" y="25" fill="#93c5fd" font-size="11.5" font-weight="700">Automated Hook Gates</text>
+            <text x="196" y="25" fill="#cbd5e1" font-size="11" font-family="monospace">guard_3a.py · check_rule_budget.py (24 KB) · check_trad_chinese.py · save_memory</text>
+          </g>
+        </svg>
+      `
+    },
+    {
       id: "lifecycle",
       label: "1. Full Task Lifecycle",
       defaultInfo: "From prompt to completion: load Admin rules -> Plan (1–3 files) -> Exec (3-strike stop-loss) -> Verify + Hooks -> save to Memory OS.",
@@ -298,21 +388,72 @@ function renderBlueprint() {
         mem: "Save reusable root causes to Memory OS and reply with the result plus one clear next step."
       },
       svg: `
-        <svg class="blueprint-svg" viewBox="0 0 880 280" fill="none" shape-rendering="crispEdges">
-          <rect width="880" height="280" fill="#0c1020"/>
-          <path d="M 110 70 L 180 70 M 300 70 L 365 70 M 455 70 L 520 70 M 640 70 L 690 70 M 780 70 L 820 70 L 820 185 L 680 185" stroke="#2d3c5c" stroke-width="3"/>
-          <path class="flow-line" d="M 110 70 L 180 70 M 300 70 L 365 70 M 455 70 L 520 70 M 640 70 L 690 70" stroke="#38d868" stroke-width="2.5"/>
-          <path d="M 410 106 L 410 160 L 240 160 L 240 100" stroke="#f2b632" stroke-width="2" stroke-dasharray="6 6"/>
-          <path d="M 735 106 L 735 160 L 580 160" stroke="#d82820" stroke-width="2" stroke-dasharray="6 6"/>
-          <rect x="-4" y="-4" width="8" height="8" fill="#4ade80"><animateMotion dur="3.6s" repeatCount="indefinite" path="M 70 70 L 735 70 L 820 70 L 820 185 L 620 185"/></rect>
-          <g class="bp-node" data-key="user" transform="translate(18, 44)"><rect width="102" height="52" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/><text x="10" y="23" fill="#fffdf7" font-size="12" font-weight="700">1. Prompt</text><text x="10" y="40" fill="#88f8a8" font-size="10" font-family="monospace">Admin SSOT</text></g>
-          <g class="bp-node" data-key="plan" transform="translate(175, 44)"><rect width="125" height="52" fill="#1e2436" stroke="#e64833" stroke-width="2.5"/><text x="10" y="23" fill="#fffdf7" font-size="12" font-weight="700">2. Plan</text><text x="10" y="40" fill="#fca5a5" font-size="10" font-family="monospace">Given/When/Then</text></g>
-          <g class="bp-node" data-key="scope" transform="translate(360, 34)"><polygon points="50,0 100,36 50,72 0,36" fill="#23293d" stroke="#f2b632" stroke-width="2.5"/><text x="20" y="34" fill="#fce4a0" font-size="11" font-weight="700">&lt;= 3 files?</text><text x="24" y="48" fill="#cbd5e1" font-size="9.5">No -&gt; Split</text></g>
-          <g class="bp-node" data-key="exec" transform="translate(515, 44)"><rect width="125" height="52" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/><text x="10" y="23" fill="#fffdf7" font-size="12" font-weight="700">3. Exec</text><text x="10" y="40" fill="#fde68a" font-size="10" font-family="monospace">Red -&gt; Green</text></g>
-          <g class="bp-node" data-key="strike" transform="translate(685, 34)"><polygon points="50,0 100,36 50,72 0,36" fill="#23293d" stroke="#d82820" stroke-width="2.5"/><text x="18" y="34" fill="#fca5a5" font-size="11" font-weight="700">3 fails?</text><text x="22" y="48" fill="#cbd5e1" font-size="9.5">Yes -&gt; Stop</text></g>
-          <g class="bp-node" data-key="verify" transform="translate(460, 158)"><rect width="215" height="56" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">4. Verify + Hooks</text><text x="12" y="42" fill="#88f8a8" font-size="10" font-family="monospace">guard_3a · blueprint check</text></g>
-          <g class="bp-node" data-key="mem" transform="translate(175, 158)"><rect width="220" height="56" fill="#1e2436" stroke="#2888e8" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">5. Save Memory &amp; Report</text><text x="12" y="42" fill="#88c8ff" font-size="10" font-family="monospace">save_memory · 1 next step</text></g>
-          <path d="M 460 185 L 395 185" stroke="#2888e8" stroke-width="3"/>
+        <svg class="blueprint-svg" viewBox="0 0 920 296" fill="none">
+          <defs>
+            <marker id="en-lc-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#60a5fa"/>
+            </marker>
+            <marker id="en-lc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#fbbf24"/>
+            </marker>
+            <marker id="en-lc-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#f87171"/>
+            </marker>
+          </defs>
+          <rect width="920" height="296" rx="8" fill="#020817"/>
+          <path d="M 144 72 L 180 72" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
+          <path d="M 320 72 L 358 72" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
+          <path d="M 478 72 L 516 72" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
+          <path d="M 656 72 L 694 72" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
+          <path d="M 814 72 L 872 72 L 872 224 L 728 224" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
+          <path d="M 484 224 L 428 224" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#en-lc-blue)"/>
+          <path d="M 420 110 L 420 146 L 252 146 L 252 104" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#en-lc-amber)"/>
+          <path d="M 756 110 L 756 146 L 672 146" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#en-lc-red)"/>
+
+          <circle r="3.5" fill="#60a5fa"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 84 72 L 872 72 L 872 224 L 304 224"/></circle>
+
+          <g class="bp-node" data-key="user" transform="translate(24, 44)">
+            <rect width="120" height="56" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12" font-weight="700">1. Prompt</text>
+            <text x="14" y="43" fill="#6ee7b7" font-size="10" font-family="monospace">Admin SSOT</text>
+          </g>
+          <g class="bp-node" data-key="plan" transform="translate(184, 44)">
+            <rect width="136" height="56" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12" font-weight="700">2. Plan</text>
+            <text x="14" y="43" fill="#93c5fd" font-size="10" font-family="monospace">Given/When/Then</text>
+          </g>
+          <g class="bp-node" data-key="scope" transform="translate(362, 34)">
+            <polygon points="58,0 116,38 58,76 0,38" fill="#0b1f4d" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="58" y="35" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">&lt;= 3 files?</text>
+            <text x="58" y="51" text-anchor="middle" fill="#94a3b8" font-size="9.5">No -&gt; Split</text>
+          </g>
+          <g class="bp-node" data-key="exec" transform="translate(520, 44)">
+            <rect width="136" height="56" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12" font-weight="700">3. Exec</text>
+            <text x="14" y="43" fill="#fde68a" font-size="10" font-family="monospace">Red -&gt; Green</text>
+          </g>
+          <g class="bp-node" data-key="strike" transform="translate(698, 34)">
+            <polygon points="58,0 116,38 58,76 0,38" fill="#0b1f4d" stroke="#f87171" stroke-width="1.5"/>
+            <text x="58" y="35" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">3 fails?</text>
+            <text x="58" y="51" text-anchor="middle" fill="#94a3b8" font-size="9.5">Yes -&gt; Stop</text>
+          </g>
+
+          <rect x="282" y="135" width="108" height="22" rx="4" fill="#020817" stroke="rgba(251,191,36,0.45)" stroke-width="1"/>
+          <text x="336" y="150" text-anchor="middle" fill="#fde68a" font-size="10">No: Split Task</text>
+
+          <rect x="526" y="135" width="142" height="22" rx="4" fill="#020817" stroke="rgba(248,113,113,0.45)" stroke-width="1"/>
+          <text x="597" y="150" text-anchor="middle" fill="#fca5a5" font-size="10">Yes: Stop &amp; Escalate</text>
+
+          <g class="bp-node" data-key="verify" transform="translate(484, 196)">
+            <rect width="240" height="56" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">4. Verify + Hooks</text>
+            <text x="16" y="43" fill="#6ee7b7" font-size="10" font-family="monospace">guard_3a · blueprint check</text>
+          </g>
+          <g class="bp-node" data-key="mem" transform="translate(184, 196)">
+            <rect width="240" height="56" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">5. Save Memory &amp; Report</text>
+            <text x="16" y="43" fill="#93c5fd" font-size="10" font-family="monospace">save_memory · 1 next step</text>
+          </g>
         </svg>
       `
     },
@@ -329,19 +470,56 @@ function renderBlueprint() {
         promote: "Promotion gate: recurring lessons graduate into AGENTS.md / GEMINI.md within the 24 KB budget."
       },
       svg: `
-        <svg class="blueprint-svg" viewBox="0 0 880 280" fill="none" shape-rendering="crispEdges">
-          <rect width="880" height="280" fill="#0c1020"/>
-          <path d="M 140 138 L 210 72 M 140 138 L 210 205 M 390 72 L 450 138 M 390 205 L 450 138 M 620 138 L 675 72 M 620 138 L 675 205" stroke="#2d3c5c" stroke-width="3"/>
-          <path class="flow-line" d="M 140 138 L 210 72 M 390 72 L 450 138 M 620 138 L 675 72" stroke="#38d868" stroke-width="2.5"/>
-          <path class="flow-line" d="M 140 138 L 210 205 M 390 205 L 450 138 M 620 138 L 675 205" stroke="#f2b632" stroke-width="2.5"/>
-          <rect x="-4" y="-4" width="8" height="8" fill="#4ade80"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 80 138 L 140 138 L 210 72 L 390 72 L 450 138 L 620 138 L 675 72"/></rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#f2b632"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0.8s" path="M 80 138 L 140 138 L 210 205 L 390 205 L 450 138 L 620 138 L 675 205"/></rect>
-          <g class="bp-node" data-key="trigger" transform="translate(20, 112)"><rect width="120" height="52" fill="#1e2436" stroke="#2888e8" stroke-width="2.5"/><text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">1. Trigger</text><text x="12" y="40" fill="#88c8ff" font-size="10">Debug / Research</text></g>
-          <g class="bp-node" data-key="m_mcp" transform="translate(210, 44)"><rect width="180" height="56" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">Memory OS MCP</text><text x="12" y="42" fill="#88f8a8" font-size="10" font-family="monospace">query_memory / save</text></g>
-          <g class="bp-node" data-key="b_mcp" transform="translate(210, 177)"><rect width="180" height="56" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">BrainOS MCP</text><text x="12" y="42" fill="#fce4a0" font-size="10" font-family="monospace">query_brain / read_node</text></g>
-          <g class="bp-node" data-key="ollama" transform="translate(450, 110)"><rect width="170" height="56" fill="#1e2436" stroke="#e64833" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">Hybrid Search</text><text x="12" y="42" fill="#fca5a5" font-size="10" font-family="monospace">BM25 + nomic-embed</text></g>
-          <g class="bp-node" data-key="split" transform="translate(675, 44)"><rect width="185" height="56" fill="#1e2436" stroke="#38d868" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">Cloud .md × Local DB</text><text x="12" y="42" fill="#88f8a8" font-size="10" font-family="monospace">Zero SQLite Lock</text></g>
-          <g class="bp-node" data-key="promote" transform="translate(675, 177)"><rect width="185" height="56" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/><text x="12" y="24" fill="#fffdf7" font-size="12" font-weight="700">Promote + 24 KB Cap</text><text x="12" y="42" fill="#fce4a0" font-size="10" font-family="monospace">check_rule_budget.py</text></g>
+        <svg class="blueprint-svg" viewBox="0 0 920 296" fill="none">
+          <defs>
+            <marker id="en-mm-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="en-mm-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#fbbf24"/>
+            </marker>
+          </defs>
+          <rect width="920" height="296" rx="8" fill="#020817"/>
+          <path d="M 164 148 L 192 148 L 192 78 L 216 78" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-mm-green)"/>
+          <path d="M 164 148 L 192 148 L 192 218 L 216 218" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-mm-amber)"/>
+          <path d="M 420 78 L 452 78 L 452 134 L 480 134" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-mm-green)"/>
+          <path d="M 420 218 L 452 218 L 452 162 L 480 162" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-mm-amber)"/>
+          <path d="M 670 134 L 698 134 L 698 78 L 722 78" stroke="#34d399" stroke-width="1.5" marker-end="url(#en-mm-green)"/>
+          <path d="M 670 162 L 698 162 L 698 218 L 722 218" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-mm-amber)"/>
+
+          <circle r="3.5" fill="#34d399"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 94 148 L 192 148 L 192 78 L 452 78 L 452 134 L 698 134 L 698 78 L 726 78"/></circle>
+          <circle r="3.5" fill="#fbbf24"><animateMotion dur="3.8s" repeatCount="indefinite" begin="0.9s" path="M 94 148 L 192 148 L 192 218 L 452 218 L 452 162 L 698 162 L 698 218 L 726 218"/></circle>
+
+          <g class="bp-node" data-key="trigger" transform="translate(24, 120)">
+            <rect width="140" height="56" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12" font-weight="700">1. Trigger</text>
+            <text x="14" y="43" fill="#93c5fd" font-size="10">Debug / Research</text>
+          </g>
+          <g class="bp-node" data-key="m_mcp" transform="translate(220, 48)">
+            <rect width="200" height="60" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">Memory OS MCP</text>
+            <text x="14" y="45" fill="#6ee7b7" font-size="10" font-family="monospace">query_memory / save</text>
+          </g>
+          <g class="bp-node" data-key="b_mcp" transform="translate(220, 188)">
+            <rect width="200" height="60" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">BrainOS MCP</text>
+            <text x="14" y="45" fill="#fde68a" font-size="10" font-family="monospace">query_brain / read_node</text>
+          </g>
+          <g class="bp-node" data-key="ollama" transform="translate(484, 118)">
+            <rect width="186" height="60" rx="6" fill="#0b1f4d" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">Hybrid Search</text>
+            <text x="14" y="45" fill="#93c5fd" font-size="10" font-family="monospace">BM25 + nomic-embed</text>
+          </g>
+          <g class="bp-node" data-key="split" transform="translate(726, 48)">
+            <rect width="170" height="60" rx="6" fill="#071534" stroke="#34d399" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">Cloud .md × Local DB</text>
+            <text x="14" y="45" fill="#6ee7b7" font-size="10" font-family="monospace">Zero SQLite Lock</text>
+          </g>
+          <g class="bp-node" data-key="promote" transform="translate(726, 188)">
+            <rect width="170" height="60" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="14" y="26" fill="#f8fafc" font-size="12" font-weight="700">Promote + 24 KB Cap</text>
+            <text x="14" y="45" fill="#fde68a" font-size="10" font-family="monospace">check_rule_budget.py</text>
+          </g>
         </svg>
       `
     },
@@ -357,18 +535,55 @@ function renderBlueprint() {
         restore: "New machine restore: clone GitHub + sync cloud drive, then let AI read README.md / RESTORE.md to rebuild."
       },
       svg: `
-        <svg class="blueprint-svg" viewBox="0 0 880 280" fill="none" shape-rendering="crispEdges">
-          <rect width="880" height="280" fill="#0c1020"/>
-          <path d="M 150 140 L 240 52 M 150 140 L 240 140 M 150 140 L 240 228 M 470 52 L 580 140 M 470 140 L 580 140 M 470 228 L 580 140" stroke="#2d3c5c" stroke-width="3"/>
-          <path class="flow-line" d="M 150 140 L 240 52 M 470 52 L 580 140" stroke="#2888e8" stroke-width="2.5"/>
-          <path class="flow-line" d="M 150 140 L 240 140 M 470 140 L 580 140" stroke="#f2b632" stroke-width="2.5"/>
-          <rect x="-4" y="-4" width="8" height="8" fill="#88c8ff"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 80 140 L 150 140 L 240 52 L 470 52 L 580 140 L 720 140"/></rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#f2b632"><animateMotion dur="3.1s" repeatCount="indefinite" begin="0.7s" path="M 80 140 L 150 140 L 240 140 L 470 140 L 580 140 L 720 140"/></rect>
-          <g class="bp-node" data-key="source" transform="translate(20, 114)"><rect width="130" height="52" fill="#1e2436" stroke="#fffdf7" stroke-width="2.5"/><text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">Asset Routing</text><text x="12" y="40" fill="#cbd5e1" font-size="10">3 Clean Tracks</text></g>
-          <g class="bp-node" data-key="git" transform="translate(240, 26)"><rect width="230" height="52" fill="#1e2436" stroke="#2888e8" stroke-width="2.5"/><text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">Track A: GitHub</text><text x="12" y="40" fill="#88c8ff" font-size="10" font-family="monospace">Admin · src/ · docs/ · RESTORE.md</text></g>
-          <g class="bp-node" data-key="drive" transform="translate(240, 114)"><rect width="230" height="52" fill="#1e2436" stroke="#f2b632" stroke-width="2.5"/><text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">Track B: Drive / iCloud</text><text x="12" y="40" fill="#fce4a0" font-size="10" font-family="monospace">assets/ · raw-data/ · .md vaults</text></g>
-          <g class="bp-node" data-key="local" transform="translate(240, 202)"><rect width="230" height="52" fill="#1e2436" stroke="#d82820" stroke-width="2.5"/><text x="12" y="23" fill="#fffdf7" font-size="12" font-weight="700">Local Only (No Cloud)</text><text x="12" y="40" fill="#fca5a5" font-size="10" font-family="monospace">.env secrets · .venv · SQLite DB</text></g>
-          <g class="bp-node" data-key="restore" transform="translate(580, 108)"><rect width="275" height="64" fill="#1e2436" stroke="#38d868" stroke-width="3"/><text x="14" y="26" fill="#fffdf7" font-size="12.5" font-weight="700">5-Min Machine Restore</text><text x="14" y="46" fill="#88f8a8" font-size="10" font-family="monospace">README.md + getpass + Symlinks</text></g>
+        <svg class="blueprint-svg" viewBox="0 0 920 296" fill="none">
+          <defs>
+            <marker id="en-bk-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#60a5fa"/>
+            </marker>
+            <marker id="en-bk-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#fbbf24"/>
+            </marker>
+            <marker id="en-bk-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#f87171"/>
+            </marker>
+          </defs>
+          <rect width="920" height="296" rx="8" fill="#020817"/>
+          <path d="M 164 148 L 194 148 L 194 62 L 220 62" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#en-bk-blue)"/>
+          <path d="M 164 148 L 220 148" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-bk-amber)"/>
+          <path d="M 164 148 L 194 148 L 194 234 L 220 234" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#en-bk-red)"/>
+
+          <path d="M 504 62 L 542 62 L 542 134 L 576 134" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#en-bk-blue)"/>
+          <path d="M 504 148 L 576 148" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#en-bk-amber)"/>
+          <path d="M 504 234 L 542 234 L 542 162 L 576 162" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#en-bk-red)"/>
+
+          <circle r="3.5" fill="#60a5fa"><animateMotion dur="3.1s" repeatCount="indefinite" path="M 94 148 L 194 148 L 194 62 L 542 62 L 542 134 L 580 134"/></circle>
+          <circle r="3.5" fill="#fbbf24"><animateMotion dur="3.4s" repeatCount="indefinite" begin="0.8s" path="M 94 148 L 580 148"/></circle>
+
+          <g class="bp-node" data-key="source" transform="translate(24, 120)">
+            <rect width="140" height="56" rx="6" fill="#071534" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <text x="14" y="25" fill="#f8fafc" font-size="12" font-weight="700">Asset Routing</text>
+            <text x="14" y="43" fill="#cbd5e1" font-size="10">3 Clean Tracks</text>
+          </g>
+          <g class="bp-node" data-key="git" transform="translate(224, 34)">
+            <rect width="280" height="56" rx="6" fill="#071534" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">Track A: GitHub</text>
+            <text x="16" y="43" fill="#93c5fd" font-size="10" font-family="monospace">Admin · src/ · docs/ · RESTORE.md</text>
+          </g>
+          <g class="bp-node" data-key="drive" transform="translate(224, 120)">
+            <rect width="280" height="56" rx="6" fill="#071534" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">Track B: Drive / iCloud</text>
+            <text x="16" y="43" fill="#fde68a" font-size="10" font-family="monospace">assets/ · raw-data/ · .md vaults</text>
+          </g>
+          <g class="bp-node" data-key="local" transform="translate(224, 206)">
+            <rect width="280" height="56" rx="6" fill="#071534" stroke="#f87171" stroke-width="1.5"/>
+            <text x="16" y="25" fill="#f8fafc" font-size="12" font-weight="700">Local Only (No Cloud)</text>
+            <text x="16" y="43" fill="#fca5a5" font-size="10" font-family="monospace">.env secrets · .venv · SQLite DB</text>
+          </g>
+          <g class="bp-node" data-key="restore" transform="translate(580, 112)">
+            <rect width="316" height="72" rx="6" fill="#0b1f4d" stroke="#34d399" stroke-width="1.8"/>
+            <text x="18" y="30" fill="#f8fafc" font-size="13" font-weight="700">5-Min Machine Restore</text>
+            <text x="18" y="50" fill="#6ee7b7" font-size="10.5" font-family="monospace">README.md + getpass + Symlinks</text>
+          </g>
         </svg>
       `
     }
