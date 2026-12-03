@@ -14,7 +14,7 @@
         <span>AI WORKFLOW BIOS</span>
       </a>
 
-      <nav class="header-nav" aria-label="主導覽">
+      <nav class="header-nav" id="header-nav" aria-label="主導覽">
         <a href="#top" data-goto="0">總覽</a>
         <a href="#philosophy" data-goto="1">原則</a>
         <a href="#admin" data-goto="2">Admin</a>
@@ -28,6 +28,7 @@
 
       <div class="header-right">
         <a href="./en.html" class="lang-switch" title="Switch to English">EN</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="切換導覽選單" aria-expanded="false" aria-controls="header-nav">☰</button>
       </div>
     </div>
   </header>
@@ -308,8 +309,15 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>[↑↓] 捲動瀏覽 · [Hover/Click] 檢視節點 · [EN/中文] 切換語系</span>
-      <span>MIT License · Admin + Memory OS + BrainOS</span>
+      <div class="footer-keys" aria-label="操作快捷提示">
+        <span class="footer-key"><kbd>[↑↓]</kbd> 捲動瀏覽</span>
+        <span class="footer-key"><kbd>[Hover/Tap]</kbd> 檢視節點</span>
+        <span class="footer-key"><kbd>[EN/中文]</kbd> 切換語系</span>
+      </div>
+      <div class="footer-meta">
+        <span>MIT License · Admin + Memory OS + BrainOS</span>
+        <a href="https://github.com/9373211u/agent-guild-handbook/tree/main" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
+      </div>
     </div>
   </footer>
 

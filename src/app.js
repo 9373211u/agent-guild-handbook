@@ -166,7 +166,7 @@ const TEMPLATES = [
 let activePillarId = PILLARS[0].id;
 let activeTemplateId = TEMPLATES[0].id;
 
-function renderPillars() {
+function renderPillars(scrollActiveTab = false) {
   const listEl = document.getElementById("pillar-list");
   const detailEl = document.getElementById("pillar-detail");
 
@@ -212,13 +212,14 @@ function renderPillars() {
   listEl.querySelectorAll(".pillar-item").forEach((btn) => {
     btn.addEventListener("click", () => {
       activePillarId = btn.dataset.id;
-      renderPillars();
+      renderPillars(true);
     });
   });
 
   const activeTab = listEl.querySelector(".pillar-item.is-active");
-  if (activeTab && activeTab.scrollIntoView && (window.innerWidth || 1200) <= 900) {
-    activeTab.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  if (scrollActiveTab && activeTab && listEl.scrollTo && (window.innerWidth || 1200) <= 900) {
+    const targetLeft = activeTab.offsetLeft - (listEl.clientWidth - activeTab.offsetWidth) / 2;
+    listEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }
 }
 
@@ -249,7 +250,7 @@ function setupPillarSwipe() {
       const idx = Math.max(0, PILLARS.findIndex((p) => p.id === activePillarId));
       const nextIdx = dx < 0 ? (idx + 1) % PILLARS.length : (idx - 1 + PILLARS.length) % PILLARS.length;
       activePillarId = PILLARS[nextIdx].id;
-      renderPillars();
+      renderPillars(true);
     },
     { passive: true }
   );
@@ -671,10 +672,46 @@ function setupNavigation() {
   const scenes = Array.from(document.querySelectorAll(".scene[data-scene]"));
   const navLinks = Array.from(document.querySelectorAll(".header-nav a[data-goto]"));
   const triggers = Array.from(document.querySelectorAll("[data-goto]"));
+  const navToggle = document.getElementById("nav-toggle");
+  const headerNav = document.getElementById("header-nav");
+
+  const setMenuOpen = (open) => {
+    if (!navToggle || !headerNav) return;
+    headerNav.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.textContent = open ? "✕" : "☰";
+  };
+
+  if (navToggle && headerNav) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = headerNav.classList.contains("is-open");
+      setMenuOpen(!isOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!headerNav.classList.contains("is-open")) return;
+      if (!e.target.closest(".site-header")) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && headerNav.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if ((window.innerWidth || 1200) > 900 && headerNav.classList.contains("is-open")) {
+        setMenuOpen(false);
+      }
+    });
+  }
 
   triggers.forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
+      setMenuOpen(false);
       const idx = parseInt(el.dataset.goto || "0", 10);
       const target = scenes[idx];
       if (target && target.scrollIntoView) {
