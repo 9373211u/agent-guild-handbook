@@ -3,186 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Workflow Handbook｜紅白機像素個人 AI 作業系統</title>
+  <title>AI Workflow Handbook｜個人 AI 作業系統架構</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Hyrule Overworld Multi-Layer Tilemap Parallax + Dynamic Sky -->
-  <div class="parallax-bg" aria-hidden="true">
-    <div class="sky-tint" id="sky-tint"></div>
-    <div class="px-layer px-far" data-speed="0.16" data-xspeed="-0.04">
-      <svg class="px-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
-        <defs>
-          <pattern id="sand-tile" width="32" height="32" patternUnits="userSpaceOnUse">
-            <rect width="32" height="32" fill="#f3dfa8"/>
-            <rect x="4" y="6" width="2" height="2" fill="#e0c67c"/>
-            <rect x="20" y="18" width="2" height="2" fill="#e0c67c"/>
-            <rect x="12" y="26" width="2" height="2" fill="#d4b464"/>
-            <rect x="26" y="8" width="2" height="2" fill="#fff2c8"/>
-          </pattern>
-        </defs>
-        <rect width="1200" height="720" fill="url(#sand-tile)" />
-        <!-- Pixel Clouds -->
-        <g fill="#fffdf7" opacity="0.75">
-          <rect x="110" y="70" width="64" height="16"/><rect x="126" y="54" width="32" height="16"/>
-          <rect x="520" y="110" width="80" height="16"/><rect x="540" y="94" width="40" height="16"/>
-          <rect x="920" y="60" width="64" height="16"/><rect x="936" y="44" width="32" height="16"/>
-        </g>
-        <!-- Distant Brick Dungeon Wall Silhouette -->
-        <g fill="#d8be7c" opacity="0.65">
-          <rect x="0" y="520" width="1200" height="200"/>
-          <rect x="60" y="470" width="96" height="50"/>
-          <rect x="320" y="490" width="128" height="30"/>
-          <rect x="760" y="460" width="112" height="60"/>
-          <rect x="1020" y="485" width="96" height="35"/>
-        </g>
-      </svg>
-      <!-- Flying 8-Bit Red/Gold Dragon cruising across the sky -->
-      <svg class="bg-dragon" width="96" height="72" viewBox="0 0 24 18" shape-rendering="crispEdges">
-        <g class="bg-dragon-wing">
-          <rect x="5" y="1" width="6" height="2" fill="#f2b632"/>
-          <rect x="4" y="3" width="8" height="3" fill="#e64833"/>
-          <rect x="6" y="4" width="4" height="2" fill="#fca5a5"/>
-        </g>
-        <!-- Body & Tail -->
-        <rect x="1" y="9" width="4" height="2" fill="#b91c1c"/>
-        <rect x="4" y="7" width="10" height="5" fill="#d82820"/>
-        <rect x="6" y="10" width="7" height="2" fill="#fce4a0"/>
-        <!-- Head, Horns & Fire -->
-        <rect x="13" y="4" width="2" height="2" fill="#fce4a0"/>
-        <rect x="14" y="6" width="6" height="4" fill="#e64833"/>
-        <rect x="17" y="7" width="1" height="1" fill="#fffdf7"/>
-        <rect x="20" y="8" width="3" height="2" fill="#fb923c" class="bg-dragon-fire"/>
-      </svg>
-    </div>
-
-    <div class="px-layer px-mid" data-speed="0.38" data-xspeed="0.06">
-      <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
-        <g transform="translate(56, 140) scale(3)">
-          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/>
-          <rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
-          <rect x="3" y="2" width="10" height="11" fill="#188838"/>
-          <rect x="2" y="4" width="12" height="7" fill="#188838"/>
-          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
-          <rect x="9" y="5" width="3" height="2" fill="#58d854"/>
-        </g>
-        <g transform="translate(1060, 220) scale(3)">
-          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/>
-          <rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
-          <rect x="3" y="2" width="10" height="11" fill="#188838"/>
-          <rect x="2" y="4" width="12" height="7" fill="#188838"/>
-          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
-        </g>
-        <g transform="translate(80, 560) scale(3)">
-          <rect x="2" y="2" width="12" height="12" fill="#683818"/>
-          <rect x="3" y="3" width="10" height="10" fill="#985828"/>
-          <rect x="4" y="4" width="4" height="3" fill="#c87838"/>
-          <rect x="9" y="8" width="3" height="3" fill="#c87838"/>
-        </g>
-        <g transform="translate(1040, 610) scale(3)">
-          <rect x="3" y="1" width="10" height="14" fill="#0c5020"/>
-          <rect x="1" y="3" width="14" height="10" fill="#0c5020"/>
-          <rect x="3" y="2" width="10" height="11" fill="#188838"/>
-          <rect x="4" y="3" width="4" height="3" fill="#58d854"/>
-        </g>
-        <!-- Flickering Pixel Torch on Left Dungeon Brick -->
-        <g transform="translate(96, 515) scale(3)" class="bg-torch">
-          <rect x="3" y="6" width="2" height="6" fill="#683818"/>
-          <rect x="2" y="2" width="4" height="4" fill="#e64833"/>
-          <rect x="3" y="1" width="2" height="3" fill="#f2b632"/>
-          <rect x="3" y="3" width="2" height="2" fill="#fffdf7"/>
-        </g>
-      </svg>
-
-      <!-- King Slime with Golden Crown (Bouncing with Squash & Stretch) -->
-      <svg class="bg-slime-king" width="84" height="84" viewBox="0 0 18 18" shape-rendering="crispEdges">
-        <!-- Golden 3-prong Crown -->
-        <rect x="5" y="1" width="2" height="2" fill="#f2b632"/>
-        <rect x="8" y="0" width="2" height="3" fill="#f2b632"/>
-        <rect x="11" y="1" width="2" height="2" fill="#f2b632"/>
-        <rect x="5" y="3" width="8" height="2" fill="#d86820"/>
-        <rect x="6" y="3" width="2" height="1" fill="#d82820"/>
-        <rect x="10" y="3" width="2" height="1" fill="#38d868"/>
-        <!-- Slime Body -->
-        <rect x="4" y="5" width="10" height="2" fill="#1d4ed8"/>
-        <rect x="2" y="7" width="14" height="7" fill="#2563eb"/>
-        <rect x="1" y="9" width="16" height="5" fill="#2563eb"/>
-        <rect x="2" y="14" width="14" height="2" fill="#1e3a8a"/>
-        <!-- Glossy Highlight -->
-        <rect x="4" y="7" width="3" height="2" fill="#93c5fd"/>
-        <!-- Cute King Eyes & Smile -->
-        <rect x="5" y="9" width="2" height="3" fill="#fffdf7"/>
-        <rect x="11" y="9" width="2" height="3" fill="#fffdf7"/>
-        <rect x="6" y="10" width="1" height="2" fill="#181818"/>
-        <rect x="11" y="10" width="1" height="2" fill="#181818"/>
-        <rect x="7" y="13" width="4" height="1" fill="#181818"/>
-      </svg>
-
-      <!-- Flapping Pixel Bat -->
-      <svg class="bg-bat" width="54" height="36" viewBox="0 0 18 12" shape-rendering="crispEdges">
-        <rect x="1" y="2" width="4" height="3" fill="#6b21a8"/>
-        <rect x="13" y="2" width="4" height="3" fill="#6b21a8"/>
-        <rect x="4" y="4" width="10" height="4" fill="#9333ea"/>
-        <rect x="7" y="3" width="4" height="5" fill="#581c87"/>
-        <rect x="7" y="5" width="1" height="1" fill="#f2b632"/>
-        <rect x="10" y="5" width="1" height="1" fill="#f2b632"/>
-      </svg>
-    </div>
-
-    <div class="px-layer px-near" data-speed="0.72" data-xspeed="-0.08">
-      <svg class="px-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
-        <!-- Fast Foreground Rupees, Spinning Coins & Potion -->
-        <g transform="translate(160, 260) scale(3)" class="bg-rupee">
-          <rect x="2" y="0" width="4" height="12" fill="#181818"/>
-          <rect x="1" y="2" width="6" height="8" fill="#181818"/>
-          <rect x="2" y="2" width="4" height="8" fill="#38d868"/>
-          <rect x="3" y="3" width="1" height="5" fill="#b8f8c8"/>
-        </g>
-        <g transform="translate(990, 380) scale(3)" class="bg-rupee-delay">
-          <rect x="2" y="0" width="4" height="12" fill="#181818"/>
-          <rect x="1" y="2" width="6" height="8" fill="#181818"/>
-          <rect x="2" y="2" width="4" height="8" fill="#2888e8"/>
-          <rect x="3" y="3" width="1" height="5" fill="#a8d8ff"/>
-        </g>
-        <!-- Red Health Potion -->
-        <g transform="translate(110, 440) scale(3)" class="bg-rupee">
-          <rect x="3" y="0" width="4" height="2" fill="#d86820"/>
-          <rect x="2" y="2" width="6" height="2" fill="#cbd5e1"/>
-          <rect x="1" y="4" width="8" height="6" fill="#d82820"/>
-          <rect x="2" y="5" width="2" height="3" fill="#ff9890"/>
-        </g>
-        <!-- Spinning Gold Coins -->
-        <g transform="translate(260, 120) scale(3)" class="bg-coin">
-          <rect x="2" y="0" width="4" height="10" fill="#181818"/>
-          <rect x="1" y="2" width="6" height="6" fill="#181818"/>
-          <rect x="2" y="1" width="4" height="8" fill="#f2b632"/>
-          <rect x="3" y="3" width="2" height="4" fill="#fffdf7"/>
-        </g>
-        <g transform="translate(940, 180) scale(3)" class="bg-coin-delay">
-          <rect x="2" y="0" width="4" height="10" fill="#181818"/>
-          <rect x="1" y="2" width="6" height="6" fill="#181818"/>
-          <rect x="2" y="1" width="4" height="8" fill="#f2b632"/>
-          <rect x="3" y="3" width="2" height="4" fill="#fffdf7"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <!-- Classic NES HUD Topbar -->
-  <header class="nes-hud">
-    <div class="container hud-inner">
-      <a href="#top" class="hud-brand">
-        <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="7" y="1" width="2" height="14" fill="#fce4a0"/>
-          <rect x="4" y="10" width="8" height="2" fill="#d86820"/>
-          <rect x="7" y="2" width="2" height="8" fill="#ffffff"/>
-        </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-goto="0">
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>AI WORKFLOW OS</span>
       </a>
 
-      <nav class="hud-nav" aria-label="主導覽">
+      <nav class="header-nav" aria-label="主導覽">
         <a href="#top" data-goto="0">總覽</a>
-        <a href="#philosophy" data-goto="1">巧思</a>
+        <a href="#philosophy" data-goto="1">原則</a>
         <a href="#admin" data-goto="2">Admin</a>
         <a href="#memory" data-goto="3">記憶</a>
         <a href="#workflow" data-goto="4">3A</a>
@@ -192,600 +26,300 @@
         <a href="#templates" data-goto="8">下載</a>
       </nav>
 
-      <div class="hud-right">
-        <span class="hud-hearts" aria-hidden="true">
-          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
-          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
-          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d82820"/><rect x="4" y="0" width="2" height="1" fill="#d82820"/><rect x="0" y="1" width="7" height="2" fill="#d82820"/><rect x="1" y="3" width="5" height="1" fill="#d82820"/><rect x="2" y="4" width="3" height="1" fill="#d82820"/><rect x="3" y="5" width="1" height="1" fill="#d82820"/><rect x="1" y="1" width="1" height="1" fill="#ff9890"/></svg>
-        </span>
+      <div class="header-right">
         <a href="./en.html" class="lang-switch" title="Switch to English">EN</a>
-      </div>
-    </div>
-    <div class="scroll-progress-wrap" aria-hidden="true">
-      <div class="scroll-progress-bar" id="scroll-progress"></div>
-      <div class="hud-walker" id="hud-walker">
-        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
-          <rect x="5" y="0" width="6" height="2" fill="#38b838"/>
-          <rect x="3" y="2" width="10" height="2" fill="#188838"/>
-          <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
-          <rect x="5" y="5" width="2" height="2" fill="#181818"/>
-          <rect x="9" y="5" width="2" height="2" fill="#181818"/>
-          <rect x="4" y="8" width="8" height="5" fill="#38b838"/>
-          <rect x="4" y="13" width="3" height="3" fill="#985828"/>
-          <rect x="9" y="13" width="3" height="3" fill="#985828"/>
-        </svg>
       </div>
     </div>
   </header>
 
   <main id="top" class="stage-viewport">
-    <section class="scene hero is-active" data-scene="0">
-      <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="nes-dialog-pill">
-          <span class="px-led" aria-hidden="true"></span>
-          <span id="live-ticker">SYS.READY :: Admin 正在同步規則與記憶</span>
-          <span class="px-cursor" aria-hidden="true">▌</span>
+    <section class="scene is-active" data-scene="0">
+      <div class="container hero-canvas">
+        <div class="hero-top">
+          <div class="hero-statement">
+            <h1>把零散的 AI 對話，整理成可複製的個人作業系統。</h1>
+            <p class="hero-sub">從規則總部、雙庫記憶到 3A 驗收流，解壓就能直接開工。</p>
+          </div>
+          <div class="hero-role">
+            <strong>Admin + Memory OS + BrainOS</strong>
+            <span>SSOT · Dual Memory · 3A</span>
+          </div>
         </div>
-        <h1>把零散的 AI 對話，變成會自己記筆記、照規矩走的個人作業系統</h1>
-        <p class="hero-desc">
-          這是一套可以整包帶走的實戰工作系統。用 <strong>Admin</strong> 當總部、<strong>Memory OS</strong> 記工程踩坑、<strong>BrainOS</strong> 存長期知識，再用 <strong>GitHub + Google Drive</strong> 雙軌備份，解壓就能直接開工。
-        </p>
-        <div class="hero-actions">
-          <button id="hero-download-btn" class="btn-primary" type="button">
-            <span class="dl-arrow" aria-hidden="true">▼</span>
-            <span>打包下載 Starter Kit (.zip)</span>
-          </button>
-          <a href="#philosophy" class="btn-secondary">往下滾動看系統</a>
-          <a href="https://github.com/9373211u/agent-guild-handbook/tree/main" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub ↗</a>
+
+        <div class="matrix-wrap">
+          <div class="matrix-grid is-3d" id="matrix-grid" aria-label="系統架構 3x3 索引矩陣">
+            <button class="matrix-tile" data-goto="0" type="button"><span class="tile-kicker">01 · OVERVIEW</span><span class="tile-title">系統總覽</span></button>
+            <button class="matrix-tile" data-goto="1" type="button"><span class="tile-kicker">02 · PRINCIPLES</span><span class="tile-title">三個核心原則</span></button>
+            <button class="matrix-tile" data-goto="2" type="button"><span class="tile-kicker">03 · ADMIN SSOT</span><span class="tile-title">設定總部</span></button>
+            <button class="matrix-tile" data-goto="3" type="button"><span class="tile-kicker">04 · MEMORY</span><span class="tile-title">Memory OS × BrainOS</span></button>
+            <button class="matrix-tile" data-goto="4" type="button"><span class="tile-kicker">05 · EXECUTION</span><span class="tile-title">3A 與大型專案節奏</span></button>
+            <button class="matrix-tile" data-goto="5" type="button"><span class="tile-kicker">06 · BLUEPRINTS</span><span class="tile-title">端到端系統圖解</span></button>
+            <button class="matrix-tile" data-goto="6" type="button"><span class="tile-kicker">07 · PILLARS</span><span class="tile-title">6 大支柱百科</span></button>
+            <button class="matrix-tile" data-goto="7" type="button"><span class="tile-kicker">08 · BACKUP</span><span class="tile-title">GitHub × Drive 備份</span></button>
+            <button class="matrix-tile" data-goto="8" type="button"><span class="tile-kicker">09 · STARTER KIT</span><span class="tile-title">打包下載與範本</span></button>
+          </div>
+          <div class="dim-toggle" role="group" aria-label="矩陣視角切換">
+            <button class="dim-btn" data-dim="2d" type="button">2D</button>
+            <button class="dim-btn is-active" data-dim="3d" type="button">3D</button>
+          </div>
         </div>
-        <div class="mode-bar" role="group" aria-label="閱讀視角切換">
-          <span class="mode-label">VIEW MODE:</span>
-          <button class="mode-btn is-active" data-mode="dual" type="button">雙軌並陳</button>
-          <button class="mode-btn" data-mode="plain" type="button">只看白話</button>
-          <button class="mode-btn" data-mode="tech" type="button">只看技術</button>
+
+        <div class="hero-bottom">
+          <div class="hero-status">
+            <span class="status-square" aria-hidden="true"></span>
+            <span>currently: Admin + Memory OS + BrainOS</span>
+            <div class="mode-bar" role="group" aria-label="閱讀視角切換">
+              <button class="mode-btn is-active" data-mode="dual" type="button">雙軌</button>
+              <button class="mode-btn" data-mode="plain" type="button">白話</button>
+              <button class="mode-btn" data-mode="tech" type="button">技術</button>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button id="hero-download-btn" class="btn-primary" type="button">下載 Starter Kit (.zip)</button>
+            <a href="https://github.com/9373211u/agent-guild-handbook/tree/main" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub ↗</a>
+          </div>
         </div>
-      </div>
-
-      <div class="hero-visual" aria-label="8-Bit AI 系統即時訊號流架構圖">
-        <div class="topology-header">
-          <span class="mono-meta">HYRULE-SYS :: LIVE TOPOLOGY</span>
-          <span class="mono-meta live-badge">■ 4 CHANNELS ACTIVE</span>
-        </div>
-        <svg class="topology-svg" viewBox="0 0 460 352" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <defs>
-            <pattern id="dungeon-floor" width="32" height="32" patternUnits="userSpaceOnUse">
-              <rect width="32" height="32" fill="#101828"/>
-              <rect x="1" y="1" width="14" height="14" fill="#162238"/>
-              <rect x="17" y="1" width="14" height="14" fill="#141e32"/>
-              <rect x="1" y="17" width="14" height="14" fill="#141e32"/>
-              <rect x="17" y="17" width="14" height="14" fill="#162238"/>
-            </pattern>
-          </defs>
-          <rect width="460" height="352" fill="url(#dungeon-floor)" />
-
-          <!-- Pixel Energy Tracks -->
-          <path d="M 230 78 L 230 134" stroke="#2d3c5c" stroke-width="4" />
-          <path d="M 230 190 L 230 218 L 92 218 L 92 250" stroke="#2d3c5c" stroke-width="4" />
-          <path d="M 230 190 L 230 250" stroke="#2d3c5c" stroke-width="4" />
-          <path d="M 230 190 L 230 218 L 368 218 L 368 250" stroke="#2d3c5c" stroke-width="4" />
-
-          <path class="flow-line" d="M 230 78 L 230 134" stroke="#d82820" stroke-width="3" />
-          <path class="flow-line" d="M 230 190 L 230 218 L 92 218 L 92 250" stroke="#38d868" stroke-width="3" />
-          <path class="flow-line" d="M 230 190 L 230 250" stroke="#2888e8" stroke-width="3" />
-          <path class="flow-line" d="M 230 190 L 230 218 L 368 218 L 368 250" stroke="#f2b632" stroke-width="3" />
-
-          <!-- Traveling Pixel Energy Orbs -->
-          <rect x="-4" y="-4" width="8" height="8" fill="#ff9890"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 230 78 L 230 134" /></rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#88f8a8"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 230 190 L 230 218 L 92 218 L 92 250" /></rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#88c8ff"><animateMotion dur="1.9s" repeatCount="indefinite" begin="0.5s" path="M 230 190 L 230 250" /></rect>
-          <rect x="-4" y="-4" width="8" height="8" fill="#fce4a0"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 230 190 L 230 218 L 368 218 L 368 250" /></rect>
-
-          <!-- Node 1: Admin SSOT (NES Dialog Box Style) -->
-          <g transform="translate(105, 18)" class="svg-node-bob">
-            <rect width="250" height="60" fill="#0c1020" stroke="#fce4a0" stroke-width="3" />
-            <rect x="4" y="4" width="242" height="52" fill="none" stroke="#d86820" stroke-width="1" />
-            <!-- 16x16 Hero Head Icon -->
-            <g transform="translate(14, 16) scale(1.8)">
-              <rect x="4" y="0" width="8" height="2" fill="#38b838"/>
-              <rect x="2" y="2" width="12" height="3" fill="#188838"/>
-              <rect x="3" y="5" width="10" height="6" fill="#fce4a0"/>
-              <rect x="5" y="6" width="2" height="3" fill="#181818"/>
-              <rect x="9" y="6" width="2" height="3" fill="#181818"/>
-              <rect x="2" y="6" width="1" height="3" fill="#d86820"/>
-              <rect x="13" y="6" width="1" height="3" fill="#d86820"/>
-              <rect x="4" y="11" width="8" height="4" fill="#38b838"/>
-            </g>
-            <text x="54" y="27" fill="#fffdf7" font-size="13" font-weight="700">Admin 設定總部（SSOT）</text>
-            <text x="54" y="45" fill="#fce4a0" font-size="11" font-family="ui-monospace, monospace">rules · skills · hooks · mcp</text>
-          </g>
-
-          <!-- Node 2: Runtime -->
-          <g transform="translate(120, 134)">
-            <rect width="220" height="56" fill="#0c1020" stroke="#38d868" stroke-width="3" />
-            <rect x="14" y="22" width="10" height="10" fill="#38d868" class="node-pulse" />
-            <text x="34" y="25" fill="#fffdf7" font-size="13" font-weight="700">AI 執行層（Runtime）</text>
-            <text x="34" y="43" fill="#88f8a8" font-size="11" font-family="ui-monospace, monospace">Antigravity · Claude Code</text>
-          </g>
-
-          <!-- Node 3a: Memory OS -->
-          <g transform="translate(16, 250)">
-            <rect width="152" height="72" fill="#0c1020" stroke="#38d868" stroke-width="3" />
-            <text x="14" y="26" fill="#fffdf7" font-size="13" font-weight="700">Memory OS</text>
-            <text x="14" y="44" fill="#cbd5e1" font-size="11">工程除錯與決策</text>
-            <text x="14" y="61" fill="#38d868" font-size="10.5" font-family="ui-monospace, monospace">query_memory</text>
-          </g>
-
-          <!-- Node 3b: Projects -->
-          <g transform="translate(178, 250)">
-            <rect width="104" height="72" fill="#0c1020" stroke="#2888e8" stroke-width="3" />
-            <text x="12" y="26" fill="#fffdf7" font-size="13" font-weight="700">各專案</text>
-            <text x="12" y="44" fill="#cbd5e1" font-size="11">3A 開發流</text>
-            <text x="12" y="61" fill="#88c8ff" font-size="10.5" font-family="ui-monospace, monospace">AGENTS.md</text>
-          </g>
-
-          <!-- Node 3c: BrainOS -->
-          <g transform="translate(292, 250)">
-            <rect width="152" height="72" fill="#0c1020" stroke="#f2b632" stroke-width="3" />
-            <text x="14" y="26" fill="#fffdf7" font-size="13" font-weight="700">BrainOS</text>
-            <text x="14" y="44" fill="#cbd5e1" font-size="11">長期知識圖譜</text>
-            <text x="14" y="61" fill="#fce4a0" font-size="10.5" font-family="ui-monospace, monospace">query_brain</text>
-          </g>
-        </svg>
-      </div>
       </div>
     </section>
 
     <section id="philosophy" class="scene" data-scene="1">
       <div class="container">
-      <div class="section-head">
-        <h2>01 / 三個核心設計巧思：為什麼 AI 越用越聽話</h2>
-        <p>用紅白機精靈動畫演繹這套系統如何解決 AI 常見的失控毛病。</p>
-      </div>
-
-      <div class="three-col-grid">
-        <div class="tactile-card" data-parallax="0.02">
-          <div class="mini-stage dungeon-stage" aria-hidden="true">
-            <div class="pixel-scene">
-              <!-- Detailed 16x16 Green-Tunic Hero Sprite -->
-              <svg class="px-sprite hero-sprint" width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <rect x="5" y="0" width="6" height="2" fill="#38b838"/>
-                <rect x="3" y="2" width="10" height="2" fill="#188838"/>
-                <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
-                <rect x="5" y="5" width="2" height="2" fill="#181818"/>
-                <rect x="9" y="5" width="2" height="2" fill="#181818"/>
-                <rect x="3" y="5" width="1" height="2" fill="#d86820"/>
-                <rect x="12" y="5" width="1" height="2" fill="#d86820"/>
-                <rect x="4" y="8" width="8" height="4" fill="#38b838"/>
-                <rect x="4" y="10" width="8" height="1" fill="#d86820"/>
-                <rect x="1" y="8" width="3" height="3" fill="#fce4a0"/>
-                <rect x="12" y="7" width="3" height="4" fill="#2888e8"/>
-                <rect x="13" y="8" width="1" height="2" fill="#fce4a0"/>
-                <rect x="4" y="12" width="3" height="3" fill="#985828"/>
-                <rect x="9" y="12" width="3" height="3" fill="#985828"/>
-              </svg>
-              <div class="diet-bar">
-                <div class="diet-fill"></div>
-              </div>
-            </div>
-            <span class="stage-caption">輕裝上陣 :: 砍掉冗長規則才跑得快 (24 KB)</span>
-          </div>
-          <span class="mono-tag tag-coral">巧思 01 · 技能可攜與減法</span>
-          <h3>投資「技能卡」，規則定期減肥</h3>
-          <p class="plain-text">把模型當晶片、AI 軟體當作業系統，真正能帶走的是標準化技能模組（Skills）。規則太肥反而會綁死 AI，所以要定期瘦身、砍掉廢話。</p>
-          <p class="tech-text">單一通用 Agent 底座搭配可攜帶 <code>SKILL.md</code>，以 <code>check_rule_budget.py</code> 控管 24 KB 上限，避免殘害效應（Hobbling）。</p>
+        <div class="section-head">
+          <h2>01 / 三個核心設計原則</h2>
+          <p>不依賴堆疊冗長提示詞，而是透過結構、規格與確定性檢查維持穩定產出。</p>
         </div>
-
-        <div class="tactile-card" data-parallax="-0.02">
-          <div class="mini-stage dungeon-stage" aria-hidden="true">
-            <div class="pixel-scene">
-              <!-- Detailed 16x16 Hero holding Blueprint Scroll -->
-              <svg class="px-sprite hero-step" width="38" height="38" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <rect x="5" y="0" width="6" height="2" fill="#f2b632"/>
-                <rect x="3" y="2" width="10" height="2" fill="#d86820"/>
-                <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
-                <rect x="5" y="5" width="2" height="2" fill="#181818"/>
-                <rect x="9" y="5" width="2" height="2" fill="#181818"/>
-                <rect x="4" y="8" width="8" height="4" fill="#188838"/>
-                <rect x="11" y="6" width="4" height="5" fill="#fffdf7"/>
-                <rect x="12" y="7" width="2" height="1" fill="#2888e8"/>
-                <rect x="12" y="9" width="2" height="1" fill="#d82820"/>
-                <rect x="4" y="12" width="3" height="3" fill="#683818"/>
-                <rect x="9" y="12" width="3" height="3" fill="#683818"/>
-              </svg>
-              <div class="blocks-align">
-                <span class="blk b1">WHAT</span>
-                <span class="blk b2">WHY</span>
-                <span class="blk b3">HOW</span>
-              </div>
-            </div>
-            <span class="stage-caption">先看地圖再鋪路 :: 規格對齊才出發</span>
+        <div class="three-col-grid">
+          <div class="card">
+            <span class="mono-tag">原則 01 · 技能可攜與減法</span>
+            <h3>投資「技能模組」，規則定期減肥</h3>
+            <p class="plain-text">把模型當晶片、AI 軟體當作業系統，真正能跨平台帶走的是標準化技能（Skills）。規則太肥反而會綁死 AI，必須定期瘦身。</p>
+            <p class="tech-text">單一通用 Agent 底座搭配可攜帶 <code>SKILL.md</code>，以 <code>check_rule_budget.py</code> 控管 24 KB 上限，避免殘害效應（Hobbling）。</p>
           </div>
-          <span class="mono-tag tag-amber">巧思 02 · 規格驅動開發</span>
-          <h3>先講清楚「做什麼」，再談「怎麼做」</h3>
-          <p class="plain-text">告別想到哪寫到哪的隨性對話。先立好全域紅線，動手前先把目標與驗收畫面對齊，最後才拆解步驟實作。</p>
-          <p class="tech-text">實作 What/Why 與 How 分離：<code>GEMINI.md</code> 守住邊界，<code>skill-plan</code> 鎖定 1–3 檔規格，<code>skill-exec</code> 才動手。</p>
-        </div>
-
-        <div class="tactile-card" data-parallax="0.02">
-          <div class="mini-stage dungeon-stage" aria-hidden="true">
-            <div class="shield-lane">
-              <!-- Detailed 16x16 Hero with Mirror Shield -->
-              <svg class="px-sprite" width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <rect x="4" y="0" width="6" height="2" fill="#38b838"/>
-                <rect x="2" y="2" width="9" height="2" fill="#188838"/>
-                <rect x="3" y="4" width="7" height="4" fill="#fce4a0"/>
-                <rect x="5" y="5" width="1" height="2" fill="#181818"/>
-                <rect x="8" y="5" width="1" height="2" fill="#181818"/>
-                <rect x="3" y="8" width="7" height="4" fill="#38b838"/>
-                <!-- Large Shield -->
-                <rect x="10" y="5" width="5" height="8" fill="#2888e8"/>
-                <rect x="11" y="6" width="3" height="6" fill="#fce4a0"/>
-                <rect x="12" y="7" width="1" height="4" fill="#d82820"/>
-                <rect x="3" y="12" width="3" height="3" fill="#985828"/>
-                <rect x="7" y="12" width="3" height="3" fill="#985828"/>
-              </svg>
-              <span class="hook-gate">[HOOK 盾]</span>
-              <span class="fireball" title="Bug 火球"></span>
-              <!-- Detailed 16x16 NES Dragon (Aquamentus style) -->
-              <svg class="px-sprite dragon-bob" width="38" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                <rect x="5" y="0" width="2" height="2" fill="#fce4a0"/>
-                <rect x="8" y="1" width="2" height="1" fill="#fce4a0"/>
-                <rect x="3" y="2" width="7" height="4" fill="#188838"/>
-                <rect x="4" y="3" width="2" height="2" fill="#fffdf7"/>
-                <rect x="4" y="4" width="1" height="1" fill="#d82820"/>
-                <rect x="0" y="4" width="3" height="2" fill="#d82820"/>
-                <rect x="9" y="2" width="6" height="4" fill="#38d868"/>
-                <rect x="11" y="1" width="4" height="2" fill="#fce4a0"/>
-                <rect x="4" y="6" width="9" height="6" fill="#0c5020"/>
-                <rect x="5" y="7" width="5" height="4" fill="#38b838"/>
-                <rect x="13" y="9" width="3" height="2" fill="#188838"/>
-                <rect x="4" y="12" width="3" height="3" fill="#0c5020"/>
-                <rect x="10" y="12" width="3" height="3" fill="#0c5020"/>
-              </svg>
-            </div>
-            <span class="stage-caption">舉起 HOOK 大盾彈飛噴火龍 :: 錯誤進不來</span>
+          <div class="card">
+            <span class="mono-tag tag-amber">原則 02 · 規格驅動開發</span>
+            <h3>先講清楚「做什麼」，再談「怎麼做」</h3>
+            <p class="plain-text">告別想到哪寫到哪的隨性對話。先立好全域紅線，動手前先把目標與驗收標準對齊，最後才拆解步驟實作。</p>
+            <p class="tech-text">實作 What/Why 與 How 分離：<code>GEMINI.md</code> 守住邊界，<code>skill-plan</code> 鎖定 1–3 檔規格，<code>skill-exec</code> 才動手。</p>
           </div>
-          <span class="mono-tag tag-mint">巧思 03 · 確定性信任金字塔</span>
-          <h3>用自動檢查程式，取代口頭叮嚀</h3>
-          <p class="plain-text">在規則裡寫十遍「拜託不要亂改」不如寫一支檢查程式直接擋下來。資料夾乾淨、檢查自動化，把力氣花在驗收而不是重寫。</p>
-          <p class="tech-text">確定性優先：目錄隔離與 <code>hooks/guard_3a.py</code>、<code>check_trad_chinese.py</code>、獨立 <code>skill-verify</code> 把關。</p>
+          <div class="card">
+            <span class="mono-tag tag-ok">原則 03 · 確定性信任金字塔</span>
+            <h3>用自動檢查程式，取代口頭叮嚀</h3>
+            <p class="plain-text">在規則裡寫十遍「請不要亂改」不如寫一支檢查程式直接擋下來。資料夾乾淨、檢查自動化，把重心放在驗證。</p>
+            <p class="tech-text">確定性優先：目錄隔離與 <code>hooks/guard_3a.py</code>、<code>check_trad_chinese.py</code>、獨立 <code>skill-verify</code> 把關。</p>
+          </div>
         </div>
-      </div>
       </div>
     </section>
 
     <section id="admin" class="scene" data-scene="2">
       <div class="container">
-      <div class="section-head">
-        <h2>02 / 核心一：設定總部 Admin（SSOT 指揮中心）</h2>
-        <p>所有規則、技能、把關腳本、記憶引擎與服務清單都集中於 <code>~/AgentProjects/Admin</code>，透過符號連結同步出去。</p>
-      </div>
-
-      <div class="subflow" aria-label="Admin 細部運作流程">
-        <span class="sf-node">修改 Admin 正本</span>
-        <span class="sf-arrow">→</span>
-        <span class="sf-node">Symlink 同步全工具</span>
-        <span class="sf-arrow">→</span>
-        <span class="sf-node">Hooks 自動把關</span>
-        <span class="sf-arrow">→</span>
-        <span class="sf-node sf-ok">check_rule_budget 守住 24 KB</span>
-      </div>
-
-      <div class="two-col-grid">
-        <div class="tactile-card">
-          <div class="card-top-row">
-            <span class="mono-tag tag-coral">global/ · projects/</span>
-            <span class="anim-badge anim-sync" aria-hidden="true">[&lt;-&gt;] SYMLINK</span>
-          </div>
-          <h3>規則正本中心</h3>
-          <p class="plain-text">把 Antigravity（<code>GEMINI.md</code>）、Claude Code（<code>CLAUDE.md</code>）與各專案規範集中在總部，改一次全部工具同步。</p>
-          <p class="tech-text">透過 Symlink 映射至 <code>~/.gemini/GEMINI.md</code> 與 <code>~/.claude/CLAUDE.md</code>，搭配 <code>RESTORE.md</code> 完成新機還原。</p>
+        <div class="section-head">
+          <h2>02 / 核心一：設定總部 Admin（SSOT）</h2>
+          <p>所有規則、技能、把關腳本、記憶引擎與服務清單集中於 <code>~/AgentProjects/Admin</code>，透過符號連結同步至各工具。</p>
         </div>
-        <div class="tactile-card">
-          <div class="card-top-row">
+        <div class="subflow" aria-label="Admin 細部運作流程">
+          <span class="sf-node">修改 Admin 正本</span><span class="sf-arrow">→</span>
+          <span class="sf-node">Symlink 同步全工具</span><span class="sf-arrow">→</span>
+          <span class="sf-node">Hooks 自動把關</span><span class="sf-arrow">→</span>
+          <span class="sf-node sf-ok">check_rule_budget 守住 24 KB</span>
+        </div>
+        <div class="two-col-grid">
+          <div class="card">
+            <span class="mono-tag">global/ · projects/</span>
+            <h3>規則正本中心</h3>
+            <p class="plain-text">把 Antigravity（<code>GEMINI.md</code>）、Claude Code（<code>CLAUDE.md</code>）與各專案規範集中在總部，改一次全部工具同步。</p>
+            <p class="tech-text">透過 Symlink 映射至 <code>~/.gemini/GEMINI.md</code> 與 <code>~/.claude/CLAUDE.md</code>，搭配 <code>RESTORE.md</code> 完成新機還原。</p>
+          </div>
+          <div class="card">
             <span class="mono-tag tag-amber">custom/ · external/</span>
-            <span class="anim-badge anim-flip" aria-hidden="true">[###] SKILLS</span>
+            <h3>技能模組倉庫（Skills）</h3>
+            <p class="plain-text">自製工作流程放 <code>custom/</code>，社群引入技能放 <code>external/</code>，兩邊分家避免更新覆蓋。</p>
+            <p class="tech-text">維持單一來源並以 Symlink 連結至各工具讀取路徑，確保所有 Agent 遵循一致的流程定義。</p>
           </div>
-          <h3>技能模組倉庫（Skills）</h3>
-          <p class="plain-text">自製工作流程放 <code>custom/</code>，社群引入技能放 <code>external/</code>，兩邊分家避免更新覆蓋。</p>
-          <p class="tech-text">維持單一來源並以 Symlink 連結至各工具讀取路徑，確保所有 Agent 遵循一致的流程定義。</p>
-        </div>
-        <div class="tactile-card">
-          <div class="card-top-row">
-            <span class="mono-tag tag-mint">mcp/ · hooks/</span>
-            <span class="anim-badge anim-scan" aria-hidden="true">[|&gt;] HOOK SCAN</span>
+          <div class="card">
+            <span class="mono-tag tag-ok">mcp/ · hooks/</span>
+            <h3>安全範本與自動把關</h3>
+            <p class="plain-text">外掛設定只保留佔位符不存真實密碼；同時用自動檢查程式盯緊繁體中文輸出與開發流程。</p>
+            <p class="tech-text"><code>mcp.template.json</code> 僅存 <code>${ENV_VAR}</code> 佔位符；<code>hooks/guard_3a.py</code> 與 <code>check_trad_chinese.py</code> 執行確定性檢查。</p>
           </div>
-          <h3>安全範本與自動把關</h3>
-          <p class="plain-text">外掛設定只保留空格子不存真實密碼；同時用自動檢查程式盯緊繁體中文輸出與開發流程。</p>
-          <p class="tech-text"><code>mcp.template.json</code> 僅存 <code>${ENV_VAR}</code> 佔位符；<code>hooks/guard_3a.py</code> 與 <code>check_trad_chinese.py</code> 執行確定性檢查。</p>
-        </div>
-        <div class="tactile-card">
-          <div class="card-top-row">
-            <span class="mono-tag tag-blue">scripts/ · services/</span>
-            <span class="anim-badge anim-toggle" aria-hidden="true">[ON/OFF] CONSOLE</span>
+          <div class="card">
+            <span class="mono-tag">scripts/ · services/</span>
+            <h3>共用引擎與服務總控台</h3>
+            <p class="plain-text">Memory OS 與 BrainOS 的共用搜尋引擎、規則容量檢查，以及「按需啟停」的本機服務總控台都在這。</p>
+            <p class="tech-text">包含 <code>memory_engine/</code>、<code>check_rule_budget.py</code>、<code>check_hygiene.py</code> 與 <code>services/control_server.py</code>。</p>
           </div>
-          <h3>共用引擎與服務總控台</h3>
-          <p class="plain-text">Memory OS 與 BrainOS 的共用搜尋引擎、規則容量檢查，以及「要用才開」的本機服務總控台都在這。</p>
-          <p class="tech-text">包含 <code>memory_engine/</code>、<code>check_rule_budget.py</code>、<code>check_hygiene.py</code> 與 <code>services/control_server.py</code>。</p>
         </div>
-      </div>
       </div>
     </section>
 
     <section id="memory" class="scene" data-scene="3">
       <div class="container">
-      <div class="section-head">
-        <h2>03 / 核心二與三：Memory OS × BrainOS 雙庫記憶引擎</h2>
-        <p>共用同一套搜尋引擎，卻分成兩本筆記本：純 <code>.md</code> 筆記飛上雲端同步，SQLite 索引穩穩鎖在本機。</p>
-      </div>
-
-      <div class="memory-bridge" aria-hidden="true">
-        <span class="bridge-label">.md 飛鴿傳書 -&gt; 雲端</span>
-        <div class="bridge-track">
-          <span class="bridge-packet pkt-1">note.md</span>
-          <span class="bridge-packet pkt-2">insight.md</span>
+        <div class="section-head">
+          <h2>03 / 核心二與三：Memory OS × BrainOS 雙庫記憶引擎</h2>
+          <p>共用同一套混合搜尋引擎，純 <code>.md</code> 筆記走雲端同步，SQLite 索引留在本機避免多機鎖死。</p>
         </div>
-        <span class="bridge-label lock-badge">[LOCK] SQLite 寶箱鎖在本機</span>
-      </div>
-
-      <div class="two-col-grid">
-        <div class="tactile-card">
-          <span class="mono-tag tag-mint">Memory OS · 工程動態記憶</span>
-          <h3>記錄專案除錯、環境踩坑與架構決策</h3>
-          <div class="subflow" aria-label="Memory OS 細部運作流程">
-            <span class="sf-node">除錯前 query_memory</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">BM25 + Ollama 搜尋</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">save_memory 存 .md</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node sf-ok">慣例升格回規範</span>
+        <div class="two-col-grid">
+          <div class="card">
+            <span class="mono-tag tag-ok">Memory OS · 工程動態記憶</span>
+            <h3>記錄專案除錯、環境踩坑與架構決策</h3>
+            <div class="subflow">
+              <span class="sf-node">除錯前 query_memory</span><span class="sf-arrow">→</span>
+              <span class="sf-node">BM25 + Ollama 搜尋</span><span class="sf-arrow">→</span>
+              <span class="sf-node">save_memory 存 .md</span><span class="sf-arrow">→</span>
+              <span class="sf-node sf-ok">慣例升格回規範</span>
+            </div>
+            <p class="plain-text">分為 <code>global/</code> 與 <code>projects/&lt;專案&gt;/</code> 兩層目錄，除錯前先查詢、解完問題後寫回精簡結論；若成為固定慣例則升格回規範檔。</p>
+            <p class="tech-text">MCP 實例 <code>memory-os</code>（<code>--mode memory</code>），提供 <code>query_memory</code> / <code>read_memory</code> / <code>save_memory</code>，索引存於 <code>~/.local/share/memory-os/index</code>。</p>
           </div>
-          <p class="plain-text">分為 <code>global/</code> 與 <code>projects/&lt;專案&gt;/</code> 兩層目錄，除錯前先查詢、解完問題後寫回精簡結論；若成為固定慣例則升格回規範檔。</p>
-          <p class="tech-text">MCP 實例 <code>memory-os</code>（<code>--mode memory</code>），提供 <code>query_memory</code> / <code>read_memory</code> / <code>save_memory</code>，索引存於 <code>~/.local/share/memory-os/index</code>。</p>
-        </div>
-        <div class="tactile-card">
-          <span class="mono-tag tag-amber">BrainOS · 個人知識圖譜（k-graph-os）</span>
-          <h3>記錄長期研究、方法論與跨領域洞察</h3>
-          <div class="subflow" aria-label="BrainOS 細部運作流程">
-            <span class="sf-node">跨領域 query_brain</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">read_node 讀圖譜</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">僅作背景參考</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node sf-ok">save_insight 沉澱</span>
+          <div class="card">
+            <span class="mono-tag tag-amber">BrainOS · 個人知識圖譜（k-graph-os）</span>
+            <h3>記錄長期研究、方法論與跨領域洞察</h3>
+            <div class="subflow">
+              <span class="sf-node">跨領域 query_brain</span><span class="sf-arrow">→</span>
+              <span class="sf-node">read_node 讀圖譜</span><span class="sf-arrow">→</span>
+              <span class="sf-node">僅作背景參考</span><span class="sf-arrow">→</span>
+              <span class="sf-node sf-ok">save_insight 沉澱</span>
+            </div>
+            <p class="plain-text">直接串接 Obsidian Vault，讓 AI 在需要背景脈絡時查閱長期知識庫，並可將值得沉澱的洞察寫回圖譜。</p>
+            <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
           </div>
-          <p class="plain-text">直接串接 Obsidian Vault，讓 AI 在需要背景脈絡時查閱長期知識庫，並可將值得沉澱的洞察寫回圖譜。</p>
-          <p class="tech-text">MCP 實例 <code>k-graph-os</code>（<code>--mode brain</code>），提供 <code>query_brain</code> / <code>read_node</code> / <code>save_insight</code>，索引存於 <code>~/.local/share/brain-os/index</code>。</p>
         </div>
-      </div>
       </div>
     </section>
 
     <section id="workflow" class="scene" data-scene="4">
       <div class="container">
-      <div class="section-head">
-        <h2>04 / 實戰執行：3A 微型開發流（主流線 + 細部流程圖）</h2>
-        <p>每次修改只鎖定 1 至 3 個檔案，綠衣勇者巡迴檢查「對齊範圍 → 隔離實作 → 獨立驗收」。</p>
-      </div>
-
-      <div class="pipeline-runner" aria-hidden="true">
-        <div class="runner-lane">
-          <svg class="px-sprite runner-hero" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
-            <rect x="5" y="0" width="6" height="2" fill="#38b838"/>
-            <rect x="3" y="2" width="10" height="2" fill="#188838"/>
-            <rect x="4" y="4" width="8" height="4" fill="#fce4a0"/>
-            <rect x="5" y="5" width="2" height="2" fill="#181818"/>
-            <rect x="9" y="5" width="2" height="2" fill="#181818"/>
-            <rect x="4" y="8" width="8" height="4" fill="#38b838"/>
-            <rect x="12" y="6" width="3" height="2" fill="#fce4a0"/>
-            <rect x="13" y="3" width="2" height="5" fill="#ffffff"/>
-            <rect x="4" y="12" width="3" height="3" fill="#985828"/>
-            <rect x="9" y="12" width="3" height="3" fill="#985828"/>
-          </svg>
+        <div class="section-head">
+          <h2>04 / 實戰執行：3A 微型開發流與大型專案節奏</h2>
+          <p>小型任務鎖定 1 至 3 個檔案快速迭代；大型產品先立總藍圖與溝通合約，再拆小票並行開發。</p>
         </div>
-        <span class="runner-caption">QUEST LOG :: 偵察鎖定 (Plan) → 揮劍測試 / 3 次停損 (Exec) → 舉旗過關 (Verify)</span>
-      </div>
-
-      <div class="pipeline-grid">
-        <div class="pipeline-track" aria-hidden="true">
-          <div class="pipeline-train"></div>
-        </div>
-        <div class="tactile-card step-card">
-          <span class="mono-tag tag-coral">01 · Plan</span>
-          <h3>鎖定微範圍與驗收條件</h3>
-          <div class="subflow" aria-label="Plan 細部流程">
-            <span class="sf-node">鎖定 1–3 檔</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">寫驗收條件</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">列測試指令</span>
+        <div class="three-col-grid">
+          <div class="card">
+            <span class="mono-tag">01 · Plan</span>
+            <h3>鎖定微範圍與驗收條件</h3>
+            <div class="subflow"><span class="sf-node">鎖定 1–3 檔</span><span class="sf-arrow">→</span><span class="sf-node">寫驗收條件</span><span class="sf-arrow">→</span><span class="sf-node">列測試指令</span></div>
+            <p class="plain-text">動手前先講清楚只改哪幾個檔案、完成後要看到什麼結果，雙方對齊才開始。</p>
+            <p class="tech-text">產出 Given / When / Then 驗收案例與驗證指令，禁止直接進入無邊界修改。</p>
           </div>
-          <p class="plain-text">動手前先講清楚只改哪幾個檔案、完成後要看到什麼結果，雙方對齊才開始。</p>
-          <p class="tech-text">產出 Given / When / Then 驗收案例與驗證指令，禁止直接進入無邊界修改。</p>
-        </div>
-        <div class="tactile-card step-card">
-          <span class="mono-tag tag-amber">02 · Exec</span>
-          <h3>隔離實作與三振停損</h3>
-          <div class="subflow" aria-label="Exec 細部流程">
-            <span class="sf-node">先寫測試 Red</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">實作通過 Green</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node sf-warn">3 次未過停損</span>
+          <div class="card">
+            <span class="mono-tag tag-amber">02 · Exec</span>
+            <h3>隔離實作與三振停損</h3>
+            <div class="subflow"><span class="sf-node">先寫測試 Red</span><span class="sf-arrow">→</span><span class="sf-node">實作通過 Green</span><span class="sf-arrow">→</span><span class="sf-node sf-warn">3 次未過停損</span></div>
+            <p class="plain-text">專心完成程式與測試；同一個錯誤連修 3 次仍未通過就立刻停手回報，避免越改越亂。</p>
+            <p class="tech-text">單一上下文執行 TDD（Red → Green），超出範圍或達 3-strike 即觸發停損。</p>
           </div>
-          <p class="plain-text">專心完成程式與測試；同一個錯誤連修 3 次仍未通過就立刻停手回報，避免越改越亂。</p>
-          <p class="tech-text">單一上下文執行 TDD（Red → Green），超出範圍或達 3-strike 即觸發停損。</p>
-        </div>
-        <div class="tactile-card step-card">
-          <span class="mono-tag tag-mint">03 · Verify</span>
-          <h3>獨立檢查與結果回報</h3>
-          <div class="subflow" aria-label="Verify 細部流程">
-            <span class="sf-node">乾淨視角接手</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node">跑測試 + Hook</span>
-            <span class="sf-arrow">→</span>
-            <span class="sf-node sf-ok">全過才回報</span>
+          <div class="card">
+            <span class="mono-tag tag-ok">03 · Verify</span>
+            <h3>獨立檢查與結果回報</h3>
+            <div class="subflow"><span class="sf-node">乾淨視角接手</span><span class="sf-arrow">→</span><span class="sf-node">跑測試 + Hook</span><span class="sf-arrow">→</span><span class="sf-node sf-ok">全過才回報</span></div>
+            <p class="plain-text">換由乾淨的檢查視角跑完測試，確認沒有跳過或放寬條件，再交由使用者確認。</p>
+            <p class="tech-text">獨立 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
           </div>
-          <p class="plain-text">換由乾淨的檢查視角跑完測試，確認沒有跳過或放寬條件，再交由使用者確認。</p>
-          <p class="tech-text">獨立 Subagent 執行確定性測試與 Hook 靜態檢查，全數通過才回報完成。</p>
         </div>
-      </div>
-
-      <div class="tactile-card large-project-box">
-        <div class="card-top-row">
-          <span class="mono-tag tag-blue">大型產品開發節奏 · 大藍圖 ＋ 溝通合約 ＋ 小施工單</span>
-          <span class="anim-badge anim-sync" aria-hidden="true">[BLUEPRINT] 合約先行</span>
+        <div class="card large-project-box">
+          <span class="mono-tag">大型產品開發節奏 · 大藍圖 ＋ 溝通合約 ＋ 小施工單</span>
+          <h3>遇到大型專案怎麼做：先畫總藍圖、鎖定溝通合約，再拆 3A 小施工單</h3>
+          <div class="subflow">
+            <span class="sf-node">1. 輕量總藍圖 (blueprint.md)</span><span class="sf-arrow">→</span>
+            <span class="sf-node">2. 首票鎖溝通合約 (API/型別)</span><span class="sf-arrow">→</span>
+            <span class="sf-node">3. Milestone 拆 3A + worktree</span><span class="sf-arrow">→</span>
+            <span class="sf-node sf-ok">Verify 查藍圖無漂移</span>
+          </div>
+          <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖。</p>
+          <p class="tech-text"><code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）：產出 <code>docs/blueprint.md</code>（複合產品拆 <code>docs/blueprints/*.md</code>）→ 第一張 3A 票先鎖定模組間 API/Schema 合約 → 各模組拆微票並以 <code>git worktree</code> 並行 → <code>skill-verify</code> 驗收時同步比對有無偏離藍圖。</p>
         </div>
-        <h3>遇到大型專案怎麼做：先畫總藍圖、鎖定溝通合約，再拆 3A 小施工單</h3>
-        <div class="subflow" aria-label="大型專案 3 步流程">
-          <span class="sf-node">1. 輕量總藍圖 (blueprint.md)</span>
-          <span class="sf-arrow">→</span>
-          <span class="sf-node">2. 首票鎖溝通合約 (API/型別)</span>
-          <span class="sf-arrow">→</span>
-          <span class="sf-node">3. Milestone 拆 3A + worktree</span>
-          <span class="sf-arrow">→</span>
-          <span class="sf-node sf-ok">Verify 查藍圖無漂移</span>
-        </div>
-        <p class="plain-text">就像蓋大樓先決定「每層樓水管電線接頭規格（溝通合約）」，接頭統一後，水電工跟木工才能各自照小張施工單（3A）用獨立工作區同時開工，最後檢查也不會偏離藍圖。</p>
-        <p class="tech-text"><code>skill-plan</code> Scale Gate（≥ 2 模組或 &gt; 3 票）：產出 <code>docs/blueprint.md</code>（複合產品拆 <code>docs/blueprints/*.md</code>）→ 第一張 3A 票先鎖定模組間 API/Schema 合約 → 各模組拆微票並以 <code>git worktree</code> 並行 → <code>skill-verify</code> 驗收時同步比對有無偏離藍圖。</p>
-      </div>
       </div>
     </section>
 
     <section id="blueprint" class="scene" data-scene="5">
       <div class="container">
-      <div class="section-head">
-        <h2>05 / 系統全圖解：端到端細部系統流程圖</h2>
-        <p>切換下方三個視角，並可點擊圖中任一個像素節點或判斷菱形查看細部說明。</p>
-      </div>
-
-      <div class="blueprint-tabs" id="blueprint-tabs"></div>
-      <div class="blueprint-stage" id="blueprint-stage"></div>
-      <div class="bp-dialog" id="bp-dialog">
-        <span class="bp-dialog-tag">INFO</span>
-        <p>點擊上方流程圖中的任一節點，這裡會顯示該步驟的白話與技術細節。</p>
-      </div>
+        <div class="section-head">
+          <h2>05 / 系統全圖解：端到端細部系統流程圖</h2>
+          <p>切換下方三個視角，並可點擊圖中任一節點或判斷菱形查看細部說明。</p>
+        </div>
+        <div class="blueprint-tabs" id="blueprint-tabs"></div>
+        <div class="blueprint-stage" id="blueprint-stage"></div>
+        <div class="bp-dialog" id="bp-dialog">
+          <span class="bp-dialog-tag">INFO</span>
+          <p>點擊上方流程圖中的任一節點，這裡會顯示該步驟的白話與技術細節。</p>
+        </div>
       </div>
     </section>
 
     <section id="architecture" class="scene" data-scene="6">
       <div class="container">
-      <div class="section-head">
-        <h2>06 / 系統 6 大支柱百科（點選或左右滑看細部）</h2>
-        <p>點選左側任一張像素卡，右側就會彈出對應解法與細部流程圖。</p>
-      </div>
-
-      <div class="pillar-layout">
-        <div class="pillar-list" id="pillar-list"></div>
-        <article class="pillar-detail" id="pillar-detail"></article>
-      </div>
+        <div class="section-head">
+          <h2>06 / 系統 6 大支柱百科</h2>
+          <p>點選左側任一模組（手機可左右滑動卡片），檢視對應解法與細部運作流程。</p>
+        </div>
+        <div class="pillar-layout">
+          <div class="pillar-list" id="pillar-list"></div>
+          <article class="pillar-detail" id="pillar-detail"></article>
+        </div>
       </div>
     </section>
 
     <section id="backup" class="scene" data-scene="7">
       <div class="container">
-      <div class="section-head">
-        <h2>07 / GitHub + Google Drive 雙軌完整備份：檔案分流傳送帶</h2>
-        <p>程式碼與大檔案各自走對的車道，換新電腦時 5 分鐘完整還原，不卡頓也不鎖死。</p>
-      </div>
-
-      <div class="conveyor-box" aria-hidden="true">
-        <div class="conveyor-lane">
-          <span class="lane-tag tag-blue">程式碼 / .md</span>
-          <div class="conveyor-belt"><span class="belt-item bi-1">AGENTS.md</span><span class="belt-item bi-2">hooks.py</span></div>
-          <span class="lane-dest">-&gt; GitHub</span>
+        <div class="section-head">
+          <h2>07 / GitHub + Google Drive 雙軌完整備份</h2>
+          <p>程式碼與純文字進 GitHub，大檔與素材進 Google Drive，敏感憑證與本機索引絕不進雲端。</p>
         </div>
-        <div class="conveyor-lane">
-          <span class="lane-tag tag-amber">大檔 / 素材</span>
-          <div class="conveyor-belt"><span class="belt-item bi-3">demo.mp4</span><span class="belt-item bi-4">report.pdf</span></div>
-          <span class="lane-dest">-&gt; Google Drive</span>
+        <div class="three-col-grid">
+          <div class="card">
+            <span class="mono-tag">軌道 A · GitHub</span>
+            <h3>純文字、規則與自動化核心</h3>
+            <p class="plain-text">存放 <code>Admin</code> 總部、所有 Skills、檢查程式、<code>RESTORE.md</code> 還原指南與各專案程式碼，完整保留每次修改歷史。</p>
+            <p class="tech-text">位於 <code>~/AgentProjects/</code>，維持 3 層目錄上限，由 <code>.gitignore</code> 排除大檔與憑證。</p>
+          </div>
+          <div class="card">
+            <span class="mono-tag tag-amber">軌道 B · Google Drive / iCloud</span>
+            <h3>大檔案素材、交付物與純筆記</h3>
+            <p class="plain-text">存放圖片、錄音、簡報與大型試算表，透過 <code>./assets</code> 捷徑接回專案；<code>Memory OS</code> 與 <code>BrainOS</code> 的純 <code>.md</code> 筆記也走雲端同步。</p>
+            <p class="tech-text">Google Drive 固定開 <code>assets/</code>、<code>raw-data/</code>、<code>deliverables/</code> 三抽屜，絕不把 <code>.git</code> 放進同步區。</p>
+          </div>
+          <div class="card">
+            <span class="mono-tag tag-warn">本機隔離 · 不進雲端</span>
+            <h3>真實金鑰與本機資料庫索引</h3>
+            <p class="plain-text">API 密碼、Python 虛擬環境與搜尋索引只留在當前電腦，換機時交給 AI 讀 <code>README.md</code> 即可秒速重建。</p>
+            <p class="tech-text">杜絕金鑰外洩與 SQLite <code>database is locked</code> 衝突，達成真正的跨機可重現性。</p>
+          </div>
         </div>
-        <div class="conveyor-lane">
-          <span class="lane-tag tag-coral">憑證 / 索引</span>
-          <div class="conveyor-static">[KEY] .env · SQLite 索引（絕不上傳）</div>
-          <span class="lane-dest">-&gt; 留本機</span>
-        </div>
-      </div>
-
-      <div class="three-col-grid">
-        <div class="tactile-card">
-          <span class="mono-tag tag-blue">軌道 A · GitHub</span>
-          <h3>純文字、規則與自動化核心</h3>
-          <p class="plain-text">存放 <code>Admin</code> 總部、所有 Skills、檢查程式、<code>RESTORE.md</code> 還原指南與各專案程式碼，完整保留每次修改歷史。</p>
-          <p class="tech-text">位於 <code>~/AgentProjects/</code>，維持 3 層目錄上限，由 <code>.gitignore</code> 排除大檔與憑證。</p>
-        </div>
-        <div class="tactile-card">
-          <span class="mono-tag tag-amber">軌道 B · Google Drive / iCloud</span>
-          <h3>大檔案素材、交付物與純筆記</h3>
-          <p class="plain-text">存放圖片、錄音、簡報與大型試算表，透過 <code>./assets</code> 捷徑接回專案；<code>Memory OS</code> 與 <code>BrainOS</code> 的純 <code>.md</code> 筆記也走雲端同步。</p>
-          <p class="tech-text">Google Drive 固定開 <code>assets/</code>、<code>raw-data/</code>、<code>deliverables/</code> 三抽屜，絕不把 <code>.git</code> 放進同步區。</p>
-        </div>
-        <div class="tactile-card">
-          <span class="mono-tag tag-coral">本機隔離 · 不進雲端</span>
-          <h3>真實金鑰與本機資料庫索引</h3>
-          <p class="plain-text">API 密碼、Python 虛擬環境與搜尋索引只留在當前電腦，換機時交給 AI 讀 <code>RESTORE.md</code> 即可秒速重建。</p>
-          <p class="tech-text">杜絕金鑰外洩與 SQLite <code>database is locked</code> 衝突，達成真正的跨機可重現性。</p>
-        </div>
-      </div>
       </div>
     </section>
 
     <section id="templates" class="scene" data-scene="8">
       <div class="container">
-      <div class="section-head">
-        <h2>08 / 打包下載 Starter Kit 與範本庫</h2>
-        <p>同事可以直接點「打包下載 Starter Kit (.zip)」整包帶走，或切換分頁複製單一設定檔。</p>
-      </div>
-
-      <div class="starter-banner">
-        <div class="starter-left">
-          <!-- Detailed 16x16 NES Treasure Chest -->
-          <svg class="px-chest" width="52" height="48" viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="1" y="1" width="14" height="13" fill="#181818"/>
-            <rect x="2" y="2" width="12" height="4" fill="#c87838"/>
-            <rect x="2" y="3" width="12" height="1" fill="#fce4a0"/>
-            <rect x="2" y="6" width="12" height="1" fill="#181818"/>
-            <rect x="2" y="7" width="12" height="6" fill="#985828"/>
-            <rect x="3" y="8" width="10" height="4" fill="#b86828"/>
-            <rect x="6" y="4" width="4" height="5" fill="#f2b632"/>
-            <rect x="7" y="5" width="2" height="3" fill="#181818"/>
-            <rect x="2" y="2" width="2" height="11" fill="#d8a830"/>
-            <rect x="12" y="2" width="2" height="11" fill="#d8a830"/>
-          </svg>
+        <div class="section-head">
+          <h2>08 / 打包下載 Starter Kit 與範本庫</h2>
+          <p>直接下載完整 24 檔 Starter Kit <code>.zip</code>，或切換分頁複製單一設定檔。</p>
+        </div>
+        <div class="starter-banner">
           <div>
-            <strong>AI Workflow Starter Kit（全套可執行入門包 · 讓 AI 讀 README.md 即可安裝）</strong>
+            <strong>AI Workflow Starter Kit（全套 24 檔 · 讓 AI 讀 README.md 即可安裝）</strong>
             <p>內含 <code>Admin/</code> 完整骨架（<code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>GEMINI.md</code>、6 個自訂 Skills、Hooks、Memory OS / BrainOS 引擎）、<code>install.sh</code> 與寫給 AI Agent 執行的完整 <code>README.md</code>（支援「推薦全自動」與「手動客製」雙模式）。</p>
           </div>
+          <div class="hero-actions">
+            <button id="pack-download-btn" class="btn-primary" type="button">打包下載 Starter Kit (.zip)</button>
+            <a href="https://github.com/9373211u/agent-guild-handbook/tree/main" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub 原始碼 ↗</a>
+          </div>
         </div>
-        <div class="hero-actions" style="margin-bottom:0">
-          <button id="pack-download-btn" class="btn-primary" type="button">
-            <span class="dl-arrow" aria-hidden="true">▼</span>
-            <span>打包下載 Starter Kit (.zip)</span>
-          </button>
-          <a href="https://github.com/9373211u/agent-guild-handbook/tree/main" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub 原始碼 ↗</a>
+        <div class="template-box">
+          <div class="template-tabs" id="template-tabs"></div>
+          <div class="template-toolbar">
+            <span id="template-desc" class="template-desc"></span>
+            <button id="copy-btn" class="copy-btn" type="button">複製範本</button>
+          </div>
+          <pre class="template-code"><code id="template-code"></code></pre>
         </div>
-      </div>
-
-      <div class="template-box">
-        <div class="template-tabs" id="template-tabs"></div>
-        <div class="template-toolbar">
-          <span id="template-desc" class="template-desc"></span>
-          <button id="copy-btn" class="copy-btn" type="button">複製範本</button>
-        </div>
-        <pre class="template-code"><code id="template-code"></code></pre>
-      </div>
       </div>
     </section>
   </main>
 
   <div class="scene-pager" id="scene-pager" aria-label="章節切換控制">
-    <span class="hud-chapter" id="hud-chapter">CH.1 村莊出發</span>
-    <button id="prev-scene-btn" class="pager-btn" type="button" title="上一幕 (↑)">▲</button>
+    <button id="prev-scene-btn" class="pager-btn" type="button" title="上一頁 (↑)">↑</button>
     <span id="scene-counter" class="pager-counter">01 / 09</span>
-    <button id="next-scene-btn" class="pager-btn" type="button" title="下一幕 (↓)">▼</button>
+    <button id="next-scene-btn" class="pager-btn" type="button" title="下一頁 (↓)">↓</button>
   </div>
 
   <script src="./starter-bundle.js"></script>
